@@ -25,6 +25,15 @@ const corpus = JSON.parse(fs.readFileSync(`${ROOT}research/countries.json`, 'utf
 
 const normalise = normaliseText
 
+// A Cloudflare 5xx (520, 521, …) "unknown error" page or a bot / WAF challenge
+// is NOT page content: it is the host refusing the headless browser. Treating
+// it as content would report a bot-wall as a drifted quote — the opposite of
+// what an evidence gate must do. The markers below were checked against the
+// live Grenada page (curl, HTTP 200): none of them appear in real content, so
+// they are safe to test for in the rendered text.
+const WALL_RE =
+  /web server is returning an unknown error|error code 52\d|error 52\d|origin web server|an unknown connection issue between cloudflare|cannot? be displayed|what happened\??|just a moment|cf-challenge|cf_chl|checking you'?re not a bot|verifying you are human|ddos protection|enable javascript (?:and cookies|to view)|radware error page|request (?:rejected|was )by the security|attention required/i
+
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const flexible = quote =>
   new RegExp(escapeRe(normalise(quote)).replace(/[-\s]+/g, '[-\\s]+').replace(/\\\./g, '\\.?'), 'i')
@@ -80,11 +89,14 @@ for (const [url, list] of byUrl) {
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 })
       await page.waitForTimeout(2500)
       text = normalise(await page.evaluate(() => document.body?.innerText ?? ''))
-      if (text.length > 200) {
+      // A Cloudflare/bot error page is not content either: it is the host
+      // refusing the headless browser, so it should be read via curl — not
+      // reported as a drifted quote.
+      if (text.length > 200 && !WALL_RE.test(text)) {
         err = ''
         break
       }
-      err = 'page rendered no text'
+      err = WALL_RE.test(text) ? 'page is a Cloudflare/bot error page' : 'page rendered no text'
     } catch (e) {
       err = String(e.message || e).slice(0, 90)
       await page.waitForTimeout(1500)
