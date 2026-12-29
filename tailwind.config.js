@@ -17,8 +17,8 @@ export default {
           muted: 'rgb(var(--mp-ink-muted-rgb) / <alpha-value>)',
           inverse: 'rgb(var(--mp-ink-inverse-rgb) / <alpha-value>)',
         },
-        'btc-orange': '#ff9500',
-        'btc-orange-deep': '#e68600',
+        'btc-orange': '#F7931A',
+        'btc-orange-deep': '#DD7A0B',
         'btc-orange-soft': 'rgb(var(--mp-btc-soft-rgb) / <alpha-value>)',
         electric: {
           DEFAULT: '#4d9fff',

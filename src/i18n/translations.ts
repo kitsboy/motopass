@@ -1382,7 +1382,7 @@ const en: Dict = {
   'pitch.steps.model.title': 'Model your plan',
   'pitch.steps.model.body':
     'Stack two or three programs into one timeline and see the total cost, in sats and in your own currency.',
-  'pitch.steps.model.cta': 'Open the simulator',
+  'pitch.steps.model.cta': 'Open the Plan builder',
   'pitch.steps.apply.title': 'Register interest',
   'pitch.steps.apply.body':
     'You apply with a Nostr key — a login no company owns — instead of an email and a password. You keep the key.',

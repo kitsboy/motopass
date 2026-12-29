@@ -6,28 +6,28 @@
 
 :root {
   --mp-mobile-nav-height: 3.25rem;
-  --mp-header-offset: 7.25rem;
-  --mp-canvas-rgb: 245 242 236;
-  --mp-section-rgb: 237 233 227;
-  --mp-card-rgb: 255 255 255;
-  --mp-card-muted-rgb: 250 250 248;
-  --mp-ink-rgb: 24 24 27;
-  --mp-ink-secondary-rgb: 63 63 70;
-  --mp-ink-muted-rgb: 82 82 91;
-  --mp-ink-inverse-rgb: 250 250 250;
-  --mp-btc-soft-rgb: 255 244 230;
+  --mp-header-offset: 4.5rem;
+  --mp-canvas-rgb: 246 242 234;
+  --mp-section-rgb: 239 233 221;
+  --mp-card-rgb: 255 252 247;
+  --mp-card-muted-rgb: 251 246 237;
+  --mp-ink-rgb: 33 31 27;
+  --mp-ink-secondary-rgb: 74 70 62;
+  --mp-ink-muted-rgb: 121 115 106;
+  --mp-ink-inverse-rgb: 246 242 234;
+  --mp-btc-soft-rgb: 251 238 215;
   --mp-nostr-soft-rgb: 245 243 255;
   --mp-electric-soft-rgb: 240 248 255;
-  --mp-border-rgb: 214 211 209;
-  --mp-border-strong-rgb: 168 162 158;
+  --mp-border-rgb: 216 208 192;
+  --mp-border-strong-rgb: 185 173 160;
+  --mp-proof-bg: #EAF4EA;
+  --mp-proof-border: #BFE0C4;
   --hero-opacity: 0.35;
-  --mp-shadow-card: 0 1px 3px rgba(24, 24, 27, 0.08), 0 1px 2px rgba(24, 24, 27, 0.04);
-  --mp-shadow-card-hover: 0 16px 40px rgba(24, 24, 27, 0.12), 0 4px 12px rgba(255, 149, 0, 0.1);
-  --mp-shadow-header: 0 1px 0 rgba(24, 24, 27, 0.06), 0 8px 32px rgba(24, 24, 27, 0.06);
-  --mp-gradient-radial: radial-gradient(ellipse at top, rgba(255, 149, 0, 0.08) 0%, transparent 55%);
-  --mp-gradient-hero: linear-gradient(180deg, rgba(245, 242, 236, 0.72) 0%, rgba(245, 242, 236, 0.95) 45%, #f5f2ec 100%);
-  --mp-proof-bg: #ecfdf5;
-  --mp-proof-border: #a7f3d0;
+  --mp-shadow-card: 0 1px 2px hsla(40, 12%, 12%, 0.05);
+  --mp-shadow-card-hover: 0 2px 4px hsla(40, 12%, 12%, 0.04), 0 16px 32px hsla(40, 12%, 12%, 0.08);
+  --mp-shadow-header: 0 1px 0 hsla(40, 12%, 12%, 0.05), 0 8px 24px hsla(40, 12%, 12%, 0.04);
+  --mp-gradient-radial: radial-gradient(ellipse at top, rgba(247, 147, 26, 0.07) 0%, transparent 55%);
+  --mp-gradient-hero: linear-gradient(180deg, rgba(246, 242, 234, 0.72) 0%, rgba(246, 242, 234, 0.95) 45%, #f6f2ea 100%);
   --mp-elevation-0: none;
   --mp-elevation-1: var(--mp-shadow-card);
   --mp-elevation-2: var(--mp-shadow-2);
@@ -36,26 +36,26 @@
 }
 
 .dark {
-  --mp-canvas-rgb: 18 18 28;
-  --mp-section-rgb: 26 26 40;
-  --mp-card-rgb: 34 34 52;
-  --mp-card-muted-rgb: 30 30 44;
-  --mp-ink-rgb: 246 246 250;
-  --mp-ink-secondary-rgb: 196 196 212;
-  --mp-ink-muted-rgb: 148 148 168;
-  --mp-ink-inverse-rgb: 22 22 31;
-  --mp-btc-soft-rgb: 42 28 12;
+  --mp-canvas-rgb: 11 18 32;
+  --mp-section-rgb: 17 26 44;
+  --mp-card-rgb: 22 32 47;
+  --mp-card-muted-rgb: 19 28 43;
+  --mp-ink-rgb: 243 239 231;
+  --mp-ink-secondary-rgb: 189 183 171;
+  --mp-ink-muted-rgb: 143 137 125;
+  --mp-ink-inverse-rgb: 11 18 32;
+  --mp-btc-soft-rgb: 42 32 18;
   --mp-nostr-soft-rgb: 32 24 52;
   --mp-electric-soft-rgb: 24 36 56;
-  --mp-border-rgb: 66 66 90;
-  --mp-border-strong-rgb: 86 86 110;
-  --hero-opacity: 0.36;
-  --mp-shadow-card: 0 1px 2px rgba(8, 8, 14, 0.32), 0 0 0 1px rgba(255, 149, 0, 0.08);
-  --mp-shadow-card-hover: 0 16px 40px rgba(8, 8, 14, 0.38), 0 0 0 1px rgba(255, 149, 0, 0.24), 0 0 32px rgba(255, 149, 0, 0.08);
-  --mp-shadow-header: 0 1px 0 rgba(255, 149, 0, 0.12), 0 8px 28px rgba(8, 8, 14, 0.32);
-  --mp-gradient-radial: radial-gradient(ellipse 90% 70% at 50% -12%, rgba(255, 149, 0, 0.12) 0%, rgba(77, 159, 255, 0.05) 40%, transparent 68%);
-  --mp-gradient-hero: linear-gradient(180deg, rgba(18, 18, 28, 0.45) 0%, rgba(18, 18, 28, 0.85) 50%, #12121c 100%);
-  --mp-proof-bg: rgba(22, 163, 74, 0.18);
+  --mp-border-rgb: 46 64 92;
+  --mp-border-strong-rgb: 68 89 126;
+  --hero-opacity: 0.34;
+  --mp-shadow-card: 0 1px 2px rgba(8, 8, 14, 0.35), 0 0 0 1px rgba(247, 147, 26, 0.08);
+  --mp-shadow-card-hover: 0 16px 40px rgba(8, 8, 14, 0.4), 0 0 0 1px rgba(247, 147, 26, 0.18);
+  --mp-shadow-header: 0 1px 0 rgba(247, 147, 26, 0.12), 0 8px 28px rgba(8, 8, 14, 0.32);
+  --mp-gradient-radial: radial-gradient(ellipse 90% 70% at 50% -12%, rgba(247, 147, 26, 0.10) 0%, rgba(77, 159, 255, 0.05) 40%, transparent 68%);
+  --mp-gradient-hero: linear-gradient(180deg, rgba(11, 18, 32, 0.45) 0%, rgba(11, 18, 32, 0.85) 50%, #0b1220 100%);
+  --mp-proof-bg: rgba(74, 222, 128, 0.18);
   --mp-proof-border: rgba(74, 222, 128, 0.45);
   --mp-proof-green: #4ade80;
 }
@@ -70,35 +70,35 @@
    WCAG AA. Snapshot the dark-theme token values at this scope so the stage and
    its token-backed text stay high-contrast in both themes. */
 .fc-page {
-  --mp-canvas-rgb: 18 18 28;
-  --mp-section-rgb: 26 26 40;
-  --mp-card-rgb: 34 34 52;
-  --mp-card-muted-rgb: 30 30 44;
-  --mp-ink-rgb: 246 246 250;
-  --mp-ink-secondary-rgb: 196 196 212;
-  --mp-ink-muted-rgb: 148 148 168;
-  --mp-ink-inverse-rgb: 22 22 31;
-  --mp-btc-soft-rgb: 42 28 12;
+  --mp-canvas-rgb: 11 18 32;
+  --mp-section-rgb: 17 26 44;
+  --mp-card-rgb: 22 32 47;
+  --mp-card-muted-rgb: 19 28 43;
+  --mp-ink-rgb: 243 239 231;
+  --mp-ink-secondary-rgb: 189 183 171;
+  --mp-ink-muted-rgb: 143 137 125;
+  --mp-ink-inverse-rgb: 11 18 32;
+  --mp-btc-soft-rgb: 42 32 18;
   --mp-nostr-soft-rgb: 32 24 52;
   --mp-electric-soft-rgb: 24 36 56;
-  --mp-border-rgb: 66 66 90;
-  --mp-border-strong-rgb: 86 86 110;
-  --mp-ink-primary: #f6f6fa;
-  --mp-ink-secondary: #c4c4d4;
-  --mp-ink-tertiary: #9494a8;
-  --mp-ink-on-accent: #0a0804;
-  --mp-border-subtle: #2a2a3a;
-  --mp-border-default: #363648;
-  --mp-border-strong: #4a4a5e;
-  --mp-accent-btc: #ff9500;
-  --mp-accent-btc-text: #ffc870;
-  --mp-accent-btc-soft: #2a1c0c;
+  --mp-border-rgb: 46 64 92;
+  --mp-border-strong-rgb: 68 89 126;
+  --mp-ink-primary: #F3EFE7;
+  --mp-ink-secondary: #BDB7AB;
+  --mp-ink-tertiary: #8F897D;
+  --mp-ink-on-accent: #241A0A;
+  --mp-border-subtle: #223149;
+  --mp-border-default: #2E405C;
+  --mp-border-strong: #44597E;
+  --mp-accent-btc: #F7931A;
+  --mp-accent-btc-text: #F5B767;
+  --mp-accent-btc-soft: #2A2012;
   --mp-accent-fuchsia: #e879f9;
   --mp-accent-fuchsia-text: #f0abfc;
-  --mp-proof-green: #4ade80;
-  --mp-proof-green-soft: #142820;
-  --mp-glass-bg: rgba(34, 34, 52, 0.58);
-  --mp-glass-border: rgba(255, 149, 0, 0.26);
+  --mp-proof-green: #4ADE80;
+  --mp-proof-green-soft: #12301C;
+  --mp-glass-bg: rgba(22, 32, 47, 0.62);
+  --mp-glass-border: rgba(247, 147, 26, 0.26);
   --mp-glass-highlight: rgba(255, 255, 255, 0.09);
 }
 
@@ -587,6 +587,41 @@ body {
   }
 }
 
+/* ── StampPlate hero art — slow Ken Burns + live-dot blink ── */
+.stamp-plate {
+  animation: stamp-kenburns 60s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes stamp-kenburns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.03) translateY(-1.5%);
+  }
+}
+
+@keyframes stamp-live-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.stamp-live-dot {
+  animation: stamp-live-blink 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-plate,
+  .stamp-live-dot {
+    animation: none;
+  }
+}
+
 /* Navigation chrome */
 .skip-link {
   @apply sr-only focus:not-sr-only focus-visible:not-sr-only focus:absolute focus:left-3 focus:z-[100] focus:rounded-2xl focus:bg-card focus:px-3 focus:py-1.5 focus:text-xs focus:font-chrome focus:font-medium focus:text-ink focus:shadow-card focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-btc-orange;
@@ -634,8 +669,8 @@ html.mp-header-collapsed {
   height: 2px;
   z-index: 60;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--mp-accent-btc) 0%, #ffb84d 55%, var(--mp-accent-electric) 100%);
-  box-shadow: 0 0 12px rgba(255, 149, 0, 0.45);
+  background: var(--mp-accent-btc);
+  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -862,6 +897,30 @@ html.mp-header-collapsed {
   background: rgba(255, 149, 0, 0.1);
   box-shadow: inset 0 0 0 1px rgba(255, 149, 0, 0.28), 0 0 12px rgba(255, 149, 0, 0.08);
   animation: nav-pill-pulse 2.8s ease-in-out infinite;
+}
+
+/* ── Compact single-row header nav links (≥44px hit targets) ── */
+.nav-link {
+  @apply relative inline-flex items-center min-h-[44px] px-3.5 rounded-xl font-chrome text-sm font-medium text-ink-secondary whitespace-nowrap transition-colors duration-fast;
+  @apply hover:text-ink hover:bg-section/70 active:bg-section/90;
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc-orange/60;
+}
+
+.nav-link-active {
+  color: var(--mp-accent-btc-text);
+  font-weight: 600;
+}
+
+.nav-link-active::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
 }
 
 .nav-pill-active::after,

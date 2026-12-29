@@ -1,51 +1,82 @@
 import type { LucideIcon } from 'lucide-react'
-import { ArrowLeftRight, LayoutGrid, Layers, ShieldCheck } from 'lucide-react'
+import { LayoutGrid, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import type { TranslationKey } from '../i18n/translations'
 
-export type NavRoute = {
+/**
+ * Canonical 4-destination topology — Programs · Plan · Proof · More.
+ *
+ * Home is the door (no tab lit). Programs, Plan and Proof are the three real
+ * surfaces; More is a sheet, not a route. Legacy deep links (/simulator,
+ * /compare, /portfolio, /compare…, /trust, /sources, /vault, /verify, /tools…)
+ * stay registered and light the same Plan/Proof tab so old bookmarks keep the
+ * right destination lit. Apply is no longer chrome — it lives only in the
+ * More sheet as "Application status".
+ */
+export type NavSection = 'programs' | 'plan' | 'proof' | 'more'
+
+/** Program / plan / explore — the three top-level PRIMARY destinations. */
+export type PrimaryNavRoute = {
   to: string
   key: TranslationKey
-  apply?: true
+  /** Optional flag (kept for callers that switch on it; no current route sets it). */
+  apply?: boolean
   end?: boolean
 }
 
-/**
- * Canonical main nav — Programs · Compare · Simulator · Proof · Apply.
- *
- * Five destinations, nothing else: the site has one job per item. Proof is the
- * merged trust + sources + vault + tools hub (/proof?tab=…); the old routes stay
- * ridable as deep links but are no longer chrome.
- */
-export const MAIN_NAV_ROUTES: readonly NavRoute[] = [
+export const MAIN_NAV_ROUTES: readonly PrimaryNavRoute[] = [
   { to: '/programs', key: 'nav.programs' },
-  { to: '/compare', key: 'nav.compare' },
-  { to: '/simulator', key: 'nav.simulator' },
+  { to: '/plan', key: 'nav.plan' },
   { to: '/proof', key: 'nav.proof' },
-  { to: '/apply', key: 'nav.apply', apply: true },
 ] as const
 
 export const MAIN_NAV_PATHS = MAIN_NAV_ROUTES.map((r) => r.to)
 
-/** Secondary routes — More sheet + footer only (not primary chrome) */
-export const OVERFLOW_NAV_ROUTES: readonly NavRoute[] = [
+/** Secondary footer overflow links (not primary chrome). */
+export const OVERFLOW_NAV_ROUTES: readonly { to: string; key: TranslationKey }[] = [
   { to: '/btcmap', key: 'nav.btcmap' },
   { to: '/verify', key: 'nav.verify' },
 ] as const
 
-/** Primary mobile bottom tabs */
+/** Program / plan / explore — bottom-tab destinations (More is the 4th tab). */
 export const MOBILE_TAB_ROUTES: readonly { to: string; key: TranslationKey; icon: LucideIcon }[] = [
   { to: '/programs', key: 'nav.programs', icon: LayoutGrid },
-  { to: '/compare', key: 'nav.compare', icon: ArrowLeftRight },
+  { to: '/plan', key: 'nav.plan', icon: SlidersHorizontal },
   { to: '/proof', key: 'nav.proof', icon: ShieldCheck },
 ] as const
 
-/** Overflow routes in the mobile More sheet (excludes bottom-tab + Apply) */
-export const MORE_ROUTES: readonly NavRoute[] = [
-  ...MAIN_NAV_ROUTES.filter((r) => !r.apply && !MOBILE_TAB_ROUTES.some((t) => t.to === r.to)),
-  ...OVERFLOW_NAV_ROUTES,
-] as const
+/** Paths whose route is a Plan surface — the Plan tab lights for all of them. */
+export const PLAN_PATHS = ['/plan', '/simulator', '/compare', '/portfolio'] as const
 
-export const MORE_PATHS = MORE_ROUTES.map((r) => r.to)
+/** Paths that are Proof surfaces — the Proof tab lights for all of them. */
+export const PROOF_PATHS = ['/proof', '/trust', '/sources', '/vault', '/verify', '/tools'] as const
+
+/** Paths that are More-sheet destinations — the More tab lights for all of them. */
+export const MORE_PATHS = ['/distressed', '/agents', '/blog', '/apply'] as const
+
+function matchesAny(pathname: string, paths: readonly string[]): boolean {
+  return paths.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+}
+
+/** Which top-level destination a pathname belongs to, or null (home/account). */
+export function navSection(pathname: string): NavSection | null {
+  if (pathname === '/programs') return 'programs'
+  if (pathname.startsWith('/btcmap')) return 'programs'
+  if (matchesAny(pathname, PLAN_PATHS)) return 'plan'
+  if (matchesAny(pathname, PROOF_PATHS)) return 'proof'
+  if (matchesAny(pathname, MORE_PATHS)) return 'more'
+  return null
+}
+
+/** Whether a given primary destination is the active one for this pathname. */
+export function isSectionActive(pathname: string, section: NavSection): boolean {
+  return navSection(pathname) === section
+}
+
+/** Legacy helper kept for callers that match a single exact route. */
+export function isNavActive(pathname: string, to: string, end?: boolean): boolean {
+  if (end) return pathname === to
+  return pathname === to || pathname.startsWith(`${to}/`)
+}
 
 /** Proof hub tabs — one address, four real surfaces. */
 export type ProofTab = 'trust' | 'sources' | 'vault' | 'tools'
@@ -53,8 +84,8 @@ export type ProofTab = 'trust' | 'sources' | 'vault' | 'tools'
 export const PROOF_TABS: readonly { id: ProofTab; key: TranslationKey; icon: LucideIcon }[] = [
   { id: 'trust', key: 'proof.tab.trust', icon: ShieldCheck },
   { id: 'sources', key: 'proof.tab.sources', icon: LayoutGrid },
-  { id: 'vault', key: 'proof.tab.vault', icon: Layers },
-  { id: 'tools', key: 'proof.tab.tools', icon: ArrowLeftRight },
+  { id: 'vault', key: 'proof.tab.vault', icon: SlidersHorizontal },
+  { id: 'tools', key: 'proof.tab.tools', icon: LayoutGrid },
 ] as const
 
 export function navPillClass(isActive: boolean): string {
@@ -71,13 +102,4 @@ export function navTabClass(isActive: boolean): string {
 
 export function eliteNavLinkClass(isActive: boolean): string {
   return `elite-nav-link${isActive ? 'elite-nav-link--active' : ''}`
-}
-
-export function eliteDrawerLinkClass(isActive: boolean): string {
-  return `elite-drawer-link${isActive ? 'elite-drawer-link--active' : ''}`
-}
-
-export function isNavActive(pathname: string, to: string, end?: boolean): boolean {
-  if (end) return pathname === to
-  return pathname === to || pathname.startsWith(`${to}/`)
 }

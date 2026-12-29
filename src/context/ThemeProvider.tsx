@@ -4,8 +4,8 @@ import { ThemeContext, type Theme } from './ThemeContext'
 const STORAGE_KEY = 'motopass-theme'
 
 const THEME_COLOR: Record<Theme, string> = {
-  light: '#F5F2EC',
-  dark: '#0A0A0C',
+  light: '#F6F2EA',
+  dark: '#0B1220',
 }
 
 function applyTheme(theme: Theme) {
@@ -18,10 +18,10 @@ function applyTheme(theme: Theme) {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'dark'
+    if (typeof window === 'undefined') return 'light'
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
     if (stored === 'light' || stored === 'dark') return stored
-    return 'dark'
+    return 'light'
   })
 
   useEffect(() => {

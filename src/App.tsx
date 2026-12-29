@@ -112,6 +112,7 @@ export default function App() {
                                   }
                                 />
                                 <Route path="programs" element={<ProgramsPage />} />
+                                <Route path="plan" element={<StackSimulatorPage />} />
                                 <Route path="simulator" element={<StackSimulatorPage />} />
                                 <Route
                                   path="compare"
