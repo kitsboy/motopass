@@ -11,6 +11,7 @@ const SKIP_PREFIXES = ['/assets/', '/api/', '/.well-known/', '/images/', '/websi
 const ROUTE_PATHS = [
   '/',
   '/programs',
+  '/plan',
   '/portfolio',
   '/simulator',
   '/compare',
