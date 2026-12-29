@@ -17,8 +17,10 @@ test.describe('smoke', () => {
   test('home loads with hero headline', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('main')).toBeVisible()
-    await expect(page.locator('.hero-elite-tagline')).toBeVisible()
-    await expect(page.locator('.hero-elite-tagline')).not.toBeEmpty()
+    // Home rewrite (overhaul Part 1): the hero headline is a real visible h1.
+    const h1 = page.locator('main h1').first()
+    await expect(h1).toBeVisible()
+    await expect(h1).not.toBeEmpty()
   })
 
   test('BUILD version is visible in chrome or footer', async ({ page }) => {
