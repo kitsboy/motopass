@@ -7,16 +7,16 @@
     "region": "Caribbean",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T02:20:02.216Z",
+  "generated_at": "2026-12-30T03:14:55.769Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T02:10:45.003Z",
+    "verified_at": "2026-12-30T03:06:11.220Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T02:10:45.003Z",
+      "probed_at": "2026-12-30T03:06:11.220Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -143,51 +143,37 @@
     ]
   },
   "watch": {
-    "changed": false,
-    "last_probe_at": "2026-12-30T02:10:45.003Z",
+    "changed": true,
+    "last_probe_at": "2026-12-30T03:06:11.220Z",
     "urls": [
       {
         "url": "https://www.gov.ky",
-        "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "status": "changed",
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.ciregistry.gov.ky",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.gov.ky/",
-        "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "status": "changed",
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://gov.ky/documents/35692/0/MCEI+Immigration+Reform+Guide+Book+-+19MAY2026.pdf",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://gov.ky/immigration",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       }
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-09-30",
-      "field": "proof",
-      "from": "67fe1219912c44a0",
-      "to": "re-anchored 1842cdd9cd07c630 (stamp 7b87b477-9b5)",
-      "hash": "1842cdd9cd07c630485c11a6754745b93442f41027aaf110ab4520a8dece0402"
-    },
-    {
-      "date": "2026-11-08",
-      "field": "last_checked",
-      "from": "2026-09-29",
-      "to": "2026-11-08",
-      "hash": null
-    },
     {
       "date": "2026-11-08",
       "field": "proof",
@@ -229,6 +215,20 @@
       "from": "8a478f2a2745a847",
       "to": "re-anchored bef9386951cf6e0f (stamp ac0f597a-6a5)",
       "hash": "bef9386951cf6e0faf6ed2126738f699a85bdfdf833abac344c3c546af0918c2"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.https://www.gov.ky",
+      "from": null,
+      "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
+      "hash": "68a90177ef13e0b2"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.https://www.gov.ky/",
+      "from": null,
+      "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
+      "hash": "68a90177ef13e0b2"
     }
   ],
   "sovereignty": {
