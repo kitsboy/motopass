@@ -41,7 +41,7 @@ function isTxtHashFile(file: File): boolean {
   return file.name.toLowerCase().endsWith('.txt') || file.type === 'text/plain'
 }
 
-export function VaultPage() {
+export function VaultPage({ embedded = false }: { embedded?: boolean }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const highlightProof = searchParams.get('proof')
@@ -194,6 +194,7 @@ export function VaultPage() {
         eyebrow={t('vault.eyebrow')}
         title={t('vault.title')}
         subtitle={t('vault.subtitle')}
+        level={embedded ? 'h2' : 'h1'}
         actions={
           stamped.length > 0 ? (
             <div className="flex flex-wrap gap-2 shrink-0">

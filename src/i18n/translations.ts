@@ -718,6 +718,65 @@ export type TranslationKey =
   | 'apply.closed.step3'
   | 'apply.closed.ctaPrograms'
   | 'apply.closed.ctaProof'
+  // ── Part 2 overhaul base keys (fall back to English for all locales) ──
+  | 'programs.toolsMenu'
+  | 'programs.toolsViewTable'
+  | 'programs.toolsViewCards'
+  | 'programs.toolsDensity'
+  | 'programs.toolsShare'
+  | 'programs.toolsExport'
+  | 'programs.toolsImport'
+  | 'programs.toolsAdd'
+  | 'programs.resultCount'
+  | 'programs.emptyTitle'
+  | 'programs.emptyBody'
+  | 'programs.trustChipSourced'
+  | 'programs.trustChipNotTraced'
+  | 'programs.legendTitle'
+  | 'programs.legendBody'
+  | 'programs.filterRegion'
+  | 'programs.filterBudget'
+  | 'programs.filterTimeline'
+  | 'programs.filterGoal'
+  | 'programs.filterBitcoin'
+  | 'programs.filterSovereignty'
+  | 'programs.intelTitle'
+  | 'programs.intelGov'
+  | 'programs.intelChanges'
+  | 'programs.intelLaw'
+  | 'programs.intelDays'
+  | 'programs.intelPay'
+  | 'programs.intelRoute'
+  | 'programs.intelGold'
+  | 'programs.intelClocks'
+  | 'programs.intelWatch'
+  | 'programs.watchedLabel'
+  | 'programs.watchLabel'
+  | 'plan.title'
+  | 'plan.eyebrow'
+  | 'plan.subtitle'
+  | 'plan.steps'
+  | 'plan.tabPicker'
+  | 'plan.tabMetrics'
+  | 'plan.tabSaved'
+  | 'plan.pickerTitle'
+  | 'plan.metricsTitle'
+  | 'plan.emptyTitle'
+  | 'plan.emptyBody'
+  | 'plan.openPrograms'
+  | 'plan.save'
+  | 'plan.saved'
+  | 'plan.share'
+  | 'plan.shareToast'
+  | 'plan.totalCost'
+  | 'plan.totalTimeline'
+  | 'plan.stackMix'
+  | 'plan.duplicateName'
+  | 'footer.appsClosed'
+  | 'proof.lastSweep'
+  | 'proof.urlsLive'
+  | 'proof.changedThisWeek'
+  | 'proof.dead'
   | PageKey
 
 export type Dict = Record<TranslationKey, string>
@@ -1403,10 +1462,10 @@ const en: Dict = {
   'nav.theme': 'Theme',
   'nav.account': 'Account',
   'proof.eyebrow': 'Proof',
-  'proof.title': 'Check the data yourself',
+  'proof.title': 'See the receipts',
   'proof.sub':
-    'Four ways to test what this site claims: how fresh each record is, which official pages we watch, the Bitcoin timestamps, and tools that run in your browser.',
-  'proof.tabsAria': 'Proof sections',
+    'Every figure carries a receipt — a cited source or a plain not-traced label — and the source pages that back them are re-checked on a schedule.',
+  'proof.tabsAria': 'Proof surfaces',
   'proof.loading': 'Loading…',
   'proof.tab.trust': 'Freshness',
   'proof.tab.sources': 'Sources',
@@ -1425,14 +1484,77 @@ const en: Dict = {
   'liaison.status': 'The desk opens when applications open. Until then it is a queue, not an inbox.',
   'liaison.cta': 'See what applying involves',
   'apply.eyebrow': 'Applications',
-  'apply.closed.title': 'Applications are closed',
+  'apply.closed.title': 'Applications open later — you can prep now',
   'apply.closed.body':
-    'Nothing is being accepted right now. This page is honest about that rather than showing a form that goes nowhere.',
-  'apply.closed.step1': 'Read the catalogue — every program, its figures, and whether each one is traced.',
-  'apply.closed.step2': 'Model a plan in the simulator and note which programs you would want.',
-  'apply.closed.step3': 'When applications open, you will apply with a Nostr key, not an email address.',
-  'apply.closed.ctaPrograms': 'Browse the programs',
-  'apply.closed.ctaProof': 'See what is timestamped',
+    "We're not accepting applications yet. You can already compare programs, model a stack, and verify every figure — and get notified the moment the form opens.",
+  'apply.closed.step1': 'Compare programs to find the routes that fit your budget and timeline.',
+  'apply.closed.step2': 'Model a plan — the total cost, timeline and stack mix across 2–3 programs.',
+  'apply.closed.step3': 'Verify every figure on the Proof page, or stamp your own record on Bitcoin.',
+  'apply.closed.ctaPrograms': 'Compare programs',
+  'apply.closed.ctaProof': 'See what applies to get there',
+  // ── Part 2 overhaul (programs explorer · plan builder · proof dashboard) ──
+  'programs.eyebrow': '{count} programs · every figure sourced or labelled',
+  'programs.description':
+    'Compare residency and citizenship programs, open a country to see its full intel, and add directly to your plan.',
+  'programs.toolsMenu': 'Tools',
+  'programs.toolsViewTable': 'Table view',
+  'programs.toolsViewCards': 'Card view',
+  'programs.toolsDensity': 'Compact rows',
+  'programs.toolsShare': 'Copy filter link',
+  'programs.toolsExport': 'Export programs',
+  'programs.toolsImport': 'Import programs',
+  'programs.toolsAdd': 'Add program',
+  'programs.resultCount': '{count} programs match your filters',
+  'programs.emptyTitle': 'No programs match these filters',
+  'programs.emptyBody': 'Widen your budget or timeline, or clear one filter to see the whole catalogue.',
+  'programs.trustChipSourced': 'Sourced',
+  'programs.trustChipNotTraced': 'Not traced',
+  'programs.legendTitle': 'How to read the badges',
+  'programs.legendBody':
+    'Sourced — links to the official page the figure came from, and shows when we last opened it. · Not traced — we hold it on file but have not matched it to a cited page yet; treat it as unconfirmed. · Stamped — a Bitcoin timestamp proving this record has not changed since it was written (not that the figures are right). · Last sweep — when we last fetched the source pages and compared them.',
+  'programs.filterRegion': 'Region',
+  'programs.filterBudget': 'Budget',
+  'programs.filterTimeline': 'Timeline',
+  'programs.filterGoal': 'Goal',
+  'programs.filterBitcoin': 'Bitcoin-friendliness',
+  'programs.filterSovereignty': 'Sovereignty',
+  'programs.intelTitle': 'Country intel',
+  'programs.intelGov': 'What the government tells its citizens',
+  'programs.intelChanges': 'Recent source changes',
+  'programs.intelLaw': 'Law & watch feed',
+  'programs.intelDays': 'Days asked in country',
+  'programs.intelPay': 'What you can pay in',
+  'programs.intelRoute': 'One route per country',
+  'programs.intelGold': 'Flagship programs',
+  'programs.intelClocks': 'Residency timelines',
+  'programs.intelWatch': 'Change feed',
+  'programs.watchedLabel': 'Watching',
+  'programs.watchLabel': 'Watch',
+  'plan.title': 'Plan builder',
+  'plan.eyebrow': 'Plan builder',
+  'plan.subtitle': 'Pick a few programs, see the total cost and timeline, then save or share your plan.',
+  'plan.steps': 'Pick programs → See total cost & time → Save or share',
+  'plan.tabPicker': 'Pick programs',
+  'plan.tabMetrics': 'Your plan',
+  'plan.tabSaved': 'Saved plans',
+  'plan.pickerTitle': 'Choose programs',
+  'plan.metricsTitle': 'Your plan at a glance',
+  'plan.emptyTitle': 'No programs in your plan yet',
+  'plan.emptyBody': 'Add 2–3 from Programs, or start with a demo.',
+  'plan.openPrograms': 'Browse Programs',
+  'plan.save': 'Save plan',
+  'plan.saved': 'Plan saved',
+  'plan.share': 'Copy plan summary',
+  'plan.shareToast': 'Plan summary copied',
+  'plan.totalCost': 'Total investment',
+  'plan.totalTimeline': 'Timeline',
+  'plan.stackMix': 'Stack mix',
+  'plan.duplicateName': 'A plan with this name already exists',
+  'footer.appsClosed': 'Applications currently closed — stay updated',
+  'proof.lastSweep': 'Last sweep {date}',
+  'proof.urlsLive': '{ok} of {total} URLs live',
+  'proof.changedThisWeek': '{changed} changed this week',
+  'proof.dead': '{dead} unreachable',
 }
 
 // ── Lazy locale loading ────────────────────────────────────────────────────────

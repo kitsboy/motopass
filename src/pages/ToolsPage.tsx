@@ -47,7 +47,7 @@ const GUIDE: Array<{
   { id: 'nip05', label: 'A NIP-05 name', hint: 'Domain mapping and continuity', keywords: 'nip05 nip-05 name domain nostr identity' },
 ]
 
-export function ToolsPage() {
+export function ToolsPage({ embedded = false }: { embedded?: boolean }) {
   const [query, setQuery] = useState('')
   const [announcement, setAnnouncement] = useState('')
   const [active, setActive] = useState<string | null>(() => {
@@ -103,6 +103,7 @@ export function ToolsPage() {
         eyebrow="BITCOIN TOOLS"
         title="Read it yourself"
         subtitle="Start with what you have, then read it in this tab. LNURL and NIP-05 are the only network calls, and only when you press Inspect. Each result carries a verification trail and says what it cannot prove."
+        level={embedded ? 'h2' : 'h1'}
         actions={
           <div className="flex flex-wrap gap-2">
             <Link to="/tools/receipt" className="chip min-h-9 text-xs">

@@ -95,6 +95,12 @@ export function Footer() {
                       {t(l.key)}
                     </NavLink>
                   ))}
+                  <NavLink
+                    to="/register"
+                    className="inline-flex items-center min-h-[44px] text-ink-muted/90 hover:text-mp-btc-text transition-colors duration-fast"
+                  >
+                    {t('footer.appsClosed')}
+                  </NavLink>
                   <a
                     href="https://github.com/kitsboy/motopass"
                     target="_blank"

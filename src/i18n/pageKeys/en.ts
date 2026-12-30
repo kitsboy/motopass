@@ -366,8 +366,9 @@ export const pageKeysEn: Record<PageKey, string> = {
   'notFound.searchLabel': 'Search programs',
   'notFound.searchPlaceholder': 'Country, region, or program…',
   'notFound.searchSubmit': 'Search programs',
-  'programs.eyebrow': '{count} jurisdictions, tracked',
-  'programs.description': 'Every figure is labelled unverified until we can cite a source for it. Freshness only says when we last fetched the page.',
+  'programs.eyebrow': '{count} programs · every figure sourced or labelled',
+  'programs.description':
+    'Compare residency and citizenship programs, open a country to see its full intel, and add directly to your plan.',
   'programs.addProgram': 'Add program',
   'programs.addProgramTitle': 'Add program',
   'programs.addProgramSubtitle': "Create a placeholder entry for a jurisdiction you're researching.",

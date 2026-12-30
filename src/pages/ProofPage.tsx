@@ -1,8 +1,24 @@
 import { Suspense, lazy, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
+import { formatT } from '../i18n/format'
 import { PROOF_TABS, type ProofTab } from '../lib/navRoutes'
 import { claimCoverage, quotedInLastDays } from '../lib/claims'
+import { useIntel } from '../hooks/useIntel'
+import { useSourceMonitor } from '../hooks/useSourceMonitor'
+import { usePrograms } from '../hooks/usePrograms'
+import { AdvisoryBoard } from '../components/programs/AdvisoryBoard'
+import { ChangeBellPanel } from '../components/programs/ChangeBellPanel'
+import { RuleSentenceStrip } from '../components/programs/RuleSentenceStrip'
+import { GazetteStrip } from '../components/programs/GazetteStrip'
+import { PresenceDays } from '../components/programs/PresenceDays'
+import { FeeInvoicePanel } from '../components/programs/FeeInvoicePanel'
+import { RouteMixer } from '../components/programs/RouteMixer'
+import { GoldStandardSpotlight } from '../components/programs/GoldStandardSpotlight'
+import { ProgramsComplianceStrip } from '../components/programs/ProgramsComplianceStrip'
+import { IntelWatchStrip } from '../components/intel/IntelWatchStrip'
+import { trackUmami } from '../lib/umami'
 import linkCheck from '../data/linkCheck.json'
 
 /** A source host that the site linked to no longer resolves. Shown on /proof so a
@@ -56,10 +72,14 @@ export function ProofPage() {
   const raw = params.get('tab')
   const tab: ProofTab = isProofTab(raw) ? raw : 'trust'
   const coverage = claimCoverage()
+  const { intel } = useIntel()
+  const { manifest } = useSourceMonitor()
+  const { programs } = usePrograms()
   // Read the clock once at mount, not during every render, so the recency window
   // is stable and the compiler never sees Date.now() inside JSX.
   const [now] = useState(() => Date.now())
   const rereadRecent = quotedInLastDays(7, now)
+  const [intelOpen, setIntelOpen] = useState(false)
 
   return (
     <div className="page-container px-4 sm:px-6 py-6 max-w-7xl mx-auto">
@@ -70,6 +90,51 @@ export function ProofPage() {
           {t('proof.sub')}
         </p>
       </header>
+
+      {(() => {
+        const summary = linkSummary()
+        const sweptRaw = intel?.sweep?.swept_at ?? summary?.checkedAt ?? null
+        const sweepDate = sweptRaw
+          ? new Date(sweptRaw).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              timeZone: 'UTC',
+            })
+          : null
+        const parts: string[] = []
+        if (sweepDate) parts.push(formatT(t, 'proof.lastSweep', { date: sweepDate }))
+        if (summary) {
+          parts.push(formatT(t, 'proof.urlsLive', { ok: summary.live, total: summary.total }))
+          parts.push(formatT(t, 'proof.dead', { dead: summary.dead }))
+        }
+        if (manifest && typeof manifest.changed === 'number') {
+          parts.push(formatT(t, 'proof.changedThisWeek', { changed: manifest.changed }))
+        }
+        return (
+          <section
+            aria-label="Live proof status"
+            className="mb-6 rounded-xl border border-mp/60 bg-mp-section/40 px-4 py-4 sm:px-5"
+          >
+            {parts.length > 0 ? (
+              <p className="font-body text-sm font-medium leading-relaxed">
+                {parts.map((part, i) => (
+                  <span key={i}>
+                    {i > 0 && (
+                      <span aria-hidden="true" className="mx-2 text-ink-muted">
+                        ·
+                      </span>
+                    )}
+                    <span className="text-ink">{part}</span>
+                  </span>
+                ))}
+              </p>
+            ) : (
+              <p className="font-body text-sm text-ink-tertiary">Trust data pending</p>
+            )}
+          </section>
+        )
+      })()}
 
       {(() => {
         const summary = linkSummary()
@@ -161,9 +226,12 @@ export function ProofPage() {
               <li key={id} className="shrink-0">
                 <button
                   type="button"
-                  onClick={() => setParams(id === 'trust' ? {} : { tab: id }, { replace: true })}
+                  onClick={() => {
+                    setParams(id === 'trust' ? {} : { tab: id }, { replace: true })
+                    trackUmami('proof_verify_used', { surface: id })
+                  }}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-chrome transition-colors ${
+                  className={`inline-flex min-h-11 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-chrome transition-colors ${
                     active
                       ? 'border-btc-orange text-ink font-semibold'
                       : 'border-transparent text-ink-muted hover:text-ink'
@@ -185,10 +253,10 @@ export function ProofPage() {
           </div>
         }
       >
-        {tab === 'trust' && <TrustPage />}
-        {tab === 'sources' && <SourceMonitorPage />}
-        {tab === 'vault' && <VaultPage />}
-        {tab === 'tools' && <ToolsPage />}
+        {tab === 'trust' && <TrustPage embedded />}
+        {tab === 'sources' && <SourceMonitorPage embedded />}
+        {tab === 'vault' && <VaultPage embedded />}
+        {tab === 'tools' && <ToolsPage embedded />}
       </Suspense>
 
       {/*
@@ -196,6 +264,46 @@ export function ProofPage() {
         line is a commit that can be read in the repository — nothing here is a
         promise about future accuracy.
       */}
+      {/* Country intel — the cross-country research panels that used to stack on the
+          /programs page now live here as ONE collapsible section (explorer stays focused).
+          They are on-demand: nothing renders mid-page between the user and the catalogue. */}
+      {programs.length > 0 && (
+        <section
+          id="country-intel"
+          aria-label="Country intel"
+          className="mt-10 scroll-mt-header rounded-xl border border-mp-border/70"
+        >
+          <button
+            type="button"
+            onClick={() => setIntelOpen((o) => !o)}
+            aria-expanded={intelOpen}
+            aria-controls="country-intel-panels"
+            className="flex w-full min-h-[48px] items-center justify-between gap-3 rounded-xl px-4 py-3 text-left font-chrome text-sm font-semibold text-mp-ink"
+          >
+            <span>{t('programs.intelTitle')}</span>
+            {intelOpen ? (
+              <ChevronUp size={15} className="text-mp-ink-tertiary" aria-hidden="true" />
+            ) : (
+              <ChevronDown size={15} className="text-mp-ink-tertiary" aria-hidden="true" />
+            )}
+          </button>
+          {intelOpen && (
+            <div id="country-intel-panels" className="border-t border-mp-border-subtle px-4 py-6 sm:px-5">
+              <AdvisoryBoard programs={programs} />
+              <ChangeBellPanel programs={programs} />
+              <RuleSentenceStrip programs={programs} />
+              <GazetteStrip programs={programs} />
+              <PresenceDays programs={programs} />
+              <FeeInvoicePanel programs={programs} />
+              <RouteMixer programs={programs} />
+              <GoldStandardSpotlight programs={programs} />
+              <ProgramsComplianceStrip />
+              <IntelWatchStrip />
+            </div>
+          )}
+        </section>
+      )}
+
       <section id="corrections" className="mt-10 scroll-mt-header border-t border-mp/60 pt-6">
         <h2 className="font-display text-lg font-semibold text-ink">Corrections</h2>
         <p className="mt-1 max-w-3xl font-body text-sm text-ink-muted">

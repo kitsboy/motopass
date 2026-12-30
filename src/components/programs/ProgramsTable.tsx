@@ -4,6 +4,7 @@ import { Check, ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react';
 import { ProofBadge } from '../ui/ProofBadge';
 import { FreshnessBadge } from '../ui/FreshnessBadge';
 import { SourcesProbedNote } from './SourcesProbedNote';
+import { ProgramTrustChip } from './ProgramTrustChip';
 import { IntelStatusBadge } from '../intel/IntelStatusBadge';
 import { CountryFlag } from '../ui/CountryTitle';
 import { BtcDualPrice } from '../BtcDualPrice';
@@ -64,7 +65,7 @@ export function ProgramsTable({
   const portfolioSet = new Set(portfolioIds);
   const compact = density === 'compact';
   const cellPad = compact ? 'py-2' : 'py-3';
-  const toggleSize = compact ? 'h-6 w-6' : 'h-7 w-7';
+  const toggleSize = 'h-11 w-11';
   const freshnessLabels = {
     fresh: t('programs.freshnessFresh'),
     recent: t('programs.freshnessRecent'),
@@ -227,6 +228,7 @@ export function ProgramsTable({
                       </span>
                     )}
                   </span>
+                  <ProgramTrustChip country={p.country} />
                   {p.highlightBtcFriendly && (
                     <span className="inline-flex items-center rounded-chip border border-mp-btc/50 bg-mp-btc-soft px-1 py-px font-mono text-[8px] uppercase tracking-wide text-mp-btc-text" title={t('programs.presetBitcoinFriendly')}>₿</span>
                   )}

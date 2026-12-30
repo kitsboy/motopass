@@ -8,6 +8,7 @@ import { CountryFlag } from '../ui/CountryTitle';
 import { IntelStatusBadge } from '../intel/IntelStatusBadge';
 import { useI18n } from '../../i18n/I18nContext';
 import { MerchantDensityBadge } from '../btcmap/MerchantDensityBadge';
+import { ProgramTrustChip } from './ProgramTrustChip';
 import { cinematicIdToNumber } from '../../lib/programAdapter';
 import { SovereigntyScoreTooltip } from './SovereigntyScoreTooltip';
 import { DecisionClocks } from './DecisionClocks';
@@ -186,7 +187,7 @@ function ProgramCardContent({
               onClick={onToggleWatch}
               aria-label={watched ? 'Remove from watch-list' : 'Watch for changes'}
               title={watched ? 'Remove from watch-list' : 'Watch for changes'}
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
                 watched
                   ? 'border-btc-orange/45 bg-btc-orange-soft/60 text-btc-orange shadow-[0_0_10px_rgba(255,149,0,0.15)]'
                   : 'border-mp-border bg-mp-section text-mp-ink-tertiary hover:border-btc-orange/30 hover:text-btc-orange'
@@ -200,7 +201,7 @@ function ProgramCardContent({
               type="button"
               onClick={onTogglePortfolio}
               aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
                 inPortfolio
                   ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
                   : 'border-mp-border bg-mp-section text-mp-ink-tertiary hover:border-mp-btc/30 hover:text-mp-btc-text'
@@ -238,6 +239,7 @@ function ProgramCardContent({
         )}
         <MerchantDensityBadge programName={program.country} programId={cinematicIdToNumber(program.id)} />
         <IntelStatusBadge programName={program.country} compact />
+        <ProgramTrustChip country={program.country} />
         <ProofBadge
           status={program.proofStatus}
           compact

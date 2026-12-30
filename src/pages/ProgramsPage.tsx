@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Download, Upload, Plus, Table, LayoutGrid, Link2, Rows3, Zap } from 'lucide-react'
+import { Download, Upload, Plus, Table, LayoutGrid, Link2, Rows3, Zap, ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { usePrograms } from '../hooks/usePrograms'
 import { usePortfolio } from '../hooks/usePortfolio'
 import { useWatchlist } from '../hooks/useWatchlist'
@@ -19,24 +19,13 @@ import {
 } from '../lib/portfolioStorage'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { toCinematicPrograms, cinematicIdToNumber } from '../lib/programAdapter'
-import { UnverifiedNote } from '../components/ui/UnverifiedNote'
 import { PageHeader } from '../components/ui/PageHeader'
-import { ProgramsOnboarding } from '../components/programs/ProgramsOnboarding'
 import { GoalFinder } from '../components/programs/GoalFinder'
-import { GoldStandardSpotlight } from '../components/programs/GoldStandardSpotlight'
-import { AdvisoryBoard } from '../components/programs/AdvisoryBoard'
-import { SelectionBoard } from '../components/programs/SelectionBoard'
-import { ChangeBellPanel } from '../components/programs/ChangeBellPanel'
-import { RuleSentenceStrip } from '../components/programs/RuleSentenceStrip'
-import { GazetteStrip } from '../components/programs/GazetteStrip'
-import { FeeInvoicePanel } from '../components/programs/FeeInvoicePanel'
-import { PresenceDays } from '../components/programs/PresenceDays'
-import { RouteMixer } from '../components/programs/RouteMixer'
-import { ProgramsComplianceStrip } from '../components/programs/ProgramsComplianceStrip'
 import { Chip } from '../components/ui/Chip'
 import { ClassyModal } from '../components/ui/ClassyModal'
 import { ProgramCard } from '../components/programs/ProgramCard'
 import { ProgramsTable } from '../components/programs/ProgramsTable'
+import { ProgramMobileRow } from '../components/programs/ProgramMobileRow'
 import { ProgramModal } from '../components/programs/ProgramModal'
 import { IntelWatchStrip } from '../components/intel/IntelWatchStrip'
 import { RowSkeleton } from '../components/LoadingSkeleton'
@@ -48,6 +37,7 @@ import { formatT } from '../i18n/format'
 import { useDisplayCurrency } from '../context/DisplayCurrencyContext'
 import { SeoHead } from '../components/SeoHead'
 import { absoluteUrl } from '../lib/seo'
+import { trackUmami } from '../lib/umami'
 import { countActiveFilters, filtersFromSearchParams, filtersToSearchParams, isDefaultFilters } from '../lib/urlState'
 import {
   type FilterPresetId,
@@ -67,13 +57,6 @@ const FILTER_PRESETS: { id: FilterPresetId; labelKey: 'programs.presetUnder100k'
   { id: 'bitcoinPolicy', labelKey: 'programs.presetBitcoinPolicy' },
 ]
 
-const iconBtn = (active: boolean) =>
-  `rounded-xl border px-2.5 py-2 font-chrome text-xs transition-all duration-fast ${
-    active
-      ? 'border-btc-orange/40 bg-btc-orange-soft text-mp-btc-text shadow-mp-glow scale-[1.02]'
-      : 'border-mp-border text-mp-ink-secondary hover:border-btc-orange/30 hover:text-mp-ink hover:scale-[1.02]'
-  }`
-
 export function ProgramsPage() {
   const { t } = useI18n()
   const { priceFor } = useDisplayCurrency()
@@ -87,9 +70,12 @@ export function ProgramsPage() {
   const view = (searchParams.get('view') === 'card' ? 'card' : 'table') as 'table' | 'card'
   const [active, setActive] = useState<CinematicProgram | null>(null)
   const [modalTab, setModalTab] = useState<ProgramModalTab>('Overview')
+  const [toolsOpen, setToolsOpen] = useState(false)
+  const toolsRef = useRef<HTMLDivElement | null>(null)
   const openProgram = useCallback((program: CinematicProgram) => {
     setModalTab('Overview')
     setActive(program)
+    trackUmami('program_open', { program: program.country ?? program.id, tier: program.tier })
   }, [])
   const openEvidence = useCallback((program: CinematicProgram) => {
     setModalTab('Evidence')
@@ -111,6 +97,23 @@ export function ProgramsPage() {
   useEffect(() => {
     saveSessionFilterPresets(activeFilterPresetsFromFilters(filters))
   }, [filters])
+
+  // Close the Tools overflow menu on outside click or Escape.
+  useEffect(() => {
+    if (!toolsOpen) return
+    const onPointer = (e: PointerEvent) => {
+      if (toolsRef.current && !toolsRef.current.contains(e.target as Node)) setToolsOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setToolsOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [toolsOpen])
 
   useEffect(() => {
     const programId = searchParams.get('program')
@@ -144,6 +147,7 @@ export function ProgramsPage() {
 
   const setViewMode = useCallback((v: 'table' | 'card') => {
     setSearchParams(filtersToSearchParams(filters, v), { replace: true })
+    setToolsOpen(false)
   }, [filters, setSearchParams])
 
   const clearFilters = useCallback(() => {
@@ -151,6 +155,15 @@ export function ProgramsPage() {
   }, [setSearchParams])
 
   const debouncedSearch = useDebouncedValue(filters.search, 150)
+  // Nova §9: fire program_search_started once per session when the user actually
+  // begins typing a search — the funnel top for the explorer.
+  const searchTrackedRef = useRef(false)
+  useEffect(() => {
+    if (filters.search.trim() && !searchTrackedRef.current) {
+      searchTrackedRef.current = true
+      trackUmami('program_search_started')
+    }
+  }, [filters.search])
   const filtered = useMemo(
     () => filterPrograms(programs, { ...filters, search: debouncedSearch }),
     [programs, filters, debouncedSearch],
@@ -175,22 +188,11 @@ export function ProgramsPage() {
     return counts
   }, [programs, filters])
 
-  const handleExportAll = () => {
-    const blob = new Blob([exportProgramsJson(programs)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'motopass-programs.json'
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
   const handleExportFiltered = () => {
-    const filteredIds = filtered.map((p) => p.id)
     const blob = new Blob([
       exportProgramsJson(filtered, {
         filter_snapshot: filters,
-        program_ids: filteredIds,
+        program_ids: filtered.map((p) => p.id),
         count: filtered.length,
       }),
     ], { type: 'application/json' })
@@ -200,6 +202,7 @@ export function ProgramsPage() {
     a.download = 'motopass-programs-filtered.json'
     a.click()
     URL.revokeObjectURL(url)
+    setToolsOpen(false)
   }
 
   const handleCopyShareUrl = async () => {
@@ -212,6 +215,7 @@ export function ProgramsPage() {
     } catch {
       setShareCopied(false)
     }
+    setToolsOpen(false)
   }
 
   const processImportText = async (raw: string) => {
@@ -226,6 +230,7 @@ export function ProgramsPage() {
   }
 
   const handleImport = () => {
+    setToolsOpen(false)
     const input = document.createElement('input')
     input.type = 'file'
     input.accept = '.json,application/json'
@@ -288,6 +293,7 @@ export function ProgramsPage() {
   const handleAddToStack = (program: CinematicProgram) => {
     handleTogglePortfolio(program)
     setActive(null)
+    trackUmami('program_add_to_plan', { program: program.country ?? program.id })
   }
 
   const isInPortfolio = (program: CinematicProgram) =>
@@ -333,62 +339,60 @@ export function ProgramsPage() {
           title={t('programs.title')}
           description={t('programs.description')}
           actions={
-            <>
-              <div className="hidden items-center gap-1 rounded-chip bg-mp-section p-1 sm:flex">
-                <button type="button" onClick={() => setViewMode('table')} className={iconBtn(view === 'table')} aria-label={t('programs.tableView')}>
-                  <Table size={14} />
-
-                </button>
-                <button type="button" onClick={() => setViewMode('card')} className={iconBtn(view === 'card')} aria-label={t('programs.cardView')}>
-                  <LayoutGrid size={14} />
-                </button>
-              </div>
-              {view === 'table' && (
-                <button
-                  type="button"
-                  onClick={() => setTableDensity((d) => (d === 'compact' ? 'comfortable' : 'compact'))}
-                  className={iconBtn(tableDensity === 'compact')}
-                  title={tableDensity === 'compact' ? t('programs.tableComfortable') : t('programs.tableCompact')}
-                  aria-label={tableDensity === 'compact' ? t('programs.tableComfortable') : t('programs.tableCompact')}
-                  aria-pressed={tableDensity === 'compact'}
+            <div className="relative" ref={toolsRef}>
+              <button
+                type="button"
+                onClick={() => setToolsOpen((o) => !o)}
+                aria-expanded={toolsOpen}
+                aria-haspopup="menu"
+                className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-mp-border bg-mp-card px-4 font-chrome text-sm text-mp-ink-secondary transition-colors hover:border-btc-orange/40 hover:text-mp-ink"
+              >
+                <SlidersHorizontal size={15} aria-hidden="true" />
+                {t('programs.toolsMenu')}
+                <ChevronDown size={13} aria-hidden="true" className={toolsOpen ? 'rotate-180' : ''} />
+              </button>
+              {toolsOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 top-full z-30 mt-2 w-56 rounded-xl border border-mp-border bg-mp-card p-1.5 shadow-mp-3"
                 >
-                  <Rows3 size={14} />
-                </button>
+                  <MenuRow icon={<Table size={14} aria-hidden="true" />} label={t('programs.toolsViewTable')} onClick={() => setViewMode('table')} active={view === 'table'} />
+                  <MenuRow icon={<LayoutGrid size={14} aria-hidden="true" />} label={t('programs.toolsViewCards')} onClick={() => setViewMode('card')} active={view === 'card'} />
+                  {view === 'table' && (
+                    <MenuRow
+                      icon={<Rows3 size={14} aria-hidden="true" />}
+                      label={tableDensity === 'compact' ? t('programs.toolsDensity') : t('programs.toolsDensity')}
+                      onClick={() => { setTableDensity((d) => (d === 'compact' ? 'comfortable' : 'compact')); setToolsOpen(false) }}
+                      checked={tableDensity === 'compact'}
+                    />
+                  )}
+                  <div className="my-1 h-px bg-mp-border-subtle" aria-hidden="true" />
+                  <MenuRow icon={<Link2 size={14} aria-hidden="true" />} label={shareCopied ? t('programs.shareCopied') : t('programs.toolsShare')} onClick={handleCopyShareUrl} />
+                  <MenuRow icon={<Download size={14} aria-hidden="true" />} label={t('programs.toolsExport')} onClick={handleExportFiltered} />
+                  <MenuRow icon={<Upload size={14} aria-hidden="true" />} label={t('programs.toolsImport')} onClick={handleImport} />
+                  <div className="my-1 h-px bg-mp-border-subtle" aria-hidden="true" />
+                  <MenuRow icon={<Plus size={14} aria-hidden="true" />} label={t('programs.toolsAdd')} onClick={() => { setAddOpen(true); setToolsOpen(false) }} />
+                </div>
               )}
-              <button
-                type="button"
-                onClick={handleCopyShareUrl}
-                className={iconBtn(shareCopied)}
-                title={shareCopied ? t('programs.shareCopied') : t('programs.shareUrl')}
-                aria-label={shareCopied ? t('programs.shareCopied') : t('programs.shareUrl')}
-              >
-                <Link2 size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={handleExportFiltered}
-                className={iconBtn(false)}
-                title={t('programs.exportFiltered')}
-                aria-label={t('programs.exportFiltered')}
-              >
-                <Download size={14} />
-              </button>
-              <button type="button" onClick={handleExportAll} className={iconBtn(false)} title={t('programs.export')} aria-label={t('programs.export')}>
-                <Download size={14} />
-              </button>
-              <button type="button" onClick={handleImport} className={iconBtn(false)} title={t('programs.import')} aria-label={t('programs.import')}>
-                <Upload size={14} />
-              </button>
-              <button type="button" onClick={() => setAddOpen(true)} className={iconBtn(false)} title={t('programs.addProgram')} aria-label={t('programs.addProgram')}>
-                <Plus size={14} />
-              </button>
-            </>
+            </div>
           }
         />
 
-        <UnverifiedNote />
-
-        <ProgramsOnboarding />
+        {/* One compact trust note — replaces the "READING THE BADGES" wall and the old
+            UnverifiedNote banner. Receipts, never deficiencies: sourced vs not traced. */}
+        <details className="group mb-6 max-w-3xl rounded-xl border border-mp-border/70 bg-mp-section/40 px-4 py-2.5">
+          <summary className="cursor-pointer list-none font-chrome text-sm text-mp-ink-secondary">
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 rounded-full bg-mp-proof"
+              />
+              {t('programs.legendTitle')}
+              <ChevronDown size={13} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+            </span>
+          </summary>
+          <p className="mt-2 text-xs leading-relaxed text-mp-ink-secondary">{t('programs.legendBody')}</p>
+        </details>
 
         {!loading && !error && programs.length > 0 && (
           <GoalFinder
@@ -400,340 +404,282 @@ export function ProgramsPage() {
           />
         )}
 
-        {!loading && !error && programs.length > 0 && (
-          <>
-            <SelectionBoard
-              shown={filtered}
-              all={programs}
-              regionCounts={regionCounts}
-              regionFilter={regionFilter}
-              onRegion={(region) => patchFilters({ region })}
-            />
-            <AdvisoryBoard programs={programs} />
-            <ChangeBellPanel programs={programs} />
-            <RuleSentenceStrip programs={programs} />
-            <GazetteStrip programs={programs} />
-            <PresenceDays programs={programs} />
-            <FeeInvoicePanel programs={programs} />
-            <RouteMixer programs={programs} />
-            <GoldStandardSpotlight programs={programs} />
-            <ProgramsComplianceStrip />
-          </>
-        )}
-
-        {/* Reserved-space shimmer for the deferred flagship/compliance sections so they
-            load in-place below the header instead of mounting and shifting the viewport */}
-        {loading && (
-          <div aria-hidden role="status" aria-busy="true" aria-label={t('programs.loadingAria')}>
-            <section className="mb-10" aria-hidden>
-              <div className="mb-5 max-w-2xl">
-                <span className="skeleton-shimmer block h-3 w-32" />
-                <span className="skeleton-shimmer block h-6 w-64 mt-2" />
-                <span className="skeleton-shimmer block h-4 w-full max-w-md mt-2" />
-              </div>
-              {/* Match real GoldStandardSpotlight cards on mobile: 1-col below md,
-                  each card ~239px tall. Reserving the same height keeps the swap stable. */}
-              <div className="grid gap-4 md:grid-cols-2">
-                <span className="skeleton-shimmer min-h-[239px]" />
-                <span className="skeleton-shimmer min-h-[239px]" />
-              </div>
-            </section>
-            <section className="mb-10" aria-hidden>
-              <div className="mb-4 flex items-end justify-between gap-3">
-                <div>
-                  <span className="skeleton-shimmer block h-3 w-28" />
-                  <span className="skeleton-shimmer block h-6 w-48 mt-1.5" />
-                </div>
-                <span className="skeleton-shimmer block h-4 w-32" />
-              </div>
-              {/* Match the real ComplianceClock grid: on mobile (below sm) it stacks
-                  up to 4 flagship cards vertically (~266px each). Reserving the same
-                  stacked height keeps the swap layout-stable instead of growing ~800px
-                  and shoving the search + grid down. */}
-              <div className="grid gap-3 sm:grid-cols-2">
-                {[0, 1, 2, 3].map(i => (
-                  <span key={i} className="skeleton-shimmer block min-h-[250px] w-full" />
-                ))}
-              </div>
-            </section>
-          </div>
-        )}
-
-        <div className="mb-6">
-          <IntelWatchStrip />
-        </div>
-
-        {error && <ProgramsLoadError message={error} />}
-        {importErrorCode && (
-          <p className="mb-4 text-sm text-status-red field-error-shake" role="alert">
-            {t('programs.importError')}: {t(`programs.importError.${importErrorCode}` as 'programs.importError.INVALID_JSON')}
-            <span className="ml-2 font-mono text-[11px] text-mp-ink-muted">[{importErrorCode}]</span>
-          </p>
-        )}
-
-        {importDragOver && (
-          <div
-            className="mb-4 rounded-2xl border-2 border-dashed border-btc-orange/50 bg-btc-orange-soft/30 px-4 py-6 text-center text-sm text-mp-btc-text"
-            role="status"
+        {/* Explorer: the grid IS the page. Region rail is sticky on desktop (a slim left
+            column); filter presets + result grid on the right. IntelWatchStrip (change feed)
+            stays only as one collapsible strip at the bottom, never mid-page. */}
+        <div className={`grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[200px_1fr] ${loading ? 'opacity-60 pointer-events-none' : ''}`}>
+          <aside
+            className="programs-filter-rail lg:sticky lg:top-24 lg:self-start"
+            aria-label={t('programs.filterRegion')}
           >
-            {t('programs.importDrop')}
-          </div>
-        )}
-
-        <div className="mb-6">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <input
-              type="search"
-              value={filters.search}
-              onChange={(e) => patchFilters({ search: e.target.value })}
-              placeholder={t('programs.search')}
-              className="input-field flex-1 min-w-[12rem]"
-            />
-            <button
-              type="button"
-              onClick={() => patchFilters(applyLightningPreset(filters))}
-              className={filters.lightningOnly ? 'chip-active text-xs inline-flex items-center gap-1' : 'chip text-xs inline-flex items-center gap-1 hover:border-mp-btc/40'}
-              aria-pressed={filters.lightningOnly}
-              title={t('programs.presetLightning')}
-            >
-              <Zap size={12} aria-hidden="true" />
-              {t('programs.presetLightning')}
-            </button>
-          </div>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className="font-chrome text-[11px] uppercase tracking-wide text-mp-ink-tertiary">
-              {t('programs.filterPresets')}
+            <span className="font-chrome text-[11px] uppercase tracking-wide text-mp-ink-tertiary lg:block lg:mb-3">
+              {t('programs.filterRegion')}
             </span>
-            {FILTER_PRESETS.map(({ id, labelKey }) => (
+            <div className="programs-region-scroll mt-2 flex gap-2 overflow-x-auto pb-2 lg:mt-0 lg:flex-col lg:overflow-visible lg:pb-0">
+              {regions.map((r) => (
+                <Chip
+                  key={r}
+                  label={r === 'All' ? t('programs.all') : r}
+                  active={regionFilter === r}
+                  onClick={() => patchFilters({ region: r })}
+                  count={regionCounts[r] ?? 0}
+                />
+              ))}
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            {/* Search + quick presets (Budget / Lightning / BTC-friendly / BTC policy). */}
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <input
+                type="search"
+                value={filters.search}
+                onChange={(e) => patchFilters({ search: e.target.value })}
+                placeholder={t('programs.search')}
+                aria-label={t('programs.search')}
+                className="input-field flex-1 min-w-[12rem]"
+              />
               <button
-                key={id}
                 type="button"
-                aria-pressed={isFilterPresetActive(id, filters)}
-                onClick={() => patchFilters(toggleFilterPreset(id, filters))}
-                className={isFilterPresetActive(id, filters) ? 'chip-active text-xs' : 'chip text-xs'}
+                onClick={() => patchFilters(applyLightningPreset(filters))}
+                className={filters.lightningOnly ? 'chip-active text-xs inline-flex items-center gap-1 min-h-[44px]' : 'chip text-xs inline-flex items-center gap-1 hover:border-mp-btc/40 min-h-[44px]'}
+                aria-pressed={filters.lightningOnly}
+                title={t('programs.presetLightning')}
               >
-                {t(labelKey)}
-                {!loading && !error && id === 'bitcoinFriendly' && <span className="ms-1 font-mono text-[10px] opacity-70">{btcTierCounts.friendly}</span>}
-                {!loading && !error && id === 'bitcoinPolicy' && <span className="ms-1 font-mono text-[10px] opacity-70">{btcTierCounts.policy}</span>}
+                <Zap size={12} aria-hidden="true" />
+                {t('programs.presetLightning')}
               </button>
-            ))}
-          </div>
-          <p className="mb-3 text-[11px] text-mp-ink-tertiary">{t('programs.btcTierNote')}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowAdvanced((s) => !s)}
-              aria-expanded={showAdvanced}
-              aria-controls={advancedId}
-              className="font-chrome text-xs text-mp-ink-tertiary hover:text-mp-ink inline-flex items-center gap-1.5"
-            >
-              {showAdvanced ? t('programs.hideAdvanced') : t('programs.showAdvanced')}
-              {activeFilterCount > 0 && (
-                <span className="rounded-full bg-btc-orange-soft px-1.5 py-0.5 text-[10px] font-semibold text-mp-btc-text">
-                  {formatT(t, 'programs.filtersActive', { count: activeFilterCount })}
-                </span>
-              )}
-            </button>
-            {!isDefaultFilters(filters) && (
-              <button type="button" onClick={clearFilters} className="font-chrome text-xs text-accent hover:underline">
-                {t('programs.clearFilters')}
-              </button>
-            )}
-          </div>
-          {showAdvanced && (
-            <div id={advancedId} className="card-muted mt-3 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <select
-                  value={filters.category}
-                  onChange={(e) => patchFilters({ category: e.target.value })}
-                  className="select-field"
+            </div>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              {FILTER_PRESETS.map(({ id, labelKey }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={isFilterPresetActive(id, filters)}
+                  onClick={() => patchFilters(toggleFilterPreset(id, filters))}
+                  className={(isFilterPresetActive(id, filters) ? 'chip-active text-xs' : 'chip text-xs') + ' min-h-[44px] inline-flex items-center'}
                 >
-                  {categories.map((c) => (
-                    <option key={c}>{c === 'All' ? t('programs.all') : c}</option>
-                  ))}
-                </select>
-                <label className="flex items-center gap-2 text-sm text-ink-secondary sm:col-span-2">
-                  <input
-                    type="checkbox"
-                    checked={filters.lightningOnly}
-                    onChange={(e) => patchFilters({ lightningOnly: e.target.checked })}
-                    className="accent-btc-orange w-4 h-4"
-                  />
-                  {t('programs.lightningOnly')}
-                </label>
-              </div>
-              <div>
-                <label className="text-xs font-medium text-ink-muted mb-1 block">
-                  {t('programs.sovereigntyRange')}: {filters.minSovereignty}–{filters.maxSovereignty}/10
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  <input
-                    type="range"
-                    min={0}
-                    max={10}
-                    step={1}
-                    value={filters.minSovereignty}
-                    onChange={(e) => patchFilters({ minSovereignty: Math.min(Number(e.target.value), filters.maxSovereignty) })}
-                    className="w-full accent-btc-orange h-2"
-                    aria-label={t('programs.minSovereignty')}
-                  />
-                  <input
-                    type="range"
-                    min={0}
-                    max={10}
-                    step={1}
-                    value={filters.maxSovereignty}
-                    onChange={(e) => patchFilters({ maxSovereignty: Math.max(Number(e.target.value), filters.minSovereignty) })}
-                    className="w-full accent-btc-orange h-2"
-                    aria-label={t('programs.maxSovereignty')}
-                  />
+                  {t(labelKey)}
+                  {!loading && !error && id === 'bitcoinFriendly' && <span className="ms-1 font-mono text-[10px] opacity-70">{btcTierCounts.friendly}</span>}
+                  {!loading && !error && id === 'bitcoinPolicy' && <span className="ms-1 font-mono text-[10px] opacity-70">{btcTierCounts.policy}</span>}
+                </button>
+              ))}
+            </div>
+            <p className="mb-3 text-[11px] text-mp-ink-tertiary">{t('programs.btcTierNote')}</p>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAdvanced((s) => !s)}
+                aria-expanded={showAdvanced}
+                aria-controls={advancedId}
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-chrome text-xs text-mp-ink-tertiary hover:text-mp-ink"
+              >
+                {showAdvanced ? t('programs.hideAdvanced') : t('programs.showAdvanced')}
+                {activeFilterCount > 0 && (
+                  <span className="rounded-full bg-btc-orange-soft px-1.5 py-0.5 text-[10px] font-semibold text-mp-btc-text">
+                    {formatT(t, 'programs.filtersActive', { count: activeFilterCount })}
+                  </span>
+                )}
+              </button>
+              {!isDefaultFilters(filters) && (
+                <button type="button" onClick={clearFilters} className="inline-flex min-h-[44px] items-center font-chrome text-xs text-accent hover:underline">
+                  {t('programs.clearFilters')}
+                </button>
+              )}
+            </div>
+            {showAdvanced && (
+              <div id={advancedId} className="card-muted mt-3 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-medium text-ink-muted">{t('programs.filterGoal')}</span>
+                    <select
+                      value={filters.category}
+                      onChange={(e) => patchFilters({ category: e.target.value })}
+                      aria-label={t('programs.filterGoal')}
+                      className="select-field w-full"
+                    >
+                      {categories.map((c) => (
+                        <option key={c}>{c === 'All' ? t('programs.all') : c}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-2 text-sm text-ink-secondary sm:col-span-2">
+                    <input
+                      type="checkbox"
+                      checked={filters.lightningOnly}
+                      onChange={(e) => patchFilters({ lightningOnly: e.target.checked })}
+                      className="accent-btc-orange h-5 w-5"
+                    />
+                    {t('programs.lightningOnly')}
+                  </label>
                 </div>
-              </div>
-              {[
-                { labelKey: 'programs.minInvestment' as const, key: 'minInvestment' as const, max: 15000000, step: 25000 },
-                { labelKey: 'programs.maxInvestment' as const, key: 'maxInvestment' as const, max: 15000000, step: 50000 },
-                { labelKey: 'programs.minCryptoScore' as const, key: 'minCryptoScore' as const, max: 10, step: 1 },
-              ].map(({ labelKey, key, max, step }) => {
-                const isMoney = key !== 'minCryptoScore'
-                const priced = isMoney ? priceFor(filters[key]) : null
-                const valueLabel = isMoney && priced ? `${priced.primary} (~${priced.secondary})` : String(filters[key])
-                return (
-                  <div key={key}>
-                    <label className="text-xs font-medium text-ink-muted mb-1 block">
-                      {t(labelKey)}: {valueLabel}
-                    </label>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-ink-muted">
+                    {t('programs.filterSovereignty')}: {filters.minSovereignty}–{filters.maxSovereignty}/10
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
                     <input
                       type="range"
                       min={0}
-                      max={max}
-                      step={step}
-                      value={filters[key]}
-                      onChange={(e) => patchFilters({ [key]: Number(e.target.value) } as Partial<ProgramFilters>)}
+                      max={10}
+                      step={1}
+                      value={filters.minSovereignty}
+                      onChange={(e) => patchFilters({ minSovereignty: Math.min(Number(e.target.value), filters.maxSovereignty) })}
                       className="w-full accent-btc-orange h-2"
+                      aria-label={t('programs.minSovereignty')}
+                    />
+                    <input
+                      type="range"
+                      min={0}
+                      max={10}
+                      step={1}
+                      value={filters.maxSovereignty}
+                      onChange={(e) => patchFilters({ maxSovereignty: Math.max(Number(e.target.value), filters.minSovereignty) })}
+                      className="w-full accent-btc-orange h-2"
+                      aria-label={t('programs.maxSovereignty')}
                     />
                   </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        {loading &&
-          (view === 'table' ? (
-            <>
-              {/* Desktop table view loads a tall table, so reserve table height on sm+.
-                  On mobile (<640px) the real grid is ALWAYS shown even in table view
-                  (table is `hidden sm:block`, grid only `sm:hidden`), so mobile gets the
-                  full grid reserve to keep the swap height-stable. */}
-              <div className="hidden sm:block">
-                <RowSkeleton count={6} />
-              </div>
-              <div
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm:hidden"
-                role="status"
-                aria-busy="true"
-                aria-label={t('programs.loadingAria')}
-              >
-                {Array.from({ length: 50 }).map((_, i) => (
-                  <div key={i} className="skeleton-shimmer min-h-[251px] rounded-card" />
-                ))}
-              </div>
-            </>
-          ) : (
-            <div
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
-              role="status"
-              aria-busy="true"
-              aria-label={t('programs.loadingAria')}
-            >
-              {Array.from({ length: 50 }).map((_, i) => (
-                <div key={i} className="skeleton-shimmer min-h-[251px] rounded-card" />
-              ))}
-            </div>
-          ))}
-
-        {!loading && (
-          <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[200px_1fr]">
-            <aside className="programs-filter-rail lg:sticky lg:top-24 lg:self-start">
-              <span className="font-chrome text-[11px] uppercase tracking-wide text-mp-ink-tertiary lg:block lg:mb-3">
-                {t('programs.region')}
-              </span>
-              <div className="programs-region-scroll mt-2 flex gap-2 overflow-x-auto pb-2 lg:mt-0 lg:flex-col lg:overflow-visible lg:pb-0">
-                {regions.map((r) => (
-                  <Chip
-                    key={r}
-                    label={r === 'All' ? t('programs.all') : r}
-                    active={regionFilter === r}
-                    onClick={() => patchFilters({ region: r })}
-                    count={regionCounts[r] ?? 0}
-                  />
-                ))}
-              </div>
-            </aside>
-
-            <div className="min-w-0">
-              {cinematic.length === 0 && (
-                <div className="text-center py-16 rounded-2xl border border-mp-border glass-card">
-                  <p className="text-mp-ink-tertiary mb-2">{t('programs.noMatch')}</p>
-                  <p className="text-sm text-mp-ink-muted mb-6">{t('programs.emptySuggest')}</p>
-                  <div className="flex flex-wrap items-center justify-center gap-2">
-                    {FILTER_PRESETS.map(({ id, labelKey }) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => patchFilters(toggleFilterPreset(id, DEFAULT_FILTERS))}
-                        className="chip text-xs hover:border-mp-btc/40"
-                      >
-                        {t(labelKey)}
-                      </button>
-                    ))}
-                    {!isDefaultFilters(filters) && (
-                      <button type="button" onClick={clearFilters} className="chip text-xs text-accent hover:underline">
-                        {t('programs.clearFilters')}
-                      </button>
-                    )}
-                  </div>
                 </div>
-              )}
-
-              {cinematic.length > 0 && (
-                <>
-                  {view === 'table' && (
-                    <div className="hidden sm:block min-w-0 overflow-x-auto overflow-y-clip">
-                      <ProgramsTable
-                        programs={cinematic}
-                        onSelect={openProgram}
-                        portfolioIds={portfolio}
-                        onTogglePortfolio={handleTogglePortfolio}
-                        density={tableDensity}
+                {[
+                  { labelKey: 'programs.minInvestment' as const, key: 'minInvestment' as const, max: 15000000, step: 25000 },
+                  { labelKey: 'programs.maxInvestment' as const, key: 'maxInvestment' as const, max: 15000000, step: 50000 },
+                  { labelKey: 'programs.minCryptoScore' as const, key: 'minCryptoScore' as const, max: 10, step: 1 },
+                ].map(({ labelKey, key, max, step }) => {
+                  const isMoney = key !== 'minCryptoScore'
+                  const priced = isMoney ? priceFor(filters[key]) : null
+                  const valueLabel = isMoney && priced ? `${priced.primary} (~${priced.secondary})` : String(filters[key])
+                  return (
+                    <div key={key}>
+                      <label className="mb-1 block text-xs font-medium text-ink-muted">
+                        {t(labelKey)}: {valueLabel}
+                      </label>
+                      <input
+                        type="range"
+                        min={0}
+                        max={max}
+                        step={step}
+                        value={filters[key]}
+                        onChange={(e) => patchFilters({ [key]: Number(e.target.value) } as Partial<ProgramFilters>)}
+                        className="w-full accent-btc-orange h-2"
+                        aria-label={t(labelKey)}
                       />
                     </div>
-                  )}
-                  <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 ${view === 'table' ? 'sm:hidden' : ''}`}>
-                    {cinematic.map((p, i) => (
-                      <ProgramCard
-                        key={p.id}
-                        program={p}
-                        onSelect={openProgram}
-                        onShowEvidence={openEvidence}
-                        index={i}
-                        inPortfolio={isInPortfolio(p)}
-                        onTogglePortfolio={handleTogglePortfolio}
-                        watched={isWatchedProgram(p)}
-                        onToggleWatch={handleToggleWatch}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
+                  )
+                })}
+              </div>
+            )}
 
-              {portfolio.length > 0 && (
-                <p className="mt-6 font-mono text-[11px] text-mp-ink-tertiary">
-                  {portfolio.length} {t('programs.inStack')}
-                </p>
-              )}
-            </div>
+            {loading && <RowSkeleton count={6} />}
+
+            {!loading && error && <ProgramsLoadError message={error} />}
+            {importErrorCode && (
+              <p className="mb-4 text-sm text-status-red field-error-shake" role="alert">
+                {t('programs.importError')}: {t(`programs.importError.${importErrorCode}` as 'programs.importError.INVALID_JSON')}
+                <span className="ml-2 font-mono text-[11px] text-mp-ink-muted">[{importErrorCode}]</span>
+              </p>
+            )}
+            {importDragOver && (
+              <div
+                className="mb-4 rounded-2xl border-2 border-dashed border-btc-orange/50 bg-btc-orange-soft/30 px-4 py-6 text-center text-sm text-mp-btc-text"
+                role="status"
+              >
+                {t('programs.importDrop')}
+              </div>
+            )}
+
+            {!loading && (
+              <>
+                <div className="mb-3 flex items-center justify-between gap-3" aria-live="polite">
+                  <p className="font-mono text-xs text-mp-ink-secondary">
+                    {formatT(t, 'programs.resultCount', { count: cinematic.length })}
+                  </p>
+                  {portfolio.length > 0 && (
+                    <p className="font-mono text-[11px] text-mp-ink-tertiary text-right">
+                      {portfolio.length} {t('programs.inStack')}
+                    </p>
+                  )}
+                </div>
+
+                {cinematic.length === 0 && (
+                  <div className="py-16 text-center rounded-2xl border border-mp-border glass-card">
+                    <p className="font-display text-xl text-mp-ink mb-2">{t('programs.emptyTitle')}</p>
+                    <p className="text-sm text-mp-ink-muted mb-6">{t('programs.emptyBody')}</p>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      {FILTER_PRESETS.map(({ id, labelKey }) => (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => patchFilters(toggleFilterPreset(id, DEFAULT_FILTERS))}
+                          className="chip text-xs hover:border-mp-btc/40 min-h-[44px]"
+                        >
+                          {t(labelKey)}
+                        </button>
+                      ))}
+                      {!isDefaultFilters(filters) && (
+                        <button type="button" onClick={clearFilters} className="chip text-xs text-accent hover:underline min-h-[44px]">
+                          {t('programs.clearFilters')}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {cinematic.length > 0 && (
+                  <>
+                    {view === 'table' && (
+                      <>
+                        {/* Desktop: the dense table. Mobile: compact rows (not the 700px card)
+                            so 21 programs don't become a 17,000px scroll. */}
+                        <div className="hidden sm:block min-w-0 overflow-x-auto overflow-y-clip">
+                          <ProgramsTable
+                            programs={cinematic}
+                            onSelect={openProgram}
+                            portfolioIds={portfolio}
+                            onTogglePortfolio={handleTogglePortfolio}
+                            density={tableDensity}
+                          />
+                        </div>
+                        <div className="space-y-2 sm:hidden">
+                          {cinematic.map((p) => (
+                            <ProgramMobileRow key={p.id} program={p} onSelect={openProgram} />
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 ${view === 'table' ? 'hidden' : ''}`}>
+                      {cinematic.map((p, i) => (
+                        <ProgramCard
+                          key={p.id}
+                          program={p}
+                          onSelect={openProgram}
+                          onShowEvidence={openEvidence}
+                          index={i}
+                          inPortfolio={isInPortfolio(p)}
+                          onTogglePortfolio={handleTogglePortfolio}
+                          watched={isWatchedProgram(p)}
+                          onToggleWatch={handleToggleWatch}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
           </div>
+        </div>
+
+        {/* Change feed — one collapsible strip at the very bottom, never mid-page. */}
+        {!loading && (
+          <details className="group mt-12 rounded-xl border border-mp-border/70">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-chrome text-sm text-mp-ink-secondary">
+              <span>{t('programs.intelWatch')}</span>
+              <ChevronDown size={14} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-mp-border-subtle px-4 py-4">
+              <IntelWatchStrip />
+            </div>
+          </details>
         )}
       </div>
 
@@ -767,15 +713,39 @@ export function ProgramsPage() {
             onKeyDown={(e) => { if (e.key === 'Enter') submitNewProgram() }}
           />
           <div className="flex gap-2 justify-end pt-2">
-            <button type="button" onClick={() => { setAddOpen(false); setNewName('') }} className="btn-secondary text-sm">
+            <button type="button" onClick={() => { setAddOpen(false); setNewName('') }} className="btn-secondary text-sm min-h-[44px]">
               {t('common.cancel')}
             </button>
-            <button type="button" onClick={submitNewProgram} disabled={!newName.trim()} className="btn-primary text-sm">
+            <button type="button" onClick={submitNewProgram} disabled={!newName.trim()} className="btn-primary text-sm min-h-[44px]">
               {t('programs.addProgramSubmit')}
             </button>
           </div>
         </div>
       </ClassyModal>
     </div>
+  )
+}
+
+function MenuRow({ icon, label, onClick, active = false, checked = false }: {
+  icon: React.ReactNode
+  label: string
+  onClick: () => void
+  active?: boolean
+  checked?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked={active || checked || undefined}
+      onClick={onClick}
+      className={`flex w-full min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+        active || checked ? 'bg-btc-orange-soft/60 font-medium text-mp-ink' : 'text-mp-ink-secondary hover:bg-mp-section hover:text-mp-ink'
+      }`}
+    >
+      {icon}
+      <span className="flex-1">{label}</span>
+      {(active || checked) && <span className="text-mp-btc-text" aria-hidden="true">✓</span>}
+    </button>
   )
 }
