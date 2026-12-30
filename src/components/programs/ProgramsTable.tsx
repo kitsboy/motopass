@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Check, ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react';
 import { ProofBadge } from '../ui/ProofBadge';
 import { FreshnessBadge } from '../ui/FreshnessBadge';
@@ -18,6 +18,7 @@ import { cinematicIdToNumber } from '../../lib/programAdapter';
 import { SovereigntyScoreTooltip } from './SovereigntyScoreTooltip';
 import { DecisionClocks } from './DecisionClocks';
 import { gazetteHits, gazetteLine } from '../../lib/gazetteWatch';
+import { spring } from '../../lib/motion';
 
 interface ProgramsTableProps {
   programs: Program[];
@@ -56,6 +57,7 @@ export function ProgramsTable({
   density = 'comfortable',
 }: ProgramsTableProps) {
   const { t } = useI18n();
+  const reduceMotion = useReducedMotion();
   const [scoreSort, setScoreSort] = useState<SortDir>(null);
   const [factsSort, setFactsSort] = useState<SortDir>(null);
   const facts = useMemo(
@@ -187,10 +189,12 @@ export function ProgramsTable({
             >
               {onTogglePortfolio && (
                 <td className={`border-b border-mp-border-subtle ${cellPad} pe-2 ${isFlagship ? 'shadow-[inset_3px_0_0_0_var(--mp-accent-btc)]' : ''}`}>
-                  <button
+                  <motion.button
                     type="button"
                     onClick={handleToggle}
                     aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
+                    aria-pressed={inPortfolio}
+                    whileTap={reduceMotion ? undefined : { scale: 0.8, transition: spring.snappy }}
                     className={`flex ${toggleSize} items-center justify-center rounded-full border transition-colors duration-fast ${
                       inPortfolio
                         ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
@@ -198,7 +202,7 @@ export function ProgramsTable({
                     }`}
                   >
                     <Check size={13} strokeWidth={inPortfolio ? 2.5 : 2} />
-                  </button>
+                  </motion.button>
                 </td>
               )}
               <td className={`border-b border-mp-border-subtle ${cellPad} pe-4`}>
