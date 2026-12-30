@@ -19,7 +19,7 @@ export function BtcMapReportVenue({
   if (variant === 'inline') {
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-muted font-chrome">
-        <span className="text-ink-muted/80">
+        <span className="text-ink-muted">
           {t('btcmap.reportTitle')}
           {programName ? ` (${programName})` : ''}:
         </span>
@@ -31,7 +31,7 @@ export function BtcMapReportVenue({
         >
           <Plus size={11} aria-hidden /> {t('btcmap.reportWeb')}
         </a>
-        <span className="text-ink-muted/40">·</span>
+        <span className="text-ink-muted">·</span>
         <a
           href={btcMapCliRepoUrl()}
           target="_blank"

@@ -36,7 +36,7 @@ export function PitchRoadmapTimeline({ links, nextLabel }: PitchRoadmapTimelineP
                   <span className="flex-1">{t(key)}</span>
                   <ArrowUpRight size={12} className="shrink-0 mt-0.5 opacity-60 group-hover:opacity-100" aria-hidden />
                 </span>
-                <span className="mt-0.5 block pl-5 font-mono text-[10px] text-ink-muted/80">{to.replace(/^https?:\/\//, '')}</span>
+                <span className="mt-0.5 block pl-5 font-mono text-[10px] text-ink-muted">{to.replace(/^https?:\/\//, '')}</span>
               </a>
             ) : (
               <Link
@@ -47,7 +47,7 @@ export function PitchRoadmapTimeline({ links, nextLabel }: PitchRoadmapTimelineP
                   <span className="text-mp-btc-text shrink-0">→</span>
                   <span className="flex-1">{t(key)}</span>
                 </span>
-                <span className="mt-0.5 block pl-5 font-mono text-[10px] text-ink-muted/80">{to}</span>
+                <span className="mt-0.5 block pl-5 font-mono text-[10px] text-ink-muted">{to}</span>
               </Link>
             )}
           </li>

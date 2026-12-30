@@ -225,7 +225,7 @@ export function DistressedFilterDirectory({
               : formatT(t, 'distressed.listingCount', { count: filtered.length })}
           </span>
           {debounced && listings.length !== filtered.length && (
-            <span className="text-ink-muted/80 normal-case tracking-normal font-body">
+            <span className="text-ink-muted normal-case tracking-normal font-body">
               {filtered.length} of {listings.length}
             </span>
           )}

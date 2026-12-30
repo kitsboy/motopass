@@ -84,7 +84,7 @@ export function Footer() {
                     ),
                   )}
                 </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-chrome text-ink-muted/90">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-chrome text-ink-muted">
                   {OVERFLOW_NAV_ROUTES.map(l => (
                     <NavLink key={l.to} to={l.to} className={footerLinkClass}>
                       {t(l.key)}
@@ -97,7 +97,7 @@ export function Footer() {
                   ))}
                   <NavLink
                     to="/register"
-                    className="inline-flex items-center min-h-[44px] text-ink-muted/90 hover:text-mp-btc-text transition-colors duration-fast"
+                    className="inline-flex items-center min-h-[44px] text-ink-muted hover:text-mp-btc-text transition-colors duration-fast"
                   >
                     {t('footer.appsClosed')}
                   </NavLink>
@@ -160,7 +160,7 @@ export function Footer() {
             </span>
             <a
               href="/feed.xml"
-              className="inline-flex items-center gap-1 rounded-full border border-orange-400/40 bg-orange-400/10 px-2 py-0.5 text-[10px] font-semibold text-orange-300 hover:bg-orange-400/20"
+              className="inline-flex items-center gap-1 rounded-full border border-mp-btc-text/35 bg-mp-btc-soft px-2 py-0.5 text-[10px] font-semibold text-mp-btc-text hover:bg-mp-btc-soft/70"
               title="Subscribe via RSS"
               aria-label="Subscribe via RSS"
             >
@@ -170,7 +170,7 @@ export function Footer() {
               RSS
             </a>
           </div>
-          <span className="text-ink-muted/90 tracking-wide">{t('footer.truth')}</span>
+          <span className="text-ink-muted tracking-wide">{t('footer.truth')}</span>
         </div>
       </div>
     </footer>

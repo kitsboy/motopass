@@ -84,7 +84,7 @@
     --------------------------------------------------------------------- */
   --mp-ink-primary: #211F1B;
   --mp-ink-secondary: #4A463E;
-  --mp-ink-tertiary: #79736A;
+  --mp-ink-tertiary: #655F56;
   --mp-ink-inverse: #F6F2EA;
   --mp-ink-on-accent: #241A0A;
 
@@ -108,15 +108,20 @@
     ACCENTS — one Bitcoin gold (primary CTA + price signal ONLY) + electric
     --------------------------------------------------------------------- */
   --mp-accent-btc: #F7931A;
-  --mp-accent-btc-text: #B45309;
+  --mp-accent-btc-text: #9C4709;
   --mp-accent-btc-deep: #DD7A0B;
   --mp-accent-btc-soft: #FBEED7;
   --mp-accent-electric: #4d9fff;
   --mp-accent-electric-deep: #2563eb;
   --mp-accent-electric-soft: #0f1a2e;
-  --mp-accent-ochre: #B5651D;
-  --mp-accent-copper: #A6693B;
+  --mp-accent-ochre: #96501A;
+  --mp-accent-copper: #8A552B;
   --mp-accent-wax: #8B2E1F;
+
+  /* Semantic status colors as RGB triplets (theme-aware via tailwind status.*). */
+  --status-green-rgb: 17 107 51;
+  --status-amber-rgb: 154 71 8;
+  --status-red-rgb: 185 28 28;
 
   /* Identity accent — design-tokens.json (family contract v2026-08-23):
      fuchsia #e879f9 = MotoPass · matrix. Used for identity surfaces (matrix
@@ -138,9 +143,10 @@
 
   /* green-700 — darkened from #16A34A so 10px badge text clears WCAG AA
      (≥4.5:1) on the #EFFAF3 soft background in light mode. */
-  --mp-proof-green: #15803D;
+  --mp-proof-green: #116B33;
   --mp-proof-green-soft: #EFFAF3;
   --mp-nostr-violet: #7C3AED;
+  --mp-nostr-violet-rgb: 124 58 237;
 
   /* ---------------------------------------------------------------------
      SHADOWS — border-led; smoke shadows not glow. One accent glow for CTA.
@@ -254,7 +260,7 @@
 
   --mp-ink-primary: #F3EFE7;
   --mp-ink-secondary: #BDB7AB;
-  --mp-ink-tertiary: #8F897D;
+  --mp-ink-tertiary: #9A9488;
   --mp-ink-inverse: #0B1220;
   --mp-ink-on-accent: #241A0A;
 
@@ -265,8 +271,16 @@
   --mp-accent-electric-soft: #182438;
   --mp-accent-fuchsia-soft: #2a102f;
   --mp-accent-fuchsia-text: #f0abfc;
+  --mp-accent-copper: #D08A58;
+  --mp-accent-wax: #E08A74;
+  --mp-nostr-violet: #A78BFA;
+  --mp-nostr-violet-rgb: 167 139 250;
   --mp-proof-green: #4ADE80;
   --mp-proof-green-soft: #12301C;
+
+  --status-green-rgb: 74 222 128;
+  --status-amber-rgb: 251 191 36;
+  --status-red-rgb: 248 113 113;
 
   --mp-shadow-1: 0 1px 2px hsla(228, 30%, 0%, 0.5);
   --mp-shadow-2: 0 1px 1px hsla(228,30%,0%,0.4), 0 8px 20px hsla(228,30%,0%,0.5);

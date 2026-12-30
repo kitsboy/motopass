@@ -65,7 +65,7 @@ export function BtcPriceTicker({ variant = 'default' }: { variant?: 'default' | 
   }, [loading, error, rate])
 
   const shellClass = isHero
-    ? 'inline-flex items-center gap-1.5 text-[10px] font-mono rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-mp-on-hero-secondary backdrop-blur-sm'
+    ? 'inline-flex items-center gap-1.5 text-[10px] font-mono rounded-full border border-mp-border-subtle bg-mp-card/80 px-3 py-1.5 text-ink-secondary backdrop-blur-sm'
     : isCompact
       ? 'inline-flex items-center gap-1 text-[9px] font-mono rounded-full border border-mp/70 bg-mp-section/80 px-2 py-0.5 text-ink-secondary shrink-0'
       : 'nav-btn !font-mono !text-[10px] !gap-1 !px-2 !py-0 text-ink-secondary'
@@ -79,23 +79,23 @@ export function BtcPriceTicker({ variant = 'default' }: { variant?: 'default' | 
       <Bitcoin size={isCompact ? 11 : 12} className="text-btc-orange shrink-0" />
       {!isCompact && <span>{t('btcPrice.label')}</span>}
       {loading ? (
-        <span className={isHero ? 'text-mp-on-hero-muted' : 'text-ink-muted'}>…</span>
+        <span className="text-ink-muted">…</span>
       ) : error ? (
         <>
-          <span className={isHero ? 'font-semibold text-mp-on-hero' : 'text-ink font-semibold'}>
+          <span className="text-ink font-semibold">
             {spot}
           </span>
           <button
             type="button"
             onClick={retry}
-            className={`underline ${isHero ? 'text-mp-on-hero' : 'text-accent'}`}
+            className="underline text-accent"
           >
             {t('block.retry')}
           </button>
         </>
       ) : (
         <span
-          className={isHero ? 'font-semibold text-mp-on-hero' : 'text-ink font-semibold'}
+          className="text-ink font-semibold"
           aria-live="polite"
         >
           {copied ? t('btcPrice.copied') : spot}

@@ -114,7 +114,7 @@ export function BtcMapPlacesList({
             </div>
             <ExternalLink
               size={12}
-              className="shrink-0 mt-1 text-ink-muted/40 group-hover:text-mp-btc-text transition-colors"
+              className="shrink-0 mt-1 text-ink-muted group-hover:text-mp-btc-text transition-colors"
               aria-hidden
             />
           </a>

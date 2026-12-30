@@ -109,6 +109,17 @@ export function PitchPage() {
         id="pitch-hero"
         className="relative isolate w-full overflow-hidden scroll-mt-header"
       >
+        {/* Full-bleed header image at 15% opacity with a slow drift. */}
+        <div className="hero-backdrop" aria-hidden="true">
+          <img
+            src="/images/header-elite.webp"
+            alt=""
+            width={1168}
+            height={784}
+            decoding="async"
+            className="hero-backdrop__img"
+          />
+        </div>
         <div className="mx-auto flex max-w-7xl flex-col justify-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:py-24">
           <div className="hero-copy max-w-2xl">
             {sweepDate && (

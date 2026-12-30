@@ -264,7 +264,7 @@ export function MoreNavSheet({ open, onClose }: { open: boolean; onClose: () => 
               <Link
                 to="/register"
                 onClick={onClose}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-mp-accent-btc px-4 py-2.5 font-chrome text-sm font-semibold text-mp-ink-on-accent shadow-mp-glow transition-transform duration-fast hover:scale-[1.01] active:scale-[0.99] focus-visible:outline-2 outline-offset-2 outline-btc-orange"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-mp-btc px-4 py-2.5 font-chrome text-sm font-semibold text-mp-ink-on-accent shadow-mp-glow transition-transform duration-fast hover:scale-[1.01] active:scale-[0.99] focus-visible:outline-2 outline-offset-2 outline-btc-orange"
               >
                 <BellRing size={16} aria-hidden />
                 {t('nav.getNotified')}

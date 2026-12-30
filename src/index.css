@@ -13,7 +13,7 @@
   --mp-card-muted-rgb: 251 246 237;
   --mp-ink-rgb: 33 31 27;
   --mp-ink-secondary-rgb: 74 70 62;
-  --mp-ink-muted-rgb: 121 115 106;
+  --mp-ink-muted-rgb: 101 95 86;
   --mp-ink-inverse-rgb: 246 242 234;
   --mp-btc-soft-rgb: 251 238 215;
   --mp-nostr-soft-rgb: 245 243 255;
@@ -42,7 +42,7 @@
   --mp-card-muted-rgb: 19 28 43;
   --mp-ink-rgb: 243 239 231;
   --mp-ink-secondary-rgb: 189 183 171;
-  --mp-ink-muted-rgb: 143 137 125;
+  --mp-ink-muted-rgb: 154 148 136;
   --mp-ink-inverse-rgb: 11 18 32;
   --mp-btc-soft-rgb: 42 32 18;
   --mp-nostr-soft-rgb: 32 24 52;
@@ -76,7 +76,7 @@
   --mp-card-muted-rgb: 19 28 43;
   --mp-ink-rgb: 243 239 231;
   --mp-ink-secondary-rgb: 189 183 171;
-  --mp-ink-muted-rgb: 143 137 125;
+  --mp-ink-muted-rgb: 154 148 136;
   --mp-ink-inverse-rgb: 11 18 32;
   --mp-btc-soft-rgb: 42 32 18;
   --mp-nostr-soft-rgb: 32 24 52;
@@ -85,7 +85,7 @@
   --mp-border-strong-rgb: 68 89 126;
   --mp-ink-primary: #F3EFE7;
   --mp-ink-secondary: #BDB7AB;
-  --mp-ink-tertiary: #8F897D;
+  --mp-ink-tertiary: #9A9488;
   --mp-ink-on-accent: #241A0A;
   --mp-border-subtle: #223149;
   --mp-border-default: #2E405C;
@@ -562,7 +562,10 @@ body {
   }
 
   .text-gradient-orange {
-    @apply bg-gradient-to-r from-btc-orange-deep via-btc-orange to-electric bg-clip-text text-transparent;
+    /* Theme-aware: gold on the dark canvas, deep amber on paper (a raw
+       #F7931A gradient vanished against the warm-paper background). */
+    background-image: linear-gradient(90deg, var(--mp-accent-btc-text) 0%, var(--mp-accent-btc-deep) 55%, var(--mp-accent-btc-text) 100%);
+    @apply bg-clip-text text-transparent;
   }
 
   .scrollbar-none {
@@ -2776,6 +2779,61 @@ body::before {
   isolation: isolate;
 }
 
+/* Hero backdrop — the full-bleed header image at 15% opacity, drifting slowly
+   behind the hero copy. Feathers into the canvas at the bottom and toward the
+   copy column so the headline stays crisp in both themes. */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-backdrop__img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 72% 46%;
+  opacity: 0.15;
+  filter: grayscale(0.08) saturate(0.95);
+  animation: hero-backdrop-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-backdrop-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-1.8%, -1.4%, 0);
+  }
+}
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 58%, var(--mp-surface-canvas) 100%),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--mp-surface-canvas) 92%, transparent) 0%,
+      color-mix(in srgb, var(--mp-surface-canvas) 40%, transparent) 48%,
+      transparent 78%
+    );
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop__img {
+    animation: none;
+  }
+}
+@media (max-width: 639px) {
+  .hero-backdrop__img {
+    object-position: 68% 42%;
+  }
+}
+
 .hero-headline {
   color: var(--mp-hero-headline);
   text-shadow:
@@ -3195,11 +3253,18 @@ body::before {
   border-radius: 50%;
   background: #ff9500;
   border: 2px solid #fff;
-  color: #fff;
+  color: #241a0a;
   font-size: 11px;
   font-weight: 700;
   text-align: center;
   box-shadow: 0 2px 6px rgba(24, 24, 27, 0.4);
+}
+
+/* Leaflet's default attribution blue (#0078a8) is below AA at 12px on its
+   light chip; pin it to a readable ink in both themes. */
+.leaflet-control-attribution,
+.leaflet-control-attribution a {
+  color: #24313f;
 }
 
 .btcmap-directory-scroll {
