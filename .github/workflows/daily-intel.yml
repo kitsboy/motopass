@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   intel-sweep:
@@ -70,26 +71,93 @@ jobs:
 
       - name: Refresh travel advice
         run: npm run advisories:fetch
-      # A PR opened with GITHUB_TOKEN needs manual approval and never gets CI,
-      # so it cannot satisfy a required check. Publish the branch and name it;
-      # opening the PR stays a deliberate act until a bot token exists.
-      - name: Publish sweep branch
+      # A PR opened with GITHUB_TOKEN never gets a CI run (GitHub suppresses
+      # workflow runs from GITHUB_TOKEN), so this workflow IS the gate: it runs
+      # the same build-test checks as ci.yml, and only then merges the sweep
+      # into main itself. `bot/daily-intel` is still published so a failed gate
+      # leaves the sweep readable.
+      - name: Commit sweep and publish branch
+        id: sweep
         run: |
           git config user.name "motopass-intel-bot"
           git config user.email "intel-bot@motopass.local"
           git add research/countries.json public/data public/proofs public/countries public/trust-state.json
           if git diff --cached --quiet; then
             echo "No corpus change; nothing to publish."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "chore(intel): daily freshness sweep"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           # Same lease bug as the btcmap bot: fetch the branch before leasing it.
           if git fetch origin bot/daily-intel; then
             git push origin HEAD:refs/heads/bot/daily-intel --force-with-lease=refs/heads/bot/daily-intel:refs/remotes/origin/bot/daily-intel
           else
             git push origin HEAD:refs/heads/bot/daily-intel
           fi
-          echo "::notice::Sweep pushed to bot/daily-intel — open a PR to review it."
+
+      # 7) CI gate before merge (mirrors ci.yml build-test)
+      - name: CI gate (lint, data/trust/quote checks, unit tests, build, e2e)
+        if: steps.sweep.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          npm run sync:build
+          npm run lint
+          npm run validate:data
+          npm run validate:stamps
+          npm run check:routes
+          npm run check:slices
+          npm run check:proofs
+          npm run check:displayed
+          npm run trust:check
+          npm run tools:check
+          node scripts/check-quotes.mjs
+          npm run pitch:check
+          npm test
+          npm run build
+          npm run check:build-salt
+          node scripts/check-bundle-size.mjs
+          npm run test:e2e
+
+      - name: Merge sweep into main
+        if: steps.sweep.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          SWEEP="${{ steps.sweep.outputs.commit }}"
+          if git merge-base --is-ancestor origin/main "$SWEEP"; then
+            git push origin "$SWEEP:refs/heads/main"
+            echo "::notice::Intel sweep ${SWEEP} merged into main (fast-forward)."
+          else
+            # main moved while the sweep ran: merge in a clean worktree so the
+            # gate's working-tree changes cannot block the checkout.
+            WT=$(mktemp -d)
+            git worktree add --detach "$WT" origin/main
+            (
+              cd "$WT"
+              git -c user.name="motopass-intel-bot" -c user.email="intel-bot@motopass.local" \
+                merge --no-ff --no-edit -m "Merge daily intel sweep $(date -u +%F)" "$SWEEP"
+              git push origin HEAD:refs/heads/main
+            )
+            git worktree remove --force "$WT"
+            echo "::notice::Intel sweep ${SWEEP} merged into main (merge commit)."
+          fi
+
+      - name: Open an issue if the sweep failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BODY="The scheduled Daily Country Intel workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          Nothing was merged into main, so the site data stays at its previous sweep until this is fixed."
+          EXISTING=$(gh issue list --state open --search "Daily intel sweep failed in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "Daily intel sweep failed" --body "$BODY"
+          fi
 
 
       # 8) Summary for the morning review
