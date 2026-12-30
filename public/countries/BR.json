@@ -7,16 +7,16 @@
     "region": "South America",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T03:14:55.771Z",
+  "generated_at": "2026-12-30T13:36:20.952Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T03:06:11.220Z",
+    "verified_at": "2026-12-30T13:21:34.478Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T03:06:11.220Z",
+      "probed_at": "2026-12-30T13:21:34.478Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -161,54 +161,47 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T03:06:11.220Z",
+    "changed": false,
+    "last_probe_at": "2026-12-30T13:21:34.478Z",
     "urls": [
       {
         "url": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/L13445.htm",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.gov.br/mre/en",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.gov.br/mre/pt-br",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.gov.br/mj/en",
-        "status": "changed",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "status": "ok",
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       }
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-11-07",
-      "field": "watch.https://www.gov.br/mj/en/",
-      "from": null,
-      "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
-      "hash": "0a893d621fb3c774"
-    },
     {
       "date": "2026-11-08",
       "field": "watch.changed",
@@ -257,6 +250,13 @@
       "from": null,
       "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
       "hash": "4ae5439fb0056234"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
     }
   ],
   "sovereignty": {

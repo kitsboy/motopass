@@ -7,16 +7,16 @@
     "region": "Europe",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T03:14:55.770Z",
+  "generated_at": "2026-12-30T13:36:20.951Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T03:06:11.220Z",
+    "verified_at": "2026-12-30T13:21:34.478Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T03:06:11.220Z",
+      "probed_at": "2026-12-30T13:21:34.478Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -149,8 +149,8 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T03:06:11.220Z",
+    "changed": false,
+    "last_probe_at": "2026-12-30T13:21:34.478Z",
     "urls": [
       {
         "url": "https://www.irishimmigration.ie",
@@ -160,27 +160,27 @@
       {
         "url": "https://enterprise.gov.ie",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.centralbank.ie",
-        "status": "changed",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "status": "ok",
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.dfa.ie/",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.revenue.ie/",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-harris-announces-closure-of-the-immigrant-investor-programme",
         "status": "ok",
-        "last_probed": "2026-12-30T03:06:11.220Z"
+        "last_probed": "2026-12-30T13:21:34.478Z"
       },
       {
         "url": "https://www.irishimmigration.ie/faqs-closure-of-the-immigrant-investor-programme-iip",
@@ -190,13 +190,6 @@
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-11-08",
-      "field": "watch.changed",
-      "from": "true",
-      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
-      "hash": null
-    },
     {
       "date": "2026-11-08",
       "field": "last_checked",
@@ -241,6 +234,13 @@
     },
     {
       "date": "2026-12-29",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
+    },
+    {
+      "date": "2026-12-30",
       "field": "watch.changed",
       "from": "true",
       "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
