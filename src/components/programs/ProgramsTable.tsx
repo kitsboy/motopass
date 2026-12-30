@@ -187,10 +187,16 @@ export function ProgramsTable({
             >
               {onTogglePortfolio && (
                 <td className={`border-b border-mp-border-subtle ${cellPad} pe-2 ${isFlagship ? 'shadow-[inset_3px_0_0_0_var(--mp-accent-btc)]' : ''}`}>
-                  <button
+                  <motion.button
                     type="button"
                     onClick={handleToggle}
                     aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
+                    aria-pressed={inPortfolio}
+                    whileTap={{
+                      scale: 0.8,
+                      transition: { type: 'spring', stiffness: 420, damping: 30, mass: 0.8 },
+                    }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.8 }}
                     className={`flex ${toggleSize} items-center justify-center rounded-full border transition-colors duration-fast ${
                       inPortfolio
                         ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
@@ -198,7 +204,7 @@ export function ProgramsTable({
                     }`}
                   >
                     <Check size={13} strokeWidth={inPortfolio ? 2.5 : 2} />
-                  </button>
+                  </motion.button>
                 </td>
               )}
               <td className={`border-b border-mp-border-subtle ${cellPad} pe-4`}>

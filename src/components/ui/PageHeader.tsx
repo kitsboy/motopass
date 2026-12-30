@@ -9,7 +9,7 @@ export function PageHeader({
   actions,
   level = 'h1',
 }: {
-  eyebrow?: string
+  eyebrow?: ReactNode
   title: string
   subtitle?: string
   description?: string

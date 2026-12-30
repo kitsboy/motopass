@@ -197,18 +197,32 @@ function ProgramCardContent({
             </button>
           )}
           {onTogglePortfolio && (
-            <button
+            <motion.button
               type="button"
               onClick={onTogglePortfolio}
               aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
+              aria-pressed={inPortfolio}
+              whileTap={{
+                scale: 0.85,
+                transition: { type: 'spring', stiffness: 420, damping: 30, mass: 0.8 },
+              }}
+              transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.8 }}
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
                 inPortfolio
                   ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
                   : 'border-mp-border bg-mp-section text-mp-ink-tertiary hover:border-mp-btc/30 hover:text-mp-btc-text'
               }`}
             >
-              <Check size={14} strokeWidth={inPortfolio ? 2.5 : 2} />
-            </button>
+              <motion.span
+                key={inPortfolio ? 'on' : 'off'}
+                initial={{ scale: inPortfolio ? 0.4 : 1, rotate: inPortfolio ? -90 : 0 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 26, mass: 0.7 }}
+                className="inline-flex"
+              >
+                <Check size={14} strokeWidth={inPortfolio ? 2.5 : 2} />
+              </motion.span>
+            </motion.button>
           )}
         </div>
       </div>

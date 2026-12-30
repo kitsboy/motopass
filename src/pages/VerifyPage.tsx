@@ -25,6 +25,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useToast } from '../components/ui/Toast'
 import { formatT } from '../i18n/format'
+import { RollingCountSentence } from '../components/ui/RollingCount'
 import type { VerifyResult } from '../types/proof'
 
 type StampUiState =
@@ -43,7 +44,7 @@ type StampUiState =
 type ApiHealthUi = 'checking' | 'online' | 'offline'
 
 export function VerifyPage() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { toast } = useToast()
   const [searchParams] = useSearchParams()
   const [input, setInput] = useState(() => {
@@ -657,7 +658,14 @@ export function VerifyPage() {
         )}
         {batchResults.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mp">
-            <p className="text-xs font-chrome text-ink-muted">{formatT(t, 'verify.batchResultCount', { count: batchResults.length })}</p>
+            <p className="text-xs font-chrome text-ink-muted">
+              <RollingCountSentence
+                template={t('verify.batchResultCount')}
+                value={batchResults.length}
+                locales={lang}
+                countClassName="tabular-nums font-mono"
+              />
+            </p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
