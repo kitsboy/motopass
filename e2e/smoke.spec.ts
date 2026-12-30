@@ -239,11 +239,11 @@ test.describe('smoke', () => {
     await expect(page).toHaveURL(/\/register\?next=%2Fprofile/, { timeout: 15_000 })
   })
 
-  test('apply page states applications are closed and shows no launch internals', async ({ page }) => {
+  test('apply page states applications open later and shows no launch internals', async ({ page }) => {
     // The gate scorecard and the fake relay are engineering state: dev-only.
     // The public page must say plainly that nothing is being accepted.
     await page.goto('/apply', gotoOpts)
-    await expect(page.getByText(/applications are closed/i).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText(/applications open later/i).first()).toBeVisible({ timeout: 15_000 })
     await expect(page.getByText(/launch gate scorecard/i)).toHaveCount(0)
     await expect(page.getByText(/status: fake/i)).toHaveCount(0)
     await expect(page.getByText(/office hours/i)).toHaveCount(0)
