@@ -7,16 +7,16 @@
     "region": "North America",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-29T14:26:26.021Z",
+  "generated_at": "2026-12-30T02:20:02.217Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-29T14:11:38.711Z",
+    "verified_at": "2026-12-30T02:10:45.003Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-29T14:11:38.711Z",
+      "probed_at": "2026-12-30T02:10:45.003Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -161,8 +161,8 @@
     ]
   },
   "watch": {
-    "changed": false,
-    "last_probe_at": "2026-12-29T14:11:38.711Z",
+    "changed": true,
+    "last_probe_at": "2026-12-30T02:10:45.003Z",
     "urls": [
       {
         "url": "https://www.inm.gob.mx",
@@ -172,22 +172,22 @@
       {
         "url": "https://www.gob.mx",
         "status": "ok",
-        "last_probed": "2026-12-29T14:11:38.711Z"
+        "last_probed": "2026-12-30T02:10:45.003Z"
       },
       {
         "url": "https://www.inm.gob.mx/tramites/publico/solicitud_estancia.html",
         "status": "ok",
-        "last_probed": "2026-12-29T14:11:38.711Z"
+        "last_probed": "2026-12-30T02:10:45.003Z"
       },
       {
         "url": "https://dof.gob.mx",
-        "status": "ok",
-        "last_probed": "2026-12-29T14:11:38.711Z"
+        "status": "changed",
+        "last_probed": "2026-12-30T02:10:45.003Z"
       },
       {
         "url": "https://www.gob.mx/sre",
         "status": "ok",
-        "last_probed": "2026-12-29T14:11:38.711Z"
+        "last_probed": "2026-12-30T02:10:45.003Z"
       },
       {
         "url": "https://embamex.sre.gob.mx/eua/",
