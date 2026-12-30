@@ -27,6 +27,8 @@ export const spring = {
   snappy: { type: 'spring', stiffness: 420, damping: 30, mass: 0.8 },
   /** Larger layout shifts / sections that should glide. */
   settle: { type: 'spring', stiffness: 180, damping: 24, mass: 1 },
+  /** Small icon pops (check mark, toggles) — quick overshoot, no lag. */
+  pop: { type: 'spring', stiffness: 420, damping: 26, mass: 0.7 },
 } as const
 
 export const dur = {

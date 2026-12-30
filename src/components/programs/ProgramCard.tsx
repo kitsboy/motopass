@@ -10,6 +10,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { MerchantDensityBadge } from '../btcmap/MerchantDensityBadge';
 import { ProgramTrustChip } from './ProgramTrustChip';
 import { cinematicIdToNumber } from '../../lib/programAdapter';
+import { spring } from '../../lib/motion';
 import { SovereigntyScoreTooltip } from './SovereigntyScoreTooltip';
 import { DecisionClocks } from './DecisionClocks';
 import { gazetteHits, gazetteLine } from '../../lib/gazetteWatch';
@@ -108,6 +109,7 @@ export const ProgramCard = memo(function ProgramCard({
           watched={watched}
           onToggleWatch={onToggleWatch ? handleWatchToggle : undefined}
           onShowEvidence={_onShowEvidence}
+          reduceMotion={reduceMotion}
         />
       </div>
     );
@@ -134,6 +136,7 @@ export const ProgramCard = memo(function ProgramCard({
         watched={watched}
         onToggleWatch={onToggleWatch ? handleWatchToggle : undefined}
         onShowEvidence={_onShowEvidence}
+        reduceMotion={reduceMotion}
       />
     </motion.div>
   );
@@ -147,6 +150,7 @@ function ProgramCardContent({
   watched,
   onToggleWatch,
   onShowEvidence: _onShowEvidence,
+  reduceMotion,
 }: {
   program: Program;
   isFlagship: boolean;
@@ -155,6 +159,7 @@ function ProgramCardContent({
   watched?: boolean;
   onToggleWatch?: (e: React.MouseEvent) => void;
   onShowEvidence?: (program: Program) => void;
+  reduceMotion: boolean;
 }) {
   const { t } = useI18n();
 
@@ -202,11 +207,7 @@ function ProgramCardContent({
               onClick={onTogglePortfolio}
               aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
               aria-pressed={inPortfolio}
-              whileTap={{
-                scale: 0.85,
-                transition: { type: 'spring', stiffness: 420, damping: 30, mass: 0.8 },
-              }}
-              transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.8 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.85, transition: spring.snappy }}
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
                 inPortfolio
                   ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
@@ -215,9 +216,9 @@ function ProgramCardContent({
             >
               <motion.span
                 key={inPortfolio ? 'on' : 'off'}
-                initial={{ scale: inPortfolio ? 0.4 : 1, rotate: inPortfolio ? -90 : 0 }}
+                initial={reduceMotion ? false : { scale: inPortfolio ? 0.4 : 1, rotate: inPortfolio ? -90 : 0 }}
                 animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 26, mass: 0.7 }}
+                transition={reduceMotion ? { duration: 0 } : spring.pop}
                 className="inline-flex"
               >
                 <Check size={14} strokeWidth={inPortfolio ? 2.5 : 2} />
