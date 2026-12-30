@@ -149,7 +149,7 @@ export function ApplyLaunchGatesDirectory({
               : formatT(t, 'apply.gatesCount', { passed, total: report.gates.length })}
           </span>
           {debounced && filtered.length !== report.gates.length && (
-            <span className="text-ink-muted/80 normal-case tracking-normal font-body apply-gates-no-print">
+            <span className="text-ink-muted normal-case tracking-normal font-body apply-gates-no-print">
               {filtered.length} of {report.gates.length}
             </span>
           )}

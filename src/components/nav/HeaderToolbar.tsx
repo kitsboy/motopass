@@ -20,7 +20,7 @@ export function HeaderToolbar({ collapsed: _collapsed = false }: { collapsed?: b
       <BtcPriceTicker variant="compact" />
       <Link
         to={isLoggedIn ? '/dashboard' : '/register'}
-        className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-mp-accent-btc px-3.5 font-chrome text-[13px] font-semibold text-mp-ink-on-accent transition-transform duration-fast hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 outline-offset-2 outline-btc-orange"
+        className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-mp-btc px-3.5 font-chrome text-[13px] font-semibold text-mp-ink-on-accent transition-transform duration-fast hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 outline-offset-2 outline-btc-orange"
       >
         <BellRing size={15} aria-hidden />
         {isLoggedIn ? t('nav.dashboard') : t('nav.getNotified')}

@@ -36,19 +36,19 @@ export function FreshnessRing({
     fresh: {
       stroke: '#22c55e',
       soft: 'rgba(34,197,94,0.14)',
-      text: 'text-[#16a34a]',
+      text: 'text-mp-proof',
       label: t('trust.fresh'),
     },
     watch: {
       stroke: '#f59e0b',
       soft: 'rgba(245,158,11,0.14)',
-      text: 'text-[#b45309]',
+      text: 'text-mp-btc-text',
       label: t('trust.watch'),
     },
     stale: {
       stroke: '#ef4444',
       soft: 'rgba(239,68,68,0.14)',
-      text: 'text-[#b91c1c]',
+      text: 'text-status-red',
       label: t('trust.stale'),
     },
   }[status]

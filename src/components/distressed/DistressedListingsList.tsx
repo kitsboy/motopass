@@ -290,7 +290,7 @@ function SimilarPathwayChips({
       aria-label={label}
       onKeyDown={e => e.stopPropagation()}
     >
-      <span className="text-[9px] font-mono uppercase tracking-wider text-ink-muted/80 shrink-0">{label}</span>
+      <span className="text-[9px] font-mono uppercase tracking-wider text-ink-muted shrink-0">{label}</span>
       {similar.map((peer, i) => (
         <button
           key={peer.listing_id}

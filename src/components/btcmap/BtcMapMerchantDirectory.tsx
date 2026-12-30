@@ -95,7 +95,7 @@ export function BtcMapMerchantDirectory({
           </span>
           <div className="flex items-center gap-2 normal-case tracking-normal font-body">
             {debounced && places.length !== filtered.length && (
-              <span className="text-ink-muted/80">
+              <span className="text-ink-muted">
                 {filtered.length} of {places.length}
               </span>
             )}

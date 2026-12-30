@@ -26,12 +26,12 @@ export default {
           soft: 'rgb(var(--mp-electric-soft-rgb) / <alpha-value>)',
         },
         status: {
-          green: '#16A34A',
-          amber: '#D97706',
-          red: '#DC2626',
+          green: 'rgb(var(--status-green-rgb) / <alpha-value>)',
+          amber: 'rgb(var(--status-amber-rgb) / <alpha-value>)',
+          red: 'rgb(var(--status-red-rgb) / <alpha-value>)',
         },
         nostr: {
-          violet: '#7C3AED',
+          violet: 'rgb(var(--mp-nostr-violet-rgb) / <alpha-value>)',
           'violet-soft': 'rgb(var(--mp-nostr-soft-rgb) / <alpha-value>)',
         },
         mp: {
