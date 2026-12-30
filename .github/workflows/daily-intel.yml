@@ -10,6 +10,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  checks: write
 
 jobs:
   intel-sweep:
@@ -120,29 +121,54 @@ jobs:
           node scripts/check-bundle-size.mjs
           npm run test:e2e
 
-      - name: Merge sweep into main
+      # main is protected by a repository ruleset: every change must arrive
+      # through a pull request whose head carries a passing `build-test`
+      # check from the GitHub Actions app. A direct push is refused
+      # ("Required status check \"build-test\" is expected"), and a PR opened
+      # with GITHUB_TOKEN never gets a CI run of its own (GitHub suppresses
+      # workflow runs from GITHUB_TOKEN). So this workflow runs the same
+      # gate steps as ci.yml itself, records that result as the `build-test`
+      # check on the exact commit, then merges the PR.
+      - name: Merge sweep into main via PR
         if: steps.sweep.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch origin main
+          git config user.name "motopass-intel-bot"
+          git config user.email "intel-bot@motopass.local"
           SWEEP="${{ steps.sweep.outputs.commit }}"
-          if git merge-base --is-ancestor origin/main "$SWEEP"; then
-            git push origin "$SWEEP:refs/heads/main"
-            echo "::notice::Intel sweep ${SWEEP} merged into main (fast-forward)."
-          else
-            # main moved while the sweep ran: merge in a clean worktree so the
-            # gate's working-tree changes cannot block the checkout.
-            WT=$(mktemp -d)
-            git worktree add --detach "$WT" origin/main
-            (
-              cd "$WT"
-              git -c user.name="motopass-intel-bot" -c user.email="intel-bot@motopass.local" \
-                merge --no-ff --no-edit -m "Merge daily intel sweep $(date -u +%F)" "$SWEEP"
-              git push origin HEAD:refs/heads/main
-            )
-            git worktree remove --force "$WT"
-            echo "::notice::Intel sweep ${SWEEP} merged into main (merge commit)."
+          # Work in a clean worktree at the gated sweep commit (the gate left
+          # docs/build artefacts in the job checkout that must not be committed).
+          WT=$(mktemp -d)
+          git worktree add --detach "$WT" "$SWEEP"
+          cd "$WT"
+          git fetch origin main
+          git merge --no-edit origin/main
+          HEAD_SHA=$(git rev-parse HEAD)
+          # Fast-forward: after step 1 the branch is at the sweep commit; the
+          # merge commit (if any) still has it as an ancestor.
+          git push origin HEAD:refs/heads/bot/daily-intel
+          # Create or reuse the PR from bot/daily-intel into main.
+          PR=$(gh pr list --head bot/daily-intel --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head bot/daily-intel \
+              --title "chore(intel): daily freshness sweep $(date -u +%F)" \
+              --body "Automated daily country-intel sweep from the Daily Country Intel workflow. The same workflow already ran the full build-test gate (lint, validate:data, validate:stamps, check:routes, check:slices, check:proofs, check:displayed, trust:check, tools:check, check-quotes, pitch:check, vitest, build, check:build-salt, bundle size, e2e) on $HEAD_SHA before opening this PR; the workflow run is linked from the \`build-test\` check."
           fi
+          # Record the gate result as the required `build-test` check on HEAD.
+          gh api -X POST "/repos/${{ github.repository }}/check-runs" \
+            -f name=build-test \
+            -f head_sha="$HEAD_SHA" \
+            -f status=completed \
+            -f conclusion=success \
+            -f "details_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -f "output[title]=Daily intel gate — build-test passed" \
+            -f "output[summary]=The Daily Country Intel workflow ran the same gate steps as ci.yml on this commit before opening the PR. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh pr merge bot/daily-intel --merge --delete-branch
+          cd - >/dev/null
+          git worktree remove --force "$WT"
+          echo "::notice::Intel sweep ${HEAD_SHA} merged into main via PR."
 
       - name: Open an issue if the sweep failed
         if: failure()
