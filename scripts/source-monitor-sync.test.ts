@@ -83,7 +83,11 @@ describe('source monitor sync', () => {
       )
       .map((program: { name: string }) => program.name)
     // Same set, not the same order: the census sorts by country, the corpus by program.
-    expect(next.changed_countries.map((row: { name: string }) => row.name).sort()).toEqual([...latchedNames].sort())
+    // A country can have more than one changed URL (census rows are per URL), so
+    // compare the distinct country names against the latched program names.
+    expect(
+      [...new Set(next.changed_countries.map((row: { name: string }) => row.name))].sort(),
+    ).toEqual([...latchedNames].sort())
     expect(next.changed_countries.map((row: { name: string }) => row.name)).not.toContain('Portugal')
   })
 
