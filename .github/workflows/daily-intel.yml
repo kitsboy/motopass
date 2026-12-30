@@ -98,77 +98,66 @@ jobs:
             git push origin HEAD:refs/heads/bot/daily-intel
           fi
 
-      # 7) CI gate before merge (mirrors ci.yml build-test)
-      - name: CI gate (lint, data/trust/quote checks, unit tests, build, e2e)
-        if: steps.sweep.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          npm run sync:build
-          npm run lint
-          npm run validate:data
-          npm run validate:stamps
-          npm run check:routes
-          npm run check:slices
-          npm run check:proofs
-          npm run check:displayed
-          npm run trust:check
-          npm run tools:check
-          node scripts/check-quotes.mjs
-          npm run pitch:check
-          npm test
-          npm run build
-          npm run check:build-salt
-          node scripts/check-bundle-size.mjs
-          npm run test:e2e
-
-      # main is protected by a repository ruleset: every change must arrive
-      # through a pull request whose head carries a passing `build-test`
-      # check from the GitHub Actions app. A direct push is refused
-      # ("Required status check \"build-test\" is expected"), and a PR opened
-      # with GITHUB_TOKEN never gets a CI run of its own (GitHub suppresses
-      # workflow runs from GITHUB_TOKEN). So this workflow runs the same
-      # gate steps as ci.yml itself, records that result as the `build-test`
-      # check on the exact commit, then merges the PR.
-      - name: Merge sweep into main via PR
+      # 7) Merge via a CI-visible PR.
+      #
+      # main is protected by a ruleset: every change arrives through a pull
+      # request whose head carries a passing `build-test` check from the GitHub
+      # Actions app. A PR opened with GITHUB_TOKEN never gets a CI run (GitHub
+      # suppresses workflow runs from GITHUB_TOKEN and records the attempt as a
+      # failed 0-job run — that red X sat on every daily-intel PR), so the PR is
+      # opened with the machine-account BOT_TOKEN (the same secret the quote and
+      # link bots use), the REAL ci.yml build-test gates it, and this step only
+      # merges after that check is green. The duplicated copy of ci.yml's steps
+      # that used to live here is gone — one gate, the real one.
+      - name: Open PR, wait for CI build-test, then merge
         if: steps.sweep.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::BOT_TOKEN secret is missing — cannot open a CI-visible PR for the sweep"
+            exit 1
+          fi
           git config user.name "motopass-intel-bot"
           git config user.email "intel-bot@motopass.local"
           SWEEP="${{ steps.sweep.outputs.commit }}"
-          # Work in a clean worktree at the gated sweep commit (the gate left
-          # docs/build artefacts in the job checkout that must not be committed).
+          # Clean worktree at the sweep commit (the sweep left build artefacts
+          # in the job checkout that must not be committed).
           WT=$(mktemp -d)
           git worktree add --detach "$WT" "$SWEEP"
           cd "$WT"
           git fetch origin main
           git merge --no-edit origin/main
           HEAD_SHA=$(git rev-parse HEAD)
-          # Fast-forward: after step 1 the branch is at the sweep commit; the
-          # merge commit (if any) still has it as an ancestor.
-          git push origin HEAD:refs/heads/bot/daily-intel
-          # Create or reuse the PR from bot/daily-intel into main.
+          # Push with the bot PAT too: a push attributed to GITHUB_TOKEN would
+          # suppress the pull_request synchronize run on an existing PR.
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/bot/daily-intel
           PR=$(gh pr list --head bot/daily-intel --state open --json number --jq '.[0].number // empty')
           if [ -z "$PR" ]; then
             gh pr create --base main --head bot/daily-intel \
               --title "chore(intel): daily freshness sweep $(date -u +%F)" \
-              --body "Automated daily country-intel sweep from the Daily Country Intel workflow. The same workflow already ran the full build-test gate (lint, validate:data, validate:stamps, check:routes, check:slices, check:proofs, check:displayed, trust:check, tools:check, check-quotes, pitch:check, vitest, build, check:build-salt, bundle size, e2e) on $HEAD_SHA before opening this PR; the workflow run is linked from the \`build-test\` check."
+              --body "Automated daily country-intel sweep. The real ci.yml build-test gates this PR; the Daily Country Intel workflow merges it once that check is green."
+            PR=$(gh pr list --head bot/daily-intel --state open --json number --jq '.[0].number')
           fi
-          # Record the gate result as the required `build-test` check on HEAD.
-          gh api -X POST "/repos/${{ github.repository }}/check-runs" \
-            -f name=build-test \
-            -f head_sha="$HEAD_SHA" \
-            -f status=completed \
-            -f conclusion=success \
-            -f "details_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            -f "output[title]=Daily intel gate — build-test passed" \
-            -f "output[summary]=The Daily Country Intel workflow ran the same gate steps as ci.yml on this commit before opening the PR. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          gh pr merge bot/daily-intel --merge --delete-branch
+          # Wait for CI's build-test check on this exact commit (25 min budget).
+          CONCLUSION=""
+          for i in $(seq 1 75); do
+            LINE=$(gh api "repos/${{ github.repository }}/commits/$HEAD_SHA/check-runs" \
+              --jq '.check_runs[] | select(.name=="build-test") | "\(.status) \(.conclusion)"' | tail -1)
+            STATUS="${LINE%% *}"
+            CONCLUSION="${LINE#* }"
+            if [ "$STATUS" = "completed" ]; then break; fi
+            sleep 20
+          done
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "::error::CI build-test on $HEAD_SHA finished '${CONCLUSION:-missing}' — not merging; the open PR keeps the sweep readable"
+            exit 1
+          fi
+          gh pr merge "$PR" --merge --delete-branch
           cd - >/dev/null
           git worktree remove --force "$WT"
-          echo "::notice::Intel sweep ${HEAD_SHA} merged into main via PR."
+          echo "::notice::Intel sweep ${HEAD_SHA} merged into main on a green CI build-test."
 
       - name: Open an issue if the sweep failed
         if: failure()
