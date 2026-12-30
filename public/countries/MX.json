@@ -7,16 +7,16 @@
     "region": "North America",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T02:20:02.217Z",
+  "generated_at": "2026-12-30T03:14:55.772Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T02:10:45.003Z",
+    "verified_at": "2026-12-30T03:06:11.220Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T02:10:45.003Z",
+      "probed_at": "2026-12-30T03:06:11.220Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -161,8 +161,8 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T02:10:45.003Z",
+    "changed": false,
+    "last_probe_at": "2026-12-30T03:06:11.220Z",
     "urls": [
       {
         "url": "https://www.inm.gob.mx",
@@ -172,22 +172,22 @@
       {
         "url": "https://www.gob.mx",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.inm.gob.mx/tramites/publico/solicitud_estancia.html",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://dof.gob.mx",
-        "status": "changed",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "status": "ok",
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.gob.mx/sre",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://embamex.sre.gob.mx/eua/",
@@ -202,13 +202,6 @@
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-11-06",
-      "field": "watch.https://dof.gob.mx",
-      "from": null,
-      "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
-      "hash": "124b48b339611306"
-    },
     {
       "date": "2026-11-08",
       "field": "watch.changed",
@@ -257,6 +250,13 @@
       "from": "d586109a0a432c45",
       "to": "re-anchored d323678811aa6a72 (stamp c02de5c7-dc7)",
       "hash": "d323678811aa6a72cac3cf14fc0d280749f35ea016a8e6fb142fe86246bd0574"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
     }
   ],
   "sovereignty": {

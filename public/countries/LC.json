@@ -7,16 +7,16 @@
     "region": "Caribbean",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T02:20:02.215Z",
+  "generated_at": "2026-12-30T03:14:55.768Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T02:10:45.003Z",
+    "verified_at": "2026-12-30T03:06:11.220Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T02:10:45.003Z",
+      "probed_at": "2026-12-30T03:06:11.220Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -140,39 +140,32 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T02:10:45.003Z",
+    "changed": false,
+    "last_probe_at": "2026-12-30T03:06:11.220Z",
     "urls": [
       {
         "url": "https://stlucia-citizenship-investment.com/",
-        "status": "changed",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "status": "ok",
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.govt.lc/",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.cipsaintlucia.com/",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.cipsaintlucia.com/citizenship-by-investment",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       }
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-09-18",
-      "field": "proof",
-      "from": "5688e8f7fe631e39",
-      "to": "re-anchored 65f26a589f96d644 (stamp d0c8e531-309)",
-      "hash": "65f26a589f96d644c7d5edab7eff4e8faed72df8aa685b82a22b501baa9c0bcf"
-    },
     {
       "date": "2026-09-30",
       "field": "proof",
@@ -221,6 +214,13 @@
       "from": null,
       "to": "Rule-bearing content confirmed changed on official source: Rule terms (fees · thresholds · requirements) — review required",
       "hash": "c98d134720ad8216"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
     }
   ],
   "sovereignty": {

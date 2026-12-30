@@ -7,16 +7,16 @@
     "region": "Oceania",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T02:20:02.217Z",
+  "generated_at": "2026-12-30T03:14:55.771Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T02:10:45.003Z",
+    "verified_at": "2026-12-30T03:06:11.220Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T02:10:45.003Z",
+      "probed_at": "2026-12-30T03:06:11.220Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -147,44 +147,37 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T02:10:45.003Z",
+    "changed": false,
+    "last_probe_at": "2026-12-30T03:06:11.220Z",
     "urls": [
       {
         "url": "https://vancitizenship.gov.vu/",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://immigration.gov.vu",
-        "status": "changed",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "status": "ok",
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.gov.vu",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://vancitizenship.gov.vu/",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       },
       {
         "url": "https://www.vfsc.vu/virtual-asset-service-provider/",
         "status": "ok",
-        "last_probed": "2026-12-30T02:10:45.003Z"
+        "last_probed": "2026-12-30T03:06:11.220Z"
       }
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-10-01",
-      "field": "finance.tax_benefits",
-      "from": "No personal income tax (Wikipedia)\n\nCrypto/Bitcoin tax: Zero-direct-tax regime: no personal income t",
-      "to": "No personal income tax (Wikipedia)",
-      "hash": "a65002fbf8c5059d18619271e5686ca1675d87109cdd155bfdf3d84fee249938"
-    },
     {
       "date": "2026-10-01",
       "field": "proof",
@@ -233,6 +226,13 @@
       "from": "No personal income tax, no capital gains tax, no corporate income tax, no withholding tax, no wealth",
       "to": "No personal income tax (Wikipedia)",
       "hash": "b3902b9313aac4ec9f2834c25726d5442af7266f0a84391b29ec6bfb8c68871a"
+    },
+    {
+      "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
     }
   ],
   "sovereignty": {
