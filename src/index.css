@@ -2776,16 +2776,6 @@ body::before {
   isolation: isolate;
 }
 
-.hero-copy::before {
-  content: '';
-  position: absolute;
-  inset: -1.5rem -1.25rem;
-  background: var(--mp-hero-copy-scrim);
-  border-radius: var(--mp-radius-panel);
-  z-index: -1;
-  pointer-events: none;
-}
-
 .hero-headline {
   color: var(--mp-hero-headline);
   text-shadow:
