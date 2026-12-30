@@ -30,6 +30,7 @@ import { ProgramModal } from '../components/programs/ProgramModal'
 import { IntelWatchStrip } from '../components/intel/IntelWatchStrip'
 import { RowSkeleton } from '../components/LoadingSkeleton'
 import { ProgramsLoadError } from '../components/ui/ProgramsLoadError'
+import { RollingCountSentence } from '../components/ui/RollingCount'
 import type { Program as CinematicProgram, ProgramModalTab } from '../components/programs/types'
 import type { Program } from '../types/program'
 import { useI18n } from '../i18n/I18nContext'
@@ -58,7 +59,7 @@ const FILTER_PRESETS: { id: FilterPresetId; labelKey: 'programs.presetUnder100k'
 ]
 
 export function ProgramsPage() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { priceFor } = useDisplayCurrency()
   const [searchParams, setSearchParams] = useSearchParams()
   const { programs: basePrograms, loading, error } = usePrograms()
@@ -335,7 +336,14 @@ export function ProgramsPage() {
       <SeoHead jsonLd={programsJsonLd} jsonLdOnly />
       <div className="mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 py-8 sm:py-12">
         <PageHeader
-          eyebrow={formatT(t, 'programs.eyebrow', { count: programs.length })}
+          eyebrow={
+            <RollingCountSentence
+              template={t('programs.eyebrow')}
+              value={programs.length}
+              locales={lang}
+              countClassName="tabular-nums font-mono"
+            />
+          }
           title={t('programs.title')}
           description={t('programs.description')}
           actions={
@@ -592,7 +600,12 @@ export function ProgramsPage() {
               <>
                 <div className="mb-3 flex items-center justify-between gap-3" aria-live="polite">
                   <p className="font-mono text-xs text-mp-ink-secondary">
-                    {formatT(t, 'programs.resultCount', { count: cinematic.length })}
+                    <RollingCountSentence
+                      template={t('programs.resultCount')}
+                      value={cinematic.length}
+                      locales={lang}
+                      countClassName="tabular-nums font-mono"
+                    />
                   </p>
                   {portfolio.length > 0 && (
                     <p className="font-mono text-[11px] text-mp-ink-tertiary text-right">

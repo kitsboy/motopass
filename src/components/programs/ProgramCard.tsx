@@ -10,6 +10,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import { MerchantDensityBadge } from '../btcmap/MerchantDensityBadge';
 import { ProgramTrustChip } from './ProgramTrustChip';
 import { cinematicIdToNumber } from '../../lib/programAdapter';
+import { spring } from '../../lib/motion';
 import { SovereigntyScoreTooltip } from './SovereigntyScoreTooltip';
 import { DecisionClocks } from './DecisionClocks';
 import { gazetteHits, gazetteLine } from '../../lib/gazetteWatch';
@@ -108,6 +109,7 @@ export const ProgramCard = memo(function ProgramCard({
           watched={watched}
           onToggleWatch={onToggleWatch ? handleWatchToggle : undefined}
           onShowEvidence={_onShowEvidence}
+          reduceMotion={reduceMotion}
         />
       </div>
     );
@@ -134,6 +136,7 @@ export const ProgramCard = memo(function ProgramCard({
         watched={watched}
         onToggleWatch={onToggleWatch ? handleWatchToggle : undefined}
         onShowEvidence={_onShowEvidence}
+        reduceMotion={reduceMotion}
       />
     </motion.div>
   );
@@ -147,6 +150,7 @@ function ProgramCardContent({
   watched,
   onToggleWatch,
   onShowEvidence: _onShowEvidence,
+  reduceMotion,
 }: {
   program: Program;
   isFlagship: boolean;
@@ -155,6 +159,7 @@ function ProgramCardContent({
   watched?: boolean;
   onToggleWatch?: (e: React.MouseEvent) => void;
   onShowEvidence?: (program: Program) => void;
+  reduceMotion: boolean;
 }) {
   const { t } = useI18n();
 
@@ -197,18 +202,28 @@ function ProgramCardContent({
             </button>
           )}
           {onTogglePortfolio && (
-            <button
+            <motion.button
               type="button"
               onClick={onTogglePortfolio}
               aria-label={inPortfolio ? 'Remove from portfolio' : 'Add to portfolio'}
+              aria-pressed={inPortfolio}
+              whileTap={reduceMotion ? undefined : { scale: 0.85, transition: spring.snappy }}
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-fast ${
                 inPortfolio
                   ? 'border-mp-btc/40 bg-mp-btc-soft text-mp-btc-text'
                   : 'border-mp-border bg-mp-section text-mp-ink-tertiary hover:border-mp-btc/30 hover:text-mp-btc-text'
               }`}
             >
-              <Check size={14} strokeWidth={inPortfolio ? 2.5 : 2} />
-            </button>
+              <motion.span
+                key={inPortfolio ? 'on' : 'off'}
+                initial={reduceMotion ? false : { scale: inPortfolio ? 0.4 : 1, rotate: inPortfolio ? -90 : 0 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={reduceMotion ? { duration: 0 } : spring.pop}
+                className="inline-flex"
+              >
+                <Check size={14} strokeWidth={inPortfolio ? 2.5 : 2} />
+              </motion.span>
+            </motion.button>
           )}
         </div>
       </div>
