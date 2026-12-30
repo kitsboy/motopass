@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
 import { Logo } from './Logo'
@@ -13,7 +13,6 @@ import { Breadcrumbs } from './nav/Breadcrumbs'
 import { PageTransition } from './nav/PageTransition'
 import { NavShortcutsModal } from './nav/NavShortcutsModal'
 import { useI18n } from '../i18n/I18nContext'
-import { FOOTER_VERSION } from '../lib/buildInfo'
 import { useScrollToTop } from '../hooks/useScrollToTop'
 import { useHeaderCollapse } from '../hooks/useHeaderCollapse'
 import { useLanguageShortcut } from '../hooks/useLanguageShortcut'
@@ -56,29 +55,22 @@ export function Layout() {
       </a>
 
       <Header collapsed={headerCollapsed}>
-        <div className="relative z-30 max-w-7xl mx-auto px-3 sm:px-5 club-header-top-row">
-          <div className="club-header-top-inner flex items-center justify-between gap-2">
-            <NavLink
-              to="/"
-              className="flex items-center gap-2.5 min-w-0 group shrink-0"
-            >
-              <Logo size="sm" />
-              <div className="min-w-0 hidden sm:block leading-tight">
-                <div className="font-display font-semibold tracking-tight text-[13px] sm:text-sm truncate text-ink group-hover:text-mp-btc-text transition-colors duration-fast">
-                  MOTOPASS
-                </div>
-                <div className="club-header-tagline hidden md:block text-[10px] text-ink-muted truncate font-mono max-w-[14rem] opacity-80">
-                  {FOOTER_VERSION} · {t('tagline')}
-                </div>
-                <div className="club-header-tagline club-header-build-tag hidden text-[10px] text-ink-muted truncate font-mono opacity-80">{FOOTER_VERSION}</div>
-              </div>
-            </NavLink>
+        <div className="mx-auto flex h-[52px] sm:h-16 items-center justify-between gap-3 px-4 sm:px-6">
+          <Link
+            to="/"
+            aria-label="MotoPass home"
+            className="flex items-center gap-2.5 min-w-0 min-h-[44px] shrink-0"
+          >
+            <Logo size="sm" />
+            <span className="hidden sm:block font-display text-xl font-semibold tracking-tight text-ink">
+              MotoPass
+            </span>
+          </Link>
 
-            <HeaderToolbar collapsed={headerCollapsed} />
-          </div>
+          <DesktopNav onMoreClick={() => setMoreOpen(true)} />
+
+          <HeaderToolbar collapsed={headerCollapsed} />
         </div>
-
-        <DesktopNav />
       </Header>
 
       <main

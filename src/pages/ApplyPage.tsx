@@ -19,6 +19,7 @@ import { ApplyFormProgressStepper } from '../components/apply/ApplyFormProgressS
 import { ApplicationFeeStep } from '../components/apply/ApplicationFeeStep'
 import { ApplyFlowMap, type ApplyFlowStep } from '../components/apply/ApplyFlowMap'
 import { clearApplyDraft, loadApplyDraft, saveApplyDraft } from '../lib/applyDraftStorage'
+import { trackUmami } from '../lib/umami'
 import { loadStampedDocuments, documentVerifyUrl, formatBytes } from '../lib/documentStamp'
 import type { StampedDocument } from '../lib/documentStamp'
 
@@ -57,6 +58,13 @@ export function ApplyPage() {
   const [searchParams] = useSearchParams()
   const programPrefill = searchParams.get('program') ?? ''
   const proofPrefill = searchParams.get('proof') ?? ''
+
+  // Nova §9: the closed-door honesty check — a low view rate while closed + a
+  // healthy notify-rate is the pre-launch pipeline signal.
+  useEffect(() => {
+    trackUmami('apply_status_viewed', { open: applicationsOpen })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once on mount with the gate state we read there
+  }, [])
 
   const initialFields = resolveApplyFields(programPrefill, proofPrefill)
   const [nostr, setNostr] = useState<NostrSession | null>(null)
@@ -214,13 +222,20 @@ export function ApplyPage() {
             </li>
           </ol>
           <div className="mt-5 flex flex-col sm:flex-row gap-2">
-            <Link to="/programs" className="btn-secondary text-sm inline-flex items-center justify-center gap-2">
+            <Link to="/plan" className="btn-primary text-sm inline-flex items-center justify-center gap-2">
               {t('apply.closed.ctaPrograms')}
             </Link>
-            <Link to="/proof" className="btn-secondary text-sm inline-flex items-center justify-center gap-2">
+            <Link to="/programs" className="btn-secondary text-sm inline-flex items-center justify-center gap-2">
               {t('apply.closed.ctaProof')}
             </Link>
           </div>
+          <Link
+            to="/register"
+            onClick={() => trackUmami('get_notified_click')}
+            className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-1 text-center text-xs font-chrome text-mp-btc-text hover:underline underline-offset-2 w-full"
+          >
+            {t('nav.getNotified')}
+          </Link>
         </Card>
       )}
 

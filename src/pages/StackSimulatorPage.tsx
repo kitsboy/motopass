@@ -12,17 +12,15 @@ import { AnimatedBadge } from '../components/beui/AnimatedBadge'
 import { useI18n } from '../i18n/I18nContext'
 import { formatT } from '../i18n/format'
 import { BtcDualPrice } from '../components/BtcDualPrice'
-import { SatsAnchorNote } from '../components/SatsAnchorNote'
 import { parseIdList, serializeIdList } from '../lib/urlState'
-import { UnverifiedNote } from '../components/ui/UnverifiedNote'
 import { PageAnchorNav } from '../components/nav/PageAnchorNav'
-import { ValueForksPanel } from '../components/simulator/ValueForksPanel'
 import { SimulatorPresets } from '../components/simulator/SimulatorPresets'
 import { Card } from '../components/ui/Card'
 import { CountryTitle } from '../components/ui/CountryTitle'
 import { formatStackSummary } from '../lib/simulatorSummary'
 import { useToast } from '../components/ui/Toast'
 import { InfoTip } from '../components/ui/InfoTip'
+import { trackUmami } from '../lib/umami'
 
 export function StackSimulatorPage() {
   const { t } = useI18n()
@@ -92,10 +90,9 @@ export function StackSimulatorPage() {
 
   const simulatorAnchors = useMemo(
     () => [
-      { id: 'simulator-picker', label: t('subnav.simulator.picker') },
-      { id: 'simulator-metrics', label: t('subnav.simulator.metrics') },
-      { id: 'simulator-saved', label: t('subnav.simulator.saved') },
-      { id: 'simulator-value-forks', label: t('simulator.valueForks') },
+      { id: 'plan-step-pick', label: t('plan.tabPicker') },
+      { id: 'plan-step-metrics', label: t('plan.tabMetrics') },
+      { id: 'plan-step-saved', label: t('plan.tabSaved') },
     ],
     [t],
   )
@@ -104,46 +101,64 @@ export function StackSimulatorPage() {
     if (!stack.length) return
     try {
       await navigator.clipboard.writeText(formatStackSummary(stack))
-      toast(t('simulator.summaryCopied'), 'success')
+      toast(t('plan.shareToast'), 'success')
     } catch {
       toast(t('simulator.summaryCopied'), 'error')
     }
+    trackUmami('plan_shared', { programs: stack.length })
   }
 
   const save = () => {
     const name = stackName.trim()
     if (!name || selected.length === 0) return
     if (saved.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-      setSaveError(t('simulator.duplicateName'))
+      setSaveError(t('plan.duplicateName'))
       return
     }
     setSaveError(null)
     saveStack({ id: `stack-${Date.now()}`, name, programIds: selected, createdAt: new Date().toISOString() })
     setSaved(loadStacks())
     setStackName('')
+    toast(t('plan.saved'), 'success')
+    trackUmami('plan_saved', { programs: selected.length })
   }
 
   return (
     <div className="page-container mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 py-8 sm:py-12">
-      <PageHeader eyebrow={t('simulator.eyebrow')} title={t('simulator.title')} subtitle={t('simulator.subtitle')} />
+      <PageHeader eyebrow={t('plan.eyebrow')} title={t('plan.title')} subtitle={t('plan.subtitle')} />
 
-      <UnverifiedNote />
+      <details className="mb-6 max-w-3xl">
+        <summary className="cursor-pointer select-none text-xs font-medium text-ink-secondary">
+          Information only
+        </summary>
+        <p className="mt-2 text-xs leading-relaxed text-mp-ink-tertiary">
+          Not financial, legal or immigration advice. Programs change: every figure is dated and sourced where
+          shown, and honestly listed as &apos;not on file&apos; when we have no official source. Confirm current rules
+          with the government or a licensed professional before acting.
+        </p>
+      </details>
 
       <PageAnchorNav items={simulatorAnchors} />
 
-      {/* Honesty note: figures are dated + sourced where shown, 'not on file' otherwise. */}
-      <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-muted">
-        Information only — not financial, legal or immigration advice. Programs change: every figure is dated and
-        sourced where shown, and honestly listed as &apos;not on file&apos; when we have no official source. Confirm current
-        rules with the government or a licensed professional before acting.
-      </p>
-
+      <p className="mb-5 font-mono text-xs text-mp-ink-tertiary">{t('plan.steps')}</p>
 
       {error && <ProgramsLoadError message={error} />}
       {loading && !error && <CardSkeleton />}
       {!loading && !error && (
         <div className="grid lg:grid-cols-2 gap-6">
-          <Card id="simulator-picker" variant="elevated" className="max-h-[60vh] flex flex-col scroll-mt-header !p-6">
+          {selected.length === 0 && (
+            <Card variant="default" className="lg:col-span-2 border-dashed border-mp !p-6 mb-2">
+              <h3 className="font-display font-semibold text-ink mb-1">{t('plan.emptyTitle')}</h3>
+              <p className="text-sm text-ink-secondary">{t('plan.emptyBody')}</p>
+              <Link
+                to="/programs"
+                className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium text-accent hover:underline"
+              >
+                {t('plan.openPrograms')} →
+              </Link>
+            </Card>
+          )}
+          <Card id="plan-step-pick" variant="elevated" className="max-h-[60vh] flex flex-col scroll-mt-header !p-6">
             <h3 className="font-display font-semibold text-ink mb-3">{t('simulator.selectPrograms')}</h3>
             <SimulatorPresets onSelect={setSelectedSynced} activeIds={selected} />
             <div className="relative mb-3">
@@ -153,6 +168,7 @@ export function StackSimulatorPage() {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder={t('simulator.filterPrograms')}
+                aria-label={t('simulator.filterPrograms')}
                 className="input-field pl-9"
               />
             </div>
@@ -173,7 +189,7 @@ export function StackSimulatorPage() {
           </Card>
 
           <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <Card id="simulator-metrics" variant="elevated" className="border-l-4 border-l-btc-orange scroll-mt-header !p-6">
+            <Card id="plan-step-metrics" variant="elevated" className="border-l-4 border-l-btc-orange scroll-mt-header !p-6">
               <h3 className="font-display font-semibold text-ink mb-4">{t('simulator.metrics')}</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <InfoTip tip={t('simulator.tip.programs')}>
@@ -185,15 +201,17 @@ export function StackSimulatorPage() {
                 <InfoTip tip={t('simulator.tip.cost')}>
                   <div>
                     <span className="text-ink-muted text-xs">{t('simulator.stat.cost')}</span>
-                    <div className="mt-1">
+                    <div className="mt-1 tabular-nums">
                       {costKnown.length ? (
                         <BtcDualPrice usd={totalCost} size="md" layout="stack" />
                       ) : (
                         <span className="text-2xl font-display font-semibold text-ink-muted">—</span>
                       )}
-                      <div className="text-[11px] text-ink-muted mt-1">
-                        {costKnown.length} of {stack.length} programs have a cost on file
-                      </div>
+                      {costKnown.length > 0 && costKnown.length < stack.length && (
+                        <div className="text-[11px] text-mp-ink-tertiary mt-1">
+                          No costs on file for these yet.
+                        </div>
+                      )}
                     </div>
                   </div>
                 </InfoTip>
@@ -207,7 +225,6 @@ export function StackSimulatorPage() {
                   </div>
                 </InfoTip>
               </div>
-              <SatsAnchorNote className="mt-3" />
               {stack.length > 0 && (
                 <p className="mt-4 text-xs text-ink-muted">
                   {formatT(t, 'simulator.synergySummary', synergyCounts)}
@@ -227,22 +244,22 @@ export function StackSimulatorPage() {
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                 >
                   <Copy size={14} aria-hidden="true" />
-                  {t('simulator.copySummary')}
+                  {t('plan.share')}
                 </button>
               )}
               {selected.length >= 2 && selected.length <= 4 && (
                 <Link
                   to={`/compare?ids=${serializeIdList(selected)}`}
-                  className="mt-4 inline-block text-sm font-medium text-accent hover:underline"
+                  onClick={() => trackUmami('plan_compare_started', { programs: selected.length })}
+                  className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium text-accent hover:underline"
                 >
                   {t('simulator.openCompare')} →
                 </Link>
               )}
             </Card>
-            <ValueForksPanel stack={stack} />
             <Card variant="default" className="flex flex-col sm:flex-row gap-2 !p-6">
               <input
                 value={stackName}
@@ -251,18 +268,18 @@ export function StackSimulatorPage() {
                 aria-invalid={saveError ? true : undefined}
                 className={`input-field flex-1 ${saveError ? 'input-field-error' : ''}`}
               />
-              <button type="button" onClick={save} disabled={!stackName || selected.length === 0} className="btn-primary shrink-0">{t('simulator.saveStack')}</button>
+              <button type="button" onClick={save} disabled={!stackName || selected.length === 0} className="btn-primary shrink-0">{t('plan.save')}</button>
             </Card>
             {saveError && <p className="text-sm text-status-red field-error-shake" role="alert">{saveError}</p>}
             {saved.length > 0 && (
-              <Card id="simulator-saved" variant="default" className="scroll-mt-header !p-4 bg-card-muted/40">
-                <h4 className="text-sm font-semibold text-ink mb-3">{t('simulator.savedStacks')}</h4>
+              <Card id="plan-step-saved" variant="default" className="scroll-mt-header !p-4 bg-card-muted/40">
+                <h4 className="text-sm font-semibold text-ink mb-3">{t('plan.tabSaved')}</h4>
                 {saved.map(s => (
                   <div key={s.id} className="flex items-center justify-between gap-2 text-xs text-ink-secondary py-2 border-b border-mp/60 last:border-0">
                     <button type="button" onClick={() => restoreStack(s)} className="text-left hover:text-accent flex-1">
                       {s.name} — {s.programIds.length} {t('simulator.savedCount')}
                     </button>
-                    <button type="button" onClick={() => removeStack(s.id)} className="p-1 text-ink-muted hover:text-status-red" aria-label={t('simulator.deleteStack')}>
+                    <button type="button" onClick={() => removeStack(s.id)} className="inline-flex min-h-[44px] items-center p-1 text-ink-muted hover:text-status-red" aria-label={t('simulator.deleteStack')}>
                       <Trash2 size={14} />
                     </button>
                   </div>

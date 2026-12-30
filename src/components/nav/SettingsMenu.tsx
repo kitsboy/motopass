@@ -47,7 +47,7 @@ export function SettingsMenu() {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="nav-btn nav-btn-ghost !gap-1.5"
+        className="nav-btn nav-btn-ghost !gap-1.5 !min-h-[44px] !min-w-[44px] justify-center"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={t('nav.settings')}

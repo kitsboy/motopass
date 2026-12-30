@@ -128,7 +128,7 @@ export function SourceCountryCard({ country }: { country: Country }) {
   )
 }
 
-export function SourceMonitorPage() {
+export function SourceMonitorPage({ embedded = false }: { embedded?: boolean }) {
   const [manifest, setManifest] = useState<MonitorManifest | null>(null)
   const [events, setEvents] = useState<Ev[]>([])
   const [err, setErr] = useState<string | null>(null)
@@ -172,7 +172,11 @@ export function SourceMonitorPage() {
     <div style={s.page}>
       <style>{MOBILE_CSS}</style>
       <div style={s.hero}>
-        <h1 style={s.h1}>Know the moment a country <span style={s.h1accent}>changes its rules.</span></h1>
+        {embedded ? (
+          <h2 style={s.h1}>Know the moment a country <span style={s.h1accent}>changes its rules.</span></h2>
+        ) : (
+          <h1 style={s.h1}>Know the moment a country <span style={s.h1accent}>changes its rules.</span></h1>
+        )}
         <p style={s.p}>Every official passport, citizenship and immigration source we rely on is watched on a schedule. When a rule moves, you see it here — with proof it's real, before it touches the live program data.</p>
       </div>
       <div style={s.honesty}><span style={s.live}></span> Official source pages are fetched and compared with the previous snapshot every 24 hours · last fetch {ago(manifest.generated_at)} · this checks whether a page changed, not whether our figures are sourced · a flagged change goes through human review — we never auto-publish.

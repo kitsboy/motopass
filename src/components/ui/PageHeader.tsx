@@ -7,12 +7,15 @@ export function PageHeader({
   subtitle,
   description,
   actions,
+  level = 'h1',
 }: {
   eyebrow?: string
   title: string
   subtitle?: string
   description?: string
   actions?: ReactNode
+  /** Heading level: 'h1' on standalone routes, 'h2' when embedded in another page. */
+  level?: 'h1' | 'h2'
 }) {
   const body = description ?? subtitle
   const reduceMotion = useReducedMotion()
@@ -31,12 +34,13 @@ export function PageHeader({
       }
 
   const Header = reduceMotion ? 'header' : motion.header
+  const HeadingTag = level === 'h1' ? 'h1' : 'h2'
 
   return (
     <Header {...headerProps}>
       <div className="min-w-0 flex-1">
         {eyebrow && <span className="club-eyebrow block mb-3">{eyebrow}</span>}
-        <h1 className="display-heading text-h2 sm:text-h1">{title}</h1>
+        <HeadingTag className="display-heading text-h2 sm:text-h1">{title}</HeadingTag>
         {body && (
           <p className="mt-3.5 max-w-xl font-body text-body text-mp-ink-secondary leading-[1.65]">{body}</p>
         )}

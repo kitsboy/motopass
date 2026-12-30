@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, ChevronRight, SlidersHorizontal, MapPin, BadgeCheck, Lock } from 'lucide-react'
+import { Search, ChevronRight, SlidersHorizontal, BadgePercent, Newspaper, ClipboardList, Users, BellRing } from 'lucide-react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { useI18n } from '../../i18n/I18nContext'
 import { formatT } from '../../i18n/format'
@@ -110,12 +110,13 @@ type NavTileDef = {
   icon: typeof SlidersHorizontal
 }
 
-/** Overflow destinations, each with a glyph and a fuchsia identity chip. */
+/** Overflow destinations per Nova §3.3 — nothing that is a tab of Programs/Plan/Proof. */
 const NAV_TILES: readonly NavTileDef[] = [
-  { to: '/simulator', key: 'nav.simulator', icon: SlidersHorizontal },
-  { to: '/btcmap', key: 'nav.btcmap', icon: MapPin },
-  { to: '/verify', key: 'nav.verify', icon: BadgeCheck },
-  { to: '/vault', key: 'nav.vault', icon: Lock },
+  { to: '/plan', key: 'nav.buildPlan', icon: SlidersHorizontal },
+  { to: '/distressed', key: 'nav.distressed', icon: BadgePercent },
+  { to: '/blog', key: 'nav.blog', icon: Newspaper },
+  { to: '/apply', key: 'nav.applicationStatus', icon: ClipboardList },
+  { to: '/agents', key: 'nav.agents', icon: Users },
 ]
 
 function GoToTiles({ onClose, reduced }: { onClose: () => void; reduced: boolean }) {
@@ -200,7 +201,7 @@ export function MoreNavSheet({ open, onClose }: { open: boolean; onClose: () => 
   return (
     <AnimatePresence>
       {open && (
-        <div className="lg:hidden fixed inset-0 z-[60]">
+        <div className="fixed inset-0 z-[60]">
           <motion.button
             type="button"
             aria-label={t('nav.close')}
@@ -216,7 +217,7 @@ export function MoreNavSheet({ open, onClose }: { open: boolean; onClose: () => 
             role="dialog"
             aria-modal="true"
             aria-label={t('nav.more')}
-            className="absolute inset-x-0 bottom-0 mobile-nav-glass rounded-t-3xl safe-bottom more-nav-sheet-panel max-h-[88dvh] flex flex-col"
+            className="absolute inset-x-0 bottom-0 mobile-nav-glass rounded-t-3xl safe-bottom more-nav-sheet-panel max-h-[88dvh] flex flex-col lg:mx-auto lg:max-w-2xl"
             initial={reduced ? { y: 0, opacity: 1 } : { y: '100%' }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduced ? { y: 0, opacity: 0 } : { y: '100%' }}
@@ -259,8 +260,18 @@ export function MoreNavSheet({ open, onClose }: { open: boolean; onClose: () => 
               {/* ── Program search (remounts on open so the query resets) ── */}
               <SheetSearch key={open ? 'more-search-open' : 'more-search-closed'} onClose={onClose} />
 
+              {/* ── Global CTA — get notified when applications open ── */}
+              <Link
+                to="/register"
+                onClick={onClose}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-mp-accent-btc px-4 py-2.5 font-chrome text-sm font-semibold text-mp-ink-on-accent shadow-mp-glow transition-transform duration-fast hover:scale-[1.01] active:scale-[0.99] focus-visible:outline-2 outline-offset-2 outline-btc-orange"
+              >
+                <BellRing size={16} aria-hidden />
+                {t('nav.getNotified')}
+              </Link>
+
               {/* ── Iconed overflow destinations ──────────────────────── */}
-              <GoToTiles onClose={onClose} reduced={reduced} />
+              <GoToTiles onClose={onClose} reduced={!!reduced} />
 
               {/* ── Featured countries + trust summary ─────────────────── */}
               <MenuDiscover onClose={onClose} />

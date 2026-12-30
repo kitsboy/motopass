@@ -63,17 +63,16 @@ export function SimulatorPresets({ onSelect, activeIds }: SimulatorPresetsProps)
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05, duration: 0.3 }}
-              className={`flex items-center gap-2 px-3 py-2 rounded-mp-md border text-left transition-colors ${
+              className={`flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-mp-md border text-left transition-colors ${
                 isActive ? 'border-btc-orange/60 bg-btc-orange/5' : `border-mp ${preset.chip} hover:bg-section`
               }`}
-              title={t(preset.tipKey)}
             >
               <Icon size={15} className={`shrink-0 ${preset.accent}`} aria-hidden />
               <span className="min-w-0">
                 <span className="block text-xs font-semibold text-ink leading-tight">
                   {t(preset.labelKey)}
                 </span>
-                <span className="block text-[10px] text-ink-muted leading-tight truncate">
+                <span className="block text-[10px] text-ink-muted leading-tight">
                   {t(preset.tipKey)}
                 </span>
               </span>

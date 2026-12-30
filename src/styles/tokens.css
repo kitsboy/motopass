@@ -22,6 +22,17 @@
   font-display: swap;
   src: url('/fonts/inter-latin.woff2') format('woff2');
 }
+/* Sovereign display voice — a warm serif for the persuading headlines, so the
+   UI stops reading like a monitoring panel and reads like a private catalogue.
+   Latin subset only, variable 200–900, self-hosted (CSP allows self fonts),
+   font-display: swap so it paints instantly on Inter Tight and upgrades. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+}
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
@@ -52,53 +63,54 @@
   --mp-mobile-tab-bar-height: 3.75rem;
 
   /* ---------------------------------------------------------------------
-     SURFACES — light fallback (dark is default via html.dark)
-     --------------------------------------------------------------------- */
-  --mp-surface-canvas: #F5F2EC;
-  --mp-surface-section: #EDE9E3;
-  --mp-surface-card: #FFFFFF;
-  --mp-surface-card-aged: #FBF9F5;
+    SURFACES — WARM PAPER light (site default; dark selects Sovereign Night)
+    The "Sovereign Travel Journal": warm laid paper, ink you can read, bordered
+    cards that hold their own without glow. One BTC gold + one proof green.
+    --------------------------------------------------------------------- */
+  --mp-surface-canvas: #F6F2EA;
+  --mp-surface-section: #EFE9DD;
+  --mp-surface-card: #FFFCF7;
+  --mp-surface-card-aged: #FBF6ED;
   --mp-surface-elevated: #FFFFFF;
-  --mp-surface-modal: #FDFBF7;
+  --mp-surface-modal: #FFFCF7;
 
-  --mp-border-subtle: #E4E0D8;
-  --mp-border-default: #D6D3D1;
-  --mp-border-strong: #B9B3A8;
-  --mp-border-focus: #ff9500;
-
-  /* ---------------------------------------------------------------------
-     INK
-     --------------------------------------------------------------------- */
-  --mp-ink-primary: #18181B;
-  --mp-ink-secondary: #3F3F46;
-  --mp-ink-tertiary: #52525B;
-  --mp-ink-inverse: #FBF9F5;
-  --mp-ink-on-accent: #0a0804;
+  --mp-border-subtle: #E7E1D4;
+  --mp-border-default: #D8D0C0;
+  --mp-border-strong: #B9ADA0;
+  --mp-border-focus: #E07B0F;
 
   /* ---------------------------------------------------------------------
-     HERO / DARK SURFACE
-     --------------------------------------------------------------------- */
-  --mp-surface-hero-glass: rgba(10, 10, 15, 0.82);
-  --mp-ink-on-hero: #FFFFFF;
-  --mp-hero-headline: #FFB84D;
-  --mp-ink-on-hero-secondary: rgba(255, 255, 255, 0.92);
-  --mp-ink-on-hero-muted: rgba(255, 255, 255, 0.78);
-  --mp-ink-on-hero-subtle: rgba(255, 255, 255, 0.65);
+    INK — warm, never blue-grey
+    --------------------------------------------------------------------- */
+  --mp-ink-primary: #211F1B;
+  --mp-ink-secondary: #4A463E;
+  --mp-ink-tertiary: #79736A;
+  --mp-ink-inverse: #F6F2EA;
+  --mp-ink-on-accent: #241A0A;
+
+  /* ---------------------------------------------------------------------
+    HERO / DARK SURFACE
+    --------------------------------------------------------------------- */
+  --mp-surface-hero-glass: rgba(11, 18, 32, 0.72);
+  --mp-ink-on-hero: #F6F2EA;
+  --mp-hero-headline: #F7931A;
+  --mp-ink-on-hero-secondary: rgba(243, 239, 231, 0.92);
+  --mp-ink-on-hero-muted: rgba(243, 239, 231, 0.75);
+  --mp-ink-on-hero-subtle: rgba(243, 239, 231, 0.62);
   --mp-hero-copy-scrim: linear-gradient(
     105deg,
-    rgba(10, 10, 15, 0.92) 0%,
-    rgba(10, 10, 15, 0.68) 42%,
-    rgba(10, 10, 15, 0.32) 68%,
+    rgba(11, 18, 32, 0.9) 0%,
+    rgba(11, 18, 32, 0.6) 44%,
     transparent 100%
   );
 
   /* ---------------------------------------------------------------------
-     ACCENTS — Bitcoin orange + electric blue
-     --------------------------------------------------------------------- */
-  --mp-accent-btc: #ff9500;
-  --mp-accent-btc-text: #9A4E12;
-  --mp-accent-btc-deep: #e68600;
-  --mp-accent-btc-soft: #FFF4E6;
+    ACCENTS — one Bitcoin gold (primary CTA + price signal ONLY) + electric
+    --------------------------------------------------------------------- */
+  --mp-accent-btc: #F7931A;
+  --mp-accent-btc-text: #B45309;
+  --mp-accent-btc-deep: #DD7A0B;
+  --mp-accent-btc-soft: #FBEED7;
   --mp-accent-electric: #4d9fff;
   --mp-accent-electric-deep: #2563eb;
   --mp-accent-electric-soft: #0f1a2e;
@@ -131,36 +143,41 @@
   --mp-nostr-violet: #7C3AED;
 
   /* ---------------------------------------------------------------------
-     SHADOWS
+     SHADOWS — border-led; smoke shadows not glow. One accent glow for CTA.
      --------------------------------------------------------------------- */
-  --mp-shadow-1: 0 1px 2px hsla(228, 30%, 4%, 0.06);
-  --mp-shadow-2: 0 2px 8px hsla(228, 30%, 4%, 0.08), 0 1px 2px hsla(228, 30%, 4%, 0.06);
-  --mp-shadow-3: 0 8px 24px hsla(228, 30%, 4%, 0.10), 0 2px 6px hsla(228, 30%, 4%, 0.06);
-  --mp-shadow-4: 0 24px 48px hsla(228, 30%, 4%, 0.16), 0 8px 16px hsla(228, 30%, 4%, 0.08);
-  --mp-shadow-glow-btc: 0 0 0 1px hsla(33, 100%, 50%, 0.28), 0 4px 20px hsla(33, 100%, 50%, 0.22);
+  --mp-shadow-1: 0 1px 2px hsla(40, 12%, 12%, 0.05);
+  --mp-shadow-2: 0 1px 1px hsla(40, 12%, 12%, 0.03), 0 6px 16px hsla(40, 12%, 12%, 0.07);
+  --mp-shadow-3: 0 2px 4px hsla(40, 12%, 12%, 0.04), 0 16px 32px hsla(40, 12%, 12%, 0.10);
+  --mp-shadow-4: 0 4px 8px hsla(40, 12%, 12%, 0.05), 0 28px 60px hsla(40, 12%, 12%, 0.16);
+  --mp-shadow-glow-btc: 0 0 0 1px hsla(32, 100%, 52%, 0.30), 0 6px 24px hsla(32, 100%, 52%, 0.18);
   --mp-shadow-glow-electric: 0 0 0 1px hsla(214, 100%, 65%, 0.22), 0 4px 20px hsla(214, 100%, 65%, 0.12);
 
   /* ---------------------------------------------------------------------
-     TYPOGRAPHY — Inter body + Inter Tight display
+     TYPOGRAPHY — Fraunces display + Inter body, sovereign travel-journal scale
      --------------------------------------------------------------------- */
-  --mp-font-display: 'Inter Tight', -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --mp-font-display: 'Fraunces', 'Instrument Serif', 'Inter Tight', Georgia, 'Times New Roman', serif;
   --mp-font-body: 'Inter', -apple-system, 'SF Pro Text', 'Segoe UI', sans-serif;
   --mp-font-chrome: 'Inter', -apple-system, 'SF Pro Text', sans-serif;
   --mp-font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
 
-  --mp-tracking-eyebrow: 0.22em;
-  --mp-tracking-display: -0.03em;
+  --mp-tracking-eyebrow: 0.18em;
+  --mp-tracking-display: -0.02em;
 
-  --mp-text-eyebrow: 0.6875rem;
-  --mp-text-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-  --mp-text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
-  --mp-text-h3: clamp(1.4375rem, 1.25rem + 0.75vw, 2rem);
-  --mp-text-h2: clamp(1.875rem, 1.5rem + 1.5vw, 3rem);
-  --mp-text-h1: clamp(2.375rem, 1.85rem + 2.5vw, 4rem);
-  --mp-text-hero: clamp(2.625rem, 1.75rem + 4.2vw, 4.75rem);
+  --mp-text-eyebrow: 0.75rem;
+  --mp-text-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --mp-text-body-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --mp-text-lg: var(--mp-text-body-lg);
+  --mp-text-small: 0.875rem;
+  --mp-text-caption: 0.8125rem;
+  --mp-text-code: 0.8125rem;
+  --mp-text-h4: 1.125rem;
+  --mp-text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --mp-text-h2: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  --mp-text-h1: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+  --mp-text-hero: clamp(2.5rem, 1rem + 5vw, 4.25rem);
 
   --mp-leading-body: 1.65;
-  --mp-leading-display: 1.02;
+  --mp-leading-display: 1.06;
 
   /* ---------------------------------------------------------------------
      MOTION
@@ -203,75 +220,83 @@
   --gradient-scrim-bottom: linear-gradient(180deg, transparent 0%, hsla(228, 30%, 4%, 0.6) 100%);
   --gradient-seal: linear-gradient(135deg, #ff9500 0%, #e68600 55%, #c46a00 100%);
 
+  /* ---------------------------------------------------------------------
+     RADIUS — 6/8/12/16/20/24 scale
+     --------------------------------------------------------------------- */
+  --mp-radius-xs: 6px;
+  --mp-radius-sm: 8px;
+  --mp-radius-md: 12px;
+  --mp-radius-lg: 16px;
+  --mp-radius-xl: 20px;
+  --mp-radius-2xl: 24px;
   --mp-radius-chip: 6px;
-  --mp-radius-card: 12px;
-  --mp-radius-panel: 20px;
-  --mp-radius-button: 16px;
+  --mp-radius-card: var(--mp-radius-md);
+  --mp-radius-panel: var(--mp-radius-xl);
+  --mp-radius-button: var(--mp-radius-lg);
   --mp-radius-full: 999px;
 }
 
 /* ==========================================================================
-   DARK MODE — Sovereign Members Club (default)
+   DARK MODE — Sovereign Night (deep navy, surface ladder preserved)
    ========================================================================== */
 .dark {
-  /* Sovereign club — canvas ~20% lighter than #0a0a0f for readability */
-  --mp-surface-canvas: #12121c;
-  --mp-surface-section: #1a1a28;
-  --mp-surface-card: #222234;
-  --mp-surface-card-aged: #1e1e2c;
-  --mp-surface-elevated: #2a2a3e;
-  --mp-surface-modal: #202030;
+  --mp-surface-canvas: #0B1220;
+  --mp-surface-section: #111A2C;
+  --mp-surface-card: #16202F;
+  --mp-surface-card-aged: #131C2B;
+  --mp-surface-elevated: #1D2A40;
+  --mp-surface-modal: #16202F;
 
-  --mp-border-subtle: #2a2a3a;
-  --mp-border-default: #363648;
-  --mp-border-strong: #4a4a5e;
-  --mp-border-focus: #ff9500;
+  --mp-border-subtle: #223149;
+  --mp-border-default: #2E405C;
+  --mp-border-strong: #44597E;
+  --mp-border-focus: #F7A13C;
 
-  --mp-ink-primary: #f6f6fa;
-  --mp-ink-secondary: #c4c4d4;
-  --mp-ink-tertiary: #9494a8;
-  --mp-ink-inverse: #12121c;
-  --mp-ink-on-accent: #0a0804;
+  --mp-ink-primary: #F3EFE7;
+  --mp-ink-secondary: #BDB7AB;
+  --mp-ink-tertiary: #8F897D;
+  --mp-ink-inverse: #0B1220;
+  --mp-ink-on-accent: #241A0A;
 
-  --mp-surface-hero-glass: rgba(18, 18, 28, 0.72);
-  --mp-hero-headline: #FFC870;
-  --mp-accent-btc-text: #FFC870;
-  --mp-accent-btc-soft: #2a1c0c;
+  --mp-surface-hero-glass: rgba(11, 18, 32, 0.66);
+  --mp-hero-headline: #F7A13C;
+  --mp-accent-btc-text: #F5B767;
+  --mp-accent-btc-soft: #2A2012;
   --mp-accent-electric-soft: #182438;
   --mp-accent-fuchsia-soft: #2a102f;
   --mp-accent-fuchsia-text: #f0abfc;
-  --mp-proof-green-soft: #142820;
+  --mp-proof-green: #4ADE80;
+  --mp-proof-green-soft: #12301C;
 
-  --mp-shadow-1: 0 1px 2px hsla(228, 30%, 8%, 0.35);
-  --mp-shadow-2: 0 2px 12px hsla(228, 30%, 8%, 0.38), 0 1px 2px hsla(228, 30%, 8%, 0.28);
-  --mp-shadow-3: 0 12px 32px hsla(228, 30%, 8%, 0.42), 0 4px 10px hsla(228, 30%, 8%, 0.28);
-  --mp-shadow-4: 0 28px 56px hsla(228, 30%, 8%, 0.48), 0 10px 20px hsla(228, 30%, 8%, 0.32);
-  --mp-shadow-glow-btc: 0 0 0 1px hsla(33, 100%, 50%, 0.32), 0 0 28px hsla(33, 100%, 50%, 0.16), 0 8px 20px hsla(228, 30%, 8%, 0.28);
+  --mp-shadow-1: 0 1px 2px hsla(228, 30%, 0%, 0.5);
+  --mp-shadow-2: 0 1px 1px hsla(228,30%,0%,0.4), 0 8px 20px hsla(228,30%,0%,0.5);
+  --mp-shadow-3: 0 2px 4px hsla(228,30%,0%,0.4), 0 20px 40px hsla(228,30%,0%,0.55);
+  --mp-shadow-4: 0 4px 8px hsla(228,30%,0%,0.45), 0 32px 70px hsla(228,30%,0%,0.6);
+  --mp-shadow-glow-btc: 0 0 0 1px hsla(32, 100%, 55%, 0.30), 0 6px 24px hsla(32, 100%, 52%, 0.18);
   --mp-shadow-glow-electric: 0 0 0 1px hsla(214, 100%, 65%, 0.22), 0 0 22px hsla(214, 100%, 65%, 0.1);
 
-  --gradient-hero: radial-gradient(120% 90% at 68% 0%, hsla(33, 100%, 50%, 0.16) 0%, hsla(214, 100%, 65%, 0.08) 24%, hsla(228, 22%, 10%, 0.92) 72%),
-    linear-gradient(90deg, rgba(18, 18, 28, 0.88) 0%, rgba(18, 18, 28, 0.48) 42%, transparent 68%);
-  --gradient-radial-warm: radial-gradient(80% 60% at 50% -8%, hsla(33, 100%, 50%, 0.12), transparent 72%);
-  --gradient-scrim-bottom: linear-gradient(180deg, transparent 0%, hsla(228, 22%, 10%, 0.55) 100%);
+  --gradient-hero: radial-gradient(120% 90% at 70% 0%, hsla(33, 100%, 52%, 0.14) 0%, hsla(214, 100%, 65%, 0.06) 26%, hsla(210, 40%, 8%, 0.94) 74%),
+    linear-gradient(90deg, rgba(11, 18, 32, 0.9) 0%, rgba(11, 18, 32, 0.5) 44%, transparent 70%);
+  --gradient-radial-warm: radial-gradient(80% 60% at 50% -8%, hsla(33, 100%, 52%, 0.11), transparent 72%);
+  --gradient-scrim-bottom: linear-gradient(180deg, transparent 0%, hsla(210, 40%, 8%, 0.55) 100%);
   --mp-hero-copy-scrim: linear-gradient(
     105deg,
-    rgba(18, 18, 28, 0.88) 0%,
-    rgba(18, 18, 28, 0.58) 42%,
-    rgba(18, 18, 28, 0.24) 68%,
+    rgba(11, 18, 32, 0.9) 0%,
+    rgba(11, 18, 32, 0.6) 44%,
     transparent 100%
   );
 
   --grain-opacity: 0.028;
   --grid-pattern-opacity: 0.038;
 
-  --btc-grid-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 0h48v48H0z' fill='none'/%3E%3Cpath d='M0 24h48M24 0v48' stroke='%23ff9500' stroke-width='0.35' opacity='0.09'/%3E%3Crect x='0' y='0' width='12' height='12' fill='%23ff9500' opacity='0.025'/%3E%3Crect x='24' y='24' width='12' height='12' fill='%23ff9500' opacity='0.025'/%3E%3C/svg%3E");
-  --hash-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28'%3E%3Ctext x='0' y='18' font-family='monospace' font-size='10' fill='%23ff9500' opacity='0.07'%3Ea3f9c8b2e41df0a19e7cb5d8e2f1a0b4c7d9e3f6a8b1c2d5e7f9a0b3c6d8e1f4%3C/text%3E%3C/svg%3E");
+  --btc-grid-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 0h48v48H0z' fill='none'/%3E%3Cpath d='M0 24h48M24 0v48' stroke='%23f7931a' stroke-width='0.35' opacity='0.09'/%3E%3Crect x='0' y='0' width='12' height='12' fill='%23f7931a' opacity='0.025'/%3E%3Crect x='24' y='24' width='12' height='12' fill='%23f7931a' opacity='0.025'/%3E%3C/svg%3E");
+  --hash-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28'%3E%3Ctext x='0' y='18' font-family='monospace' font-size='10' fill='%23f7931a' opacity='0.07'%3Ea3f9c8b2e41df0a19e7cb5d8e2f1a0b4c7d9e3f6a8b1c2d5e7f9a0b3c6d8e1f4%3C/text%3E%3C/svg%3E");
 
-  --mp-glass-bg: rgba(34, 34, 52, 0.58);
-  --mp-glass-border: rgba(255, 149, 0, 0.26);
-  --mp-glass-highlight: rgba(255, 255, 255, 0.09);
-  --mp-glass-blur: 36px;
-  --grain-opacity: 0.065;
+  --mp-glass-bg: rgba(22, 32, 47, 0.62);
+  --mp-glass-border: rgba(247, 147, 26, 0.22);
+  --mp-glass-highlight: rgba(255, 255, 255, 0.08);
+  --mp-glass-blur: 32px;
+  --grain-opacity: 0.05;
 }
 
 @media (prefers-reduced-motion: reduce) {

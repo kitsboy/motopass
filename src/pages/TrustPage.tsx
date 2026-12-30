@@ -48,7 +48,7 @@ const ChartSuspense = ({ children }: { children: ReactNode }) => (
  * A compare mode lets Cam overlay 2-4 countries' radar charts side by side.
  * All honesty visuals are central and data-driven — nothing is invented here.
  */
-export function TrustPage() {
+export function TrustPage({ embedded = false }: { embedded?: boolean }) {
   const { t } = useI18n()
   const { index, loading, error } = useTrustIndex()
   const [selected, setSelected] = useState<CountryTrustEnvelope | null>(null)
@@ -159,6 +159,7 @@ export function TrustPage() {
           eyebrow={t('trust.eyebrow')}
           title={t('trust.title')}
           description={t('trust.sub')}
+          level={embedded ? 'h2' : 'h1'}
           actions={
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-chip border border-mp-proof/35 bg-mp-proof-soft px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wide text-mp-proof">

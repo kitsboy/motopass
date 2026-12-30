@@ -7,16 +7,18 @@ const footerLinkClass = ({ isActive }: { isActive: boolean }) =>
     : 'text-ink-muted hover:text-mp-btc-text transition-colors duration-fast border-b border-transparent hover:border-btc-orange/30 pb-0.5'
 
 /**
- * Apply, always a real link. It used to render as a 50%-opacity dead span while
- * applications were closed — an unreadable control where the primary action
- * should be. /apply says plainly that nothing is being accepted yet.
+ * Apply, neutralized. /apply says plainly that nothing is being accepted yet,
+ * so this renders no dead-end Apply CTA; the link surfaces the honest status
+ * line and points to /register instead. MAIN_NAV_ROUTES no longer contains an
+ * apply route, so this is effectively unused — kept only to end any stale Apply
+ * CTA (a previously unreadable 50%-opacity dead span).
  */
 export function FooterApplyLink() {
   const { t } = useI18n()
 
   return (
-    <NavLink to="/apply" className={footerLinkClass}>
-      {t('nav.apply')}
+    <NavLink to="/register" className={`${footerLinkClass} inline-flex items-center min-h-[44px]`}>
+      {t('footer.appsClosed')}
     </NavLink>
   )
 }

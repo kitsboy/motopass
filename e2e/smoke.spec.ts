@@ -17,8 +17,10 @@ test.describe('smoke', () => {
   test('home loads with hero headline', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('main')).toBeVisible()
-    await expect(page.locator('.hero-elite-tagline')).toBeVisible()
-    await expect(page.locator('.hero-elite-tagline')).not.toBeEmpty()
+    // Home rewrite (overhaul Part 1): the hero headline is a real visible h1.
+    const h1 = page.locator('main h1').first()
+    await expect(h1).toBeVisible()
+    await expect(h1).not.toBeEmpty()
   })
 
   test('BUILD version is visible in chrome or footer', async ({ page }) => {
@@ -237,11 +239,11 @@ test.describe('smoke', () => {
     await expect(page).toHaveURL(/\/register\?next=%2Fprofile/, { timeout: 15_000 })
   })
 
-  test('apply page states applications are closed and shows no launch internals', async ({ page }) => {
+  test('apply page states applications open later and shows no launch internals', async ({ page }) => {
     // The gate scorecard and the fake relay are engineering state: dev-only.
     // The public page must say plainly that nothing is being accepted.
     await page.goto('/apply', gotoOpts)
-    await expect(page.getByText(/applications are closed/i).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText(/applications open later/i).first()).toBeVisible({ timeout: 15_000 })
     await expect(page.getByText(/launch gate scorecard/i)).toHaveCount(0)
     await expect(page.getByText(/status: fake/i)).toHaveCount(0)
     await expect(page.getByText(/office hours/i)).toHaveCount(0)
