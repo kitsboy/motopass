@@ -1,12 +1,12 @@
 {
   "schema": "gab.motopass.source-monitor.v1",
-  "generated_at": "2026-12-30T22:18:26.535Z",
+  "generated_at": "2026-12-31T13:40:21.099Z",
   "interval_hours": 24,
   "total_urls": 110,
-  "ok": 94,
-  "changed": 1,
-  "layout_changed": 18,
-  "unreachable": 7,
+  "ok": 89,
+  "changed": 3,
+  "layout_changed": 13,
+  "unreachable": 12,
   "cloudflare_blocked": 9,
   "layout_changed_urls": [
     {
@@ -16,7 +16,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 6
+      "streak": 7
     },
     {
       "program_id": 2,
@@ -25,7 +25,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 2
+      "streak": 3
     },
     {
       "program_id": 2,
@@ -34,21 +34,12 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 2
+      "streak": 3
     },
     {
       "program_id": 3,
       "name": "Italy",
-      "url": "https://www.esteri.it/",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 2
-    },
-    {
-      "program_id": 4,
-      "name": "Uruguay",
-      "url": "https://www.gub.uy/ministerio-interior",
+      "url": "https://www.interno.gov.it",
       "scopes": [
         "Full page"
       ],
@@ -61,57 +52,12 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 49
-    },
-    {
-      "program_id": 8,
-      "name": "St. Lucia",
-      "url": "https://www.govt.lc/",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 1
-    },
-    {
-      "program_id": 12,
-      "name": "Cayman Islands",
-      "url": "https://www.gov.ky",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 1
-    },
-    {
-      "program_id": 12,
-      "name": "Cayman Islands",
-      "url": "https://www.gov.ky/",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 1
-    },
-    {
-      "program_id": 13,
-      "name": "Spain",
-      "url": "https://www.exteriores.gob.es",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 2
+      "streak": 50
     },
     {
       "program_id": 14,
       "name": "Ireland",
-      "url": "https://www.centralbank.ie",
-      "scopes": [
-        "Full page"
-      ],
-      "streak": 1
-    },
-    {
-      "program_id": 15,
-      "name": "Argentina",
-      "url": "https://eeeuu.cancilleria.gob.ar/",
+      "url": "https://www.dfa.ie/",
       "scopes": [
         "Full page"
       ],
@@ -124,7 +70,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 10
+      "streak": 11
     },
     {
       "program_id": 16,
@@ -133,7 +79,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 1
+      "streak": 2
     },
     {
       "program_id": 16,
@@ -142,7 +88,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 1
+      "streak": 2
     },
     {
       "program_id": 17,
@@ -151,7 +97,7 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 12
+      "streak": 13
     },
     {
       "program_id": 19,
@@ -160,12 +106,21 @@
       "scopes": [
         "Full page"
       ],
-      "streak": 2
+      "streak": 3
     },
     {
       "program_id": 19,
       "name": "Panama",
-      "url": "https://www.gacetaoficial.gob.pa",
+      "url": "https://www.mire.gob.pa/",
+      "scopes": [
+        "Full page"
+      ],
+      "streak": 1
+    },
+    {
+      "program_id": 20,
+      "name": "Mexico",
+      "url": "https://dof.gob.mx",
       "scopes": [
         "Full page"
       ],
@@ -175,11 +130,26 @@
   "layout_changed_repeat_count": 9,
   "changed_countries": [
     {
-      "program_id": 20,
-      "name": "Mexico",
-      "url": "https://dof.gob.mx",
+      "program_id": 4,
+      "name": "Uruguay",
+      "url": "https://www.gub.uy/ministerio-interior",
       "scopes": [
-        "Full page",
+        "Rule terms (fees · thresholds · requirements)"
+      ]
+    },
+    {
+      "program_id": 14,
+      "name": "Ireland",
+      "url": "https://www.centralbank.ie",
+      "scopes": [
+        "Rule terms (fees · thresholds · requirements)"
+      ]
+    },
+    {
+      "program_id": 15,
+      "name": "Argentina",
+      "url": "https://eeeuu.cancilleria.gob.ar/",
+      "scopes": [
         "Rule terms (fees · thresholds · requirements)"
       ]
     }
@@ -272,6 +242,36 @@
       "error": "empty render (13 chars of text)"
     },
     {
+      "program_id": 12,
+      "name": "Cayman Islands",
+      "url": "https://www.gov.ky",
+      "error": "empty render (13 chars of text)"
+    },
+    {
+      "program_id": 12,
+      "name": "Cayman Islands",
+      "url": "https://www.gov.ky/",
+      "error": "empty render (13 chars of text)"
+    },
+    {
+      "program_id": 12,
+      "name": "Cayman Islands",
+      "url": "https://gov.ky/documents/35692/0/MCEI+Immigration+Reform+Guide+Book+-+19MAY2026.pdf",
+      "error": "empty render (13 chars of text)"
+    },
+    {
+      "program_id": 12,
+      "name": "Cayman Islands",
+      "url": "https://gov.ky/immigration",
+      "error": "empty render (13 chars of text)"
+    },
+    {
+      "program_id": 19,
+      "name": "Panama",
+      "url": "https://www.gacetaoficial.gob.pa",
+      "error": "empty render (0 chars of text)"
+    },
+    {
       "program_id": 20,
       "name": "Mexico",
       "url": "https://www.inm.gob.mx",
@@ -299,14 +299,14 @@
           "url": "https://www.presidencia.gob.sv",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-11-07T06:00:54.731Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "b84dbf6a49fc",
+              "last_hash": "4f0c4ecc2c80",
               "changed": false
             },
             "main": {
@@ -323,7 +323,7 @@
           "url": "https://www.migracion.gob.sv",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -355,7 +355,7 @@
           "url": "https://www.migracion.gob.sv/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -377,7 +377,7 @@
           "last_probed": "2026-11-12T14:12:49.040Z",
           "baselined_at": "2026-10-02T18:55:58.530Z",
           "status_since": "2026-11-10T13:57:56.770Z",
-          "coverage_gap_days": 50,
+          "coverage_gap_days": 51,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -406,7 +406,7 @@
           "url": "https://imigrante.sef.pt",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -425,19 +425,19 @@
           "url": "https://www.portugal.gov.pt",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "adf68a6134c0",
+              "last_hash": "04bc31344592",
               "changed": false
             },
             "main": {
               "label": "main",
-              "last_hash": "da53d31da282",
+              "last_hash": "d0a54243398c",
               "changed": false
             },
             "rule": {
@@ -454,7 +454,7 @@
           "url": "https://www.portaldasfinancas.gov.pt/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -478,19 +478,19 @@
           "url": "https://www.portugal.gov.pt/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "adf68a6134c0",
+              "last_hash": "04bc31344592",
               "changed": false
             },
             "main": {
               "label": "main",
-              "last_hash": "da53d31da282",
+              "last_hash": "d0a54243398c",
               "changed": false
             },
             "rule": {
@@ -507,7 +507,7 @@
           "url": "https://aima.gov.pt/pt/viver/autorizacao-de-residencia-para-investimento-art-90-o-a",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -531,7 +531,7 @@
           "url": "https://aima.gov.pt/pt/a-aima/perguntas-frequentes-faqs/autorizacao-de-residencia-para-investimento-ari/faq-residence-permit-for-investment-activity-ari",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -557,20 +557,20 @@
       "program_id": 3,
       "name": "Italy",
       "changed": false,
-      "coverage_gap_days": 1,
+      "coverage_gap_days": 2,
       "urls": [
         {
           "url": "https://www.interno.gov.it",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "fb9f1dbe4311",
+              "last_hash": "b3e629e31dc7",
               "changed": false
             },
             "rule": {
@@ -590,7 +590,7 @@
           "last_probed": "2026-11-12T14:12:49.040Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": "2026-12-29T14:11:38.711Z",
-          "coverage_gap_days": 1,
+          "coverage_gap_days": 2,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -611,7 +611,7 @@
           "url": "https://www.agenziaentrate.gov.it",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -635,7 +635,7 @@
           "url": "https://www.esteri.it/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -659,7 +659,7 @@
           "url": "https://www.agenziaentrate.gov.it/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -686,7 +686,7 @@
           "last_probed": "2026-11-12T14:12:49.040Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": "2026-12-29T14:11:38.711Z",
-          "coverage_gap_days": 1,
+          "coverage_gap_days": 2,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -708,14 +708,14 @@
     {
       "program_id": 4,
       "name": "Uruguay",
-      "changed": false,
+      "changed": true,
       "coverage_gap_days": 0,
       "urls": [
         {
           "url": "https://www.gub.uy/tramites/residencia-legal",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -737,9 +737,9 @@
         },
         {
           "url": "https://www.gub.uy/ministerio-interior",
-          "status": "ok",
+          "status": "changed",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -756,7 +756,7 @@
             },
             "rule": {
               "label": "rule",
-              "last_hash": "60b0604e4cb5",
+              "last_hash": "5246fc94ef19",
               "changed": false
             }
           },
@@ -768,7 +768,7 @@
           "url": "https://embassyofuruguay.us/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -797,7 +797,7 @@
           "url": "https://www.uruguayxxi.gub.uy/en/invest/investors-guide/entry-requirements",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -821,7 +821,7 @@
           "url": "https://www.gub.uy/tramites/residencia-legal-temporaria",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -853,7 +853,7 @@
           "url": "https://www.cip.gov.ag",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -877,14 +877,14 @@
           "url": "https://ab.gov.ag/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "e826de6a5b10",
+              "last_hash": "034123b67382",
               "changed": false
             },
             "main": {
@@ -901,7 +901,7 @@
           "url": "https://cip.gov.ag/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -925,7 +925,7 @@
           "url": "https://cip.gov.ag/citizenship/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -949,7 +949,7 @@
           "url": "https://cip.gov.ag/investment-options/ndf/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -981,7 +981,7 @@
           "url": "https://www.ciu.gov.kn",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1005,7 +1005,7 @@
           "url": "https://www.gov.kn/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1029,7 +1029,7 @@
           "url": "https://ciu.gov.kn/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1053,7 +1053,7 @@
           "url": "https://ciu.gov.kn/cbi-options/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1085,23 +1085,18 @@
           "url": "https://www.cbiu.gov.dm",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "7f638d4a65d5",
-              "changed": false
-            },
-            "rule": {
-              "label": "rule",
-              "last_hash": "3a67c29e4889",
+              "last_hash": "6b0ce85a679f",
               "changed": false
             }
           },
-          "rule_scope": "present",
+          "rule_scope": "none",
           "extract_v": 7,
           "last_error": null
         },
@@ -1109,7 +1104,7 @@
           "url": "https://dominica.gov.dm/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1133,19 +1128,24 @@
           "url": "https://www.cbiu.gov.dm/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "7f638d4a65d5",
+              "last_hash": "bad5a2943ca0",
               "changed": false
             },
             "rule": {
               "label": "rule",
-              "last_hash": "3a67c29e4889",
+              "last_hash": "88a69bba802a",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "eedae29c500e",
               "changed": false
             }
           },
@@ -1157,19 +1157,24 @@
           "url": "https://www.cbiu.gov.dm/investment-options/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "84a11fbaafb2",
+              "last_hash": "6adff460952f",
               "changed": false
             },
             "rule": {
               "label": "rule",
-              "last_hash": "3c1c962ab559",
+              "last_hash": "b112b87cdb42",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "f68bc11726e1",
               "changed": false
             }
           },
@@ -1189,7 +1194,7 @@
           "url": "https://stlucia-citizenship-investment.com/",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1218,7 +1223,7 @@
           "url": "https://www.govt.lc/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1242,7 +1247,7 @@
           "url": "https://www.cipsaintlucia.com/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1266,7 +1271,7 @@
           "url": "https://www.cipsaintlucia.com/citizenship-by-investment",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1298,23 +1303,18 @@
           "url": "https://imagrenada.gd/becoming-a-citizen/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "d0f941e9a514",
-              "changed": false
-            },
-            "rule": {
-              "label": "rule",
-              "last_hash": "5b1d44e673bc",
+              "last_hash": "6b0ce85a679f",
               "changed": false
             }
           },
-          "rule_scope": "present",
+          "rule_scope": "none",
           "extract_v": 7,
           "last_error": null
         },
@@ -1322,19 +1322,24 @@
           "url": "https://www.gov.gd/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "e0efecd774c2",
+              "last_hash": "c82da0f2ef55",
               "changed": false
             },
             "rule": {
               "label": "rule",
               "last_hash": "b5a7c5cb34de",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "d860039ee21d",
               "changed": false
             }
           },
@@ -1346,19 +1351,24 @@
           "url": "https://imagrenada.gd/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "781f72a71e70",
+              "last_hash": "5fa2ef00d7a4",
               "changed": false
             },
             "rule": {
               "label": "rule",
               "last_hash": "d0e7ecd1f581",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "575328e50976",
               "changed": false
             }
           },
@@ -1370,23 +1380,18 @@
           "url": "https://imagrenada.gd/citizenship-by-investment/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "08aabb369bc4",
-              "changed": false
-            },
-            "rule": {
-              "label": "rule",
-              "last_hash": "8be84e399934",
+              "last_hash": "6b0ce85a679f",
               "changed": false
             }
           },
-          "rule_scope": "present",
+          "rule_scope": "none",
           "extract_v": 7,
           "last_error": null
         }
@@ -1396,7 +1401,7 @@
       "program_id": 10,
       "name": "Bahamas",
       "changed": false,
-      "coverage_gap_days": 106,
+      "coverage_gap_days": 107,
       "urls": [
         {
           "url": "https://www.bahamas.gov.bs",
@@ -1405,7 +1410,7 @@
           "last_probed": "2026-09-15T15:07:07.008Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": "2026-09-15T15:07:07.008Z",
-          "coverage_gap_days": 106,
+          "coverage_gap_days": 107,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -1421,7 +1426,7 @@
           "url": "https://www.bahamaschamber.com",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1445,7 +1450,7 @@
           "url": "https://www.immigration.gov.bs",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T15:44:46.649Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1469,7 +1474,7 @@
           "url": "https://laws.bahamas.gov.bs",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T15:44:46.649Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1506,7 +1511,7 @@
           "url": "https://www.immigration.gov.bs/residence/permanent-residence/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1551,7 +1556,7 @@
           "url": "https://www.immigration.gov.bb",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1575,7 +1580,7 @@
           "url": "https://www.visitbarbados.org/barbados-welcome-stamp",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1599,7 +1604,7 @@
           "url": "https://www.visitbarbados.org/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1623,7 +1628,7 @@
           "url": "https://www.visitbarbados.org/barbados-welcome-stamp",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1647,7 +1652,7 @@
           "url": "https://www.immigration.gov.bb/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1677,11 +1682,11 @@
       "urls": [
         {
           "url": "https://www.gov.ky",
-          "status": "ok",
+          "status": "unreachable",
           "mode": "http",
           "last_probed": "2026-12-30T22:18:26.535Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
-          "status_since": null,
+          "status_since": "2026-12-31T13:40:21.099Z",
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
@@ -1697,13 +1702,13 @@
           },
           "rule_scope": "present",
           "extract_v": 7,
-          "last_error": null
+          "last_error": "empty render (13 chars of text)"
         },
         {
           "url": "https://www.ciregistry.gov.ky",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1725,11 +1730,11 @@
         },
         {
           "url": "https://www.gov.ky/",
-          "status": "ok",
+          "status": "unreachable",
           "mode": "http",
           "last_probed": "2026-12-30T22:18:26.535Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
-          "status_since": null,
+          "status_since": "2026-12-31T13:40:21.099Z",
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
@@ -1745,15 +1750,15 @@
           },
           "rule_scope": "present",
           "extract_v": 7,
-          "last_error": null
+          "last_error": "empty render (13 chars of text)"
         },
         {
           "url": "https://gov.ky/documents/35692/0/MCEI+Immigration+Reform+Guide+Book+-+19MAY2026.pdf",
-          "status": "ok",
+          "status": "unreachable",
           "mode": "http",
           "last_probed": "2026-12-30T22:18:26.535Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
-          "status_since": null,
+          "status_since": "2026-12-31T13:40:21.099Z",
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
@@ -1764,15 +1769,15 @@
           },
           "rule_scope": "none",
           "extract_v": 7,
-          "last_error": null
+          "last_error": "empty render (13 chars of text)"
         },
         {
           "url": "https://gov.ky/immigration",
-          "status": "ok",
+          "status": "unreachable",
           "mode": "http",
           "last_probed": "2026-12-30T22:18:26.535Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
-          "status_since": null,
+          "status_since": "2026-12-31T13:40:21.099Z",
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
@@ -1788,7 +1793,7 @@
           },
           "rule_scope": "present",
           "extract_v": 7,
-          "last_error": null
+          "last_error": "empty render (13 chars of text)"
         }
       ]
     },
@@ -1796,7 +1801,7 @@
       "program_id": 13,
       "name": "Spain",
       "changed": false,
-      "coverage_gap_days": 106,
+      "coverage_gap_days": 107,
       "urls": [
         {
           "url": "https://www.inclusion.gob.es",
@@ -1805,7 +1810,7 @@
           "last_probed": "2026-11-08T06:01:10.159Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": "2026-09-15T16:57:36.441Z",
-          "coverage_gap_days": 106,
+          "coverage_gap_days": 107,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -1821,7 +1826,7 @@
           "url": "https://www.exteriores.gob.es",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1845,7 +1850,7 @@
           "url": "https://www.cnmv.es",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1869,7 +1874,7 @@
           "url": "https://www.exteriores.gob.es/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1893,7 +1898,7 @@
           "url": "https://sede.agenciatributaria.gob.es/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1917,7 +1922,7 @@
           "url": "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-721-decla-sobre-monedas-extranjero/preguntas-frecuentes-sobre-modelo-721/respecto-que-monedas-virtuales-no-informacion.html",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -1955,8 +1960,8 @@
     {
       "program_id": 14,
       "name": "Ireland",
-      "changed": false,
-      "coverage_gap_days": 1,
+      "changed": true,
+      "coverage_gap_days": 2,
       "urls": [
         {
           "url": "https://www.irishimmigration.ie",
@@ -1965,7 +1970,7 @@
           "last_probed": "2026-11-12T14:12:49.040Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": "2026-12-29T14:11:38.711Z",
-          "coverage_gap_days": 1,
+          "coverage_gap_days": 2,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -1986,7 +1991,7 @@
           "url": "https://enterprise.gov.ie",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2008,9 +2013,9 @@
         },
         {
           "url": "https://www.centralbank.ie",
-          "status": "ok",
+          "status": "changed",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2022,7 +2027,7 @@
             },
             "rule": {
               "label": "rule",
-              "last_hash": "529a3f488969",
+              "last_hash": "3ffe378bf2ca",
               "changed": false
             },
             "main": {
@@ -2039,14 +2044,14 @@
           "url": "https://www.dfa.ie/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "86187a6a135d",
+              "last_hash": "d72455ed1f92",
               "changed": false
             }
           },
@@ -2058,7 +2063,7 @@
           "url": "https://www.revenue.ie/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2082,7 +2087,7 @@
           "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-harris-announces-closure-of-the-immigrant-investor-programme",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2104,7 +2109,7 @@
           "last_probed": "2026-11-12T14:12:49.040Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": "2026-12-29T14:11:38.711Z",
-          "coverage_gap_days": 1,
+          "coverage_gap_days": 2,
           "scopes": {
             "whole": {
               "label": "whole",
@@ -2126,14 +2131,14 @@
     {
       "program_id": 15,
       "name": "Argentina",
-      "changed": false,
+      "changed": true,
       "coverage_gap_days": 0,
       "urls": [
         {
           "url": "https://www.argentina.gob.ar/servicio/obtener-una-residencia-temporaria-como-rentista",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2157,7 +2162,7 @@
           "url": "https://www.argentina.gob.ar/migraciones",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2181,7 +2186,7 @@
           "url": "https://www.boletinoficial.gob.ar",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2203,9 +2208,9 @@
         },
         {
           "url": "https://eeeuu.cancilleria.gob.ar/",
-          "status": "ok",
+          "status": "changed",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2217,7 +2222,7 @@
             },
             "rule": {
               "label": "rule",
-              "last_hash": "e2223b24f835",
+              "last_hash": "6558ada9adec",
               "changed": false
             }
           },
@@ -2229,7 +2234,7 @@
           "url": "https://www.argentina.gob.ar/migraciones/radicaciones-residencia-temporaria",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2253,7 +2258,7 @@
           "url": "https://www.argentina.gob.ar/migraciones/residencias",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2277,7 +2282,7 @@
           "url": "https://www.argentina.gob.ar/servicio/obtener-un-permiso-de-ingreso-temporario-como-inversionista",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2304,19 +2309,24 @@
           "url": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "43cb2e38919e",
+              "last_hash": "5387204b05ce",
               "changed": false
             },
             "rule": {
               "label": "rule",
-              "last_hash": "4aaad44dd840",
+              "last_hash": "bebda70d5a5a",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "d4485ce7765c",
               "changed": false
             }
           },
@@ -2328,7 +2338,7 @@
           "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2340,7 +2350,7 @@
             },
             "main": {
               "label": "main",
-              "last_hash": "32b6ea838d7a",
+              "last_hash": "fc4f15b375ba",
               "changed": false
             }
           },
@@ -2352,7 +2362,7 @@
           "url": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/L13445.htm",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2376,19 +2386,19 @@
           "url": "https://www.gov.br/mre/en",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "275a66c87524",
+              "last_hash": "3558836f0131",
               "changed": false
             },
             "main": {
               "label": "main",
-              "last_hash": "5b34b3723527",
+              "last_hash": "32b6ea838d7a",
               "changed": false
             }
           },
@@ -2400,23 +2410,28 @@
           "url": "https://www.gov.br/mre/pt-br",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "15a805f410c3",
+              "last_hash": "e554131d15d6",
               "changed": false
             },
             "main": {
               "label": "main",
               "last_hash": "778c81d5ad7a",
               "changed": false
+            },
+            "rule": {
+              "label": "rule",
+              "last_hash": "8a8bf28eff88",
+              "changed": false
             }
           },
-          "rule_scope": "none",
+          "rule_scope": "present",
           "extract_v": 7,
           "last_error": null
         },
@@ -2424,14 +2439,14 @@
           "url": "https://www.gov.br/mj/en",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "7ac48d9cb540",
+              "last_hash": "b6758fed7bf1",
               "changed": false
             },
             "rule": {
@@ -2448,7 +2463,7 @@
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2480,7 +2495,7 @@
           "url": "https://residencymalta.gov.mt",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2504,14 +2519,14 @@
           "url": "https://www.mfsa.mt",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-12T05:00:56.151Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "15287af1875e",
+              "last_hash": "c88172926ffc",
               "changed": false
             },
             "main": {
@@ -2528,7 +2543,7 @@
           "url": "https://www.identita.gov.mt",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2586,7 +2601,7 @@
           "url": "https://vancitizenship.gov.vu/",
           "status": "ok",
           "mode": "browser",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2615,7 +2630,7 @@
           "url": "https://immigration.gov.vu",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2639,7 +2654,7 @@
           "url": "https://www.gov.vu",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2663,7 +2678,7 @@
           "url": "https://vancitizenship.gov.vu/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2687,19 +2702,24 @@
           "url": "https://www.vfsc.vu/virtual-asset-service-provider/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "bc3a450b7492",
+              "last_hash": "44274d6686ff",
               "changed": false
             },
             "rule": {
               "label": "rule",
               "last_hash": "49aa0e79fcf6",
+              "changed": false
+            },
+            "main": {
+              "label": "main",
+              "last_hash": "761f6d774bed",
               "changed": false
             }
           },
@@ -2719,14 +2739,14 @@
           "url": "https://www.migracion.gob.pa",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "292b2afa22f2",
+              "last_hash": "406041e81065",
               "changed": false
             },
             "rule": {
@@ -2741,11 +2761,11 @@
         },
         {
           "url": "https://www.gacetaoficial.gob.pa",
-          "status": "ok",
+          "status": "unreachable",
           "mode": "http",
           "last_probed": "2026-12-30T22:18:26.535Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
-          "status_since": null,
+          "status_since": "2026-12-31T13:40:21.099Z",
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
@@ -2756,25 +2776,25 @@
           },
           "rule_scope": "none",
           "extract_v": 7,
-          "last_error": null
+          "last_error": "empty render (0 chars of text)"
         },
         {
           "url": "https://www.mire.gob.pa/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "8f87aa8a1d88",
+              "last_hash": "5a06dacaa186",
               "changed": false
             },
             "main": {
               "label": "main",
-              "last_hash": "3e0960aef078",
+              "last_hash": "4d828f5244f3",
               "changed": false
             }
           },
@@ -2788,7 +2808,7 @@
       "program_id": 20,
       "name": "Mexico",
       "changed": true,
-      "coverage_gap_days": 106,
+      "coverage_gap_days": 107,
       "urls": [
         {
           "url": "https://www.inm.gob.mx",
@@ -2797,7 +2817,7 @@
           "last_probed": "2026-09-15T15:07:07.008Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": "2026-09-15T15:07:07.008Z",
-          "coverage_gap_days": 106,
+          "coverage_gap_days": 107,
           "scopes": {},
           "rule_scope": "none",
           "extract_v": null,
@@ -2807,7 +2827,7 @@
           "url": "https://www.gob.mx",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T14:52:53.898Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2831,7 +2851,7 @@
           "url": "https://www.inm.gob.mx/tramites/publico/solicitud_estancia.html",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T15:44:46.649Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2853,16 +2873,16 @@
         },
         {
           "url": "https://dof.gob.mx",
-          "status": "changed",
+          "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-09-15T15:44:46.649Z",
           "status_since": null,
           "coverage_gap_days": 0,
           "scopes": {
             "whole": {
               "label": "whole",
-              "last_hash": "2c9634033b5a",
+              "last_hash": "42d66043a166",
               "changed": false
             },
             "rule": {
@@ -2879,7 +2899,7 @@
           "url": "https://www.gob.mx/sre",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2937,7 +2957,7 @@
           "url": "https://www.gov.st",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2961,7 +2981,7 @@
           "url": "https://cip.gov.st/",
           "status": "ok",
           "mode": "http",
-          "last_probed": "2026-12-30T22:18:26.535Z",
+          "last_probed": "2026-12-31T13:40:21.099Z",
           "baselined_at": "2026-10-01T05:01:08.661Z",
           "status_since": null,
           "coverage_gap_days": 0,
@@ -2984,7 +3004,7 @@
       ]
     }
   ],
-  "no_rule_scope_count": 43,
+  "no_rule_scope_count": 45,
   "no_rule_scope_urls": [
     {
       "program_id": 1,
@@ -3059,6 +3079,24 @@
       "status": "ok"
     },
     {
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm",
+      "status": "ok"
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/becoming-a-citizen/",
+      "status": "ok"
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/citizenship-by-investment/",
+      "status": "ok"
+    },
+    {
       "program_id": 10,
       "name": "Bahamas",
       "url": "https://www.bahamas.gov.bs",
@@ -3098,7 +3136,7 @@
       "program_id": 12,
       "name": "Cayman Islands",
       "url": "https://gov.ky/documents/35692/0/MCEI+Immigration+Reform+Guide+Book+-+19MAY2026.pdf",
-      "status": "ok"
+      "status": "unreachable"
     },
     {
       "program_id": 13,
@@ -3175,12 +3213,6 @@
     {
       "program_id": 16,
       "name": "Brazil",
-      "url": "https://www.gov.br/mre/pt-br",
-      "status": "ok"
-    },
-    {
-      "program_id": 16,
-      "name": "Brazil",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
       "status": "ok"
     },
@@ -3206,7 +3238,7 @@
       "program_id": 19,
       "name": "Panama",
       "url": "https://www.gacetaoficial.gob.pa",
-      "status": "ok"
+      "status": "unreachable"
     },
     {
       "program_id": 19,
@@ -3249,32 +3281,67 @@
   "rebaselined_urls": [],
   "path_switched_urls": [
     {
-      "program_id": 6,
-      "name": "St. Kitts and Nevis",
-      "url": "https://www.ciu.gov.kn",
-      "from": "browser",
-      "to": "http"
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm",
+      "from": "http",
+      "to": "browser"
     },
     {
-      "program_id": 6,
-      "name": "St. Kitts and Nevis",
-      "url": "https://ciu.gov.kn/",
-      "from": "browser",
-      "to": "http"
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm/",
+      "from": "http",
+      "to": "browser"
     },
     {
-      "program_id": 10,
-      "name": "Bahamas",
-      "url": "https://www.immigration.gov.bs",
-      "from": "browser",
-      "to": "http"
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm/investment-options/",
+      "from": "http",
+      "to": "browser"
     },
     {
-      "program_id": 10,
-      "name": "Bahamas",
-      "url": "https://www.immigration.gov.bs/residence/permanent-residence/",
-      "from": "browser",
-      "to": "http"
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/becoming-a-citizen/",
+      "from": "http",
+      "to": "browser"
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://www.gov.gd/",
+      "from": "http",
+      "to": "browser"
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/",
+      "from": "http",
+      "to": "browser"
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/citizenship-by-investment/",
+      "from": "http",
+      "to": "browser"
+    },
+    {
+      "program_id": 16,
+      "name": "Brazil",
+      "url": "https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos",
+      "from": "http",
+      "to": "browser"
+    },
+    {
+      "program_id": 18,
+      "name": "Vanuatu",
+      "url": "https://www.vfsc.vu/virtual-asset-service-provider/",
+      "from": "http",
+      "to": "browser"
     }
   ],
   "suspect_reads": [
@@ -3300,6 +3367,48 @@
       "recovered": false
     },
     {
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm",
+      "kind": "incomplete-render",
+      "recovered": false
+    },
+    {
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm/",
+      "kind": "incomplete-render",
+      "recovered": true
+    },
+    {
+      "program_id": 7,
+      "name": "Dominica",
+      "url": "https://www.cbiu.gov.dm/investment-options/",
+      "kind": "incomplete-render",
+      "recovered": true
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/becoming-a-citizen/",
+      "kind": "incomplete-render",
+      "recovered": false
+    },
+    {
+      "program_id": 9,
+      "name": "Grenada",
+      "url": "https://imagrenada.gd/citizenship-by-investment/",
+      "kind": "incomplete-render",
+      "recovered": false
+    },
+    {
+      "program_id": 10,
+      "name": "Bahamas",
+      "url": "https://laws.bahamas.gov.bs",
+      "kind": "incomplete-render",
+      "recovered": true
+    },
+    {
       "program_id": 15,
       "name": "Argentina",
       "url": "https://eeeuu.cancilleria.gob.ar/",
@@ -3307,102 +3416,92 @@
       "recovered": false
     },
     {
-      "program_id": 17,
-      "name": "Malta",
-      "url": "https://www.mfsa.mt",
+      "program_id": 16,
+      "name": "Brazil",
+      "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao",
+      "kind": "incomplete-render",
+      "recovered": true
+    },
+    {
+      "program_id": 16,
+      "name": "Brazil",
+      "url": "https://www.gov.br/mre/en",
       "kind": "incomplete-render",
       "recovered": false
     }
   ],
   "extract_v": 7,
   "coverage_gap_count": 7,
-  "ok_count": 94,
-  "changed_count": 1,
-  "layout_changed_count": 18,
+  "ok_count": 89,
+  "changed_count": 3,
+  "layout_changed_count": 13,
   "last_events": [
     {
-      "id": "2026-12-30T22:18:26.535Z-l.gov.pt-rule-scope",
-      "ts": "2026-12-30T22:18:26.535Z",
-      "date": "2026-12-30",
-      "country": "Portugal",
-      "program_id": 2,
-      "url": "https://www.portugal.gov.pt",
-      "kind": "coverage",
-      "status": "rule scope added",
-      "before": null,
-      "after": "Ministério Público, magistratura judicial e tribunais administrativos e fiscais concentram o maior número de vagas dos últimos anos"
-    },
-    {
-      "id": "2026-12-30T22:18:26.535Z-.gov.pt/-rule-scope",
-      "ts": "2026-12-30T22:18:26.535Z",
-      "date": "2026-12-30",
-      "country": "Portugal",
-      "program_id": 2,
-      "url": "https://www.portugal.gov.pt/",
-      "kind": "coverage",
-      "status": "rule scope added",
-      "before": null,
-      "after": "Ministério Público, magistratura judicial e tribunais administrativos e fiscais concentram o maior número de vagas dos últimos anos"
-    },
-    {
-      "id": "2026-12-30T22:18:26.535Z-f.gob.mx-rule",
-      "ts": "2026-12-30T22:18:26.535Z",
-      "date": "2026-12-30",
-      "country": "Mexico",
-      "program_id": 20,
-      "url": "https://dof.gob.mx",
+      "id": "2026-12-31T13:40:21.099Z-interior-rule",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
+      "country": "Uruguay",
+      "program_id": 4,
+      "url": "https://www.gub.uy/ministerio-interior",
       "kind": "rule",
       "scopes": [
-        "Full page",
         "Rule terms (fees · thresholds · requirements)"
       ],
-      "before": "Acuerdo por el que se dan a conocer los d&iacute;&#173;as del periodo vacacional correspondiente al segundo semestre de 2026 en que no correr&aacute;n los plazos y t&eacute;rminos administrativos en la Procuradur&iacute;&#173;a Federal del Consumidor, y los d&iacute;&#173;as para el a&ntilde;o 2027 en que se suspender&aacute;n labores en dicha Procuradur&iacute;&#173;a. Acuerdo por el que se dan a conocer los porcentajes, los montos del est&iacute;&#173;mulo fiscal y las cuotas disminuidas del impuesto especial sobre producci&oacute;n y servicios, as&iacute;&#173; como las cantidades por litro aplicables a los combustibles que se indican, correspondientes al periodo que se especifica. Solicitud de publicaci&oacute;n de documentos en forma electr&oacute;nica",
-      "after": "Acuerdo por el que se dan a conocer los d&iacute;&#173;as del periodo vacacional correspondiente al segundo semestre de 2026 en que no correr&aacute;n los plazos y t&eacute;rminos administrativos en la Procuradur&iacute;"
+      "before": "Información sobre documentos y solicitud. Recursos y materiales sobre violencia basada en género para la ciudadanía y personal del Ministerio. Trámites, información y requisitos. Un adolescente de 17 años fue detenido por efectivos policiales en Salinas, luego de que un llamado al servicio de…",
+      "after": "Información sobre documentos y solicitud. Recursos y materiales sobre violencia basada en género para la ciudadanía y personal del Ministerio. Trámites, información y requisitos."
     },
     {
-      "id": "2026-12-30T13:21:34.478Z-.mfsa.mt-rule-scope",
-      "ts": "2026-12-30T13:21:34.478Z",
-      "date": "2026-12-30",
-      "country": "Malta",
-      "program_id": 17,
-      "url": "https://www.mfsa.mt",
-      "kind": "coverage",
-      "status": "rule scope added",
-      "before": null,
-      "after": "MFSA Issues Second Deposit Liability Transfer Instrument in Relation to Satabank plc The MFSA Investment Firms Workshop will bring together investment firm stakeholders and representati... The MFSA has issued a second De"
-    },
-    {
-      "id": "2026-12-30T03:06:11.220Z-w.gov.ky-rule",
-      "ts": "2026-12-30T03:06:11.220Z",
-      "date": "2026-12-30",
+      "id": "2026-12-31T13:40:21.099Z-w.gov.ky-unreachable",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
       "country": "Cayman Islands",
       "program_id": 12,
       "url": "https://www.gov.ky",
-      "kind": "rule",
-      "scopes": [
-        "Rule terms (fees · thresholds · requirements)"
-      ],
-      "before": "As we celebrate this season, our country's leaders reflect on this year's achievements and extend warm wishes for a joyful Christmas and a happy, prosperous New Year. The Cayman Islands will have a new public holiday in 2027 following Cabinet’s approval of a National Day of Wellness to be observed on the second Monday in October each year.",
-      "after": "As we celebrate this season, our country's leaders reflect on this year's achievements and extend warm wishes for a joyful Christmas and a happy, prosperous New Year."
+      "kind": "coverage",
+      "status": "unreachable",
+      "before": null,
+      "after": null
     },
     {
-      "id": "2026-12-30T03:06:11.220Z-.gov.ky/-rule",
-      "ts": "2026-12-30T03:06:11.220Z",
-      "date": "2026-12-30",
+      "id": "2026-12-31T13:40:21.099Z-.gov.ky/-unreachable",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
       "country": "Cayman Islands",
       "program_id": 12,
       "url": "https://www.gov.ky/",
-      "kind": "rule",
-      "scopes": [
-        "Rule terms (fees · thresholds · requirements)"
-      ],
-      "before": "As we celebrate this season, our country's leaders reflect on this year's achievements and extend warm wishes for a joyful Christmas and a happy, prosperous New Year. The Cayman Islands will have a new public holiday in 2027 following Cabinet’s approval of a National Day of Wellness to be observed on the second Monday in October each year.",
-      "after": "As we celebrate this season, our country's leaders reflect on this year's achievements and extend warm wishes for a joyful Christmas and a happy, prosperous New Year."
+      "kind": "coverage",
+      "status": "unreachable",
+      "before": null,
+      "after": null
     },
     {
-      "id": "2026-12-30T03:06:11.220Z-lbank.ie-rule",
-      "ts": "2026-12-30T03:06:11.220Z",
-      "date": "2026-12-30",
+      "id": "2026-12-31T13:40:21.099Z-2026.pdf-unreachable",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
+      "country": "Cayman Islands",
+      "program_id": 12,
+      "url": "https://gov.ky/documents/35692/0/MCEI+Immigration+Reform+Guide+Book+-+19MAY2026.pdf",
+      "kind": "coverage",
+      "status": "unreachable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-31T13:40:21.099Z-igration-unreachable",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
+      "country": "Cayman Islands",
+      "program_id": 12,
+      "url": "https://gov.ky/immigration",
+      "kind": "coverage",
+      "status": "unreachable",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-31T13:40:21.099Z-lbank.ie-rule",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
       "country": "Ireland",
       "program_id": 14,
       "url": "https://www.centralbank.ie",
@@ -3410,22 +3509,34 @@
       "scopes": [
         "Rule terms (fees · thresholds · requirements)"
       ],
-      "before": "¥ 173.58",
-      "after": "¥ 173.57"
+      "before": "¥ 173.57",
+      "after": "¥ 172.23"
     },
     {
-      "id": "2026-12-30T03:06:11.220Z-br/mj/en-rule",
-      "ts": "2026-12-30T03:06:11.220Z",
-      "date": "2026-12-30",
-      "country": "Brazil",
-      "program_id": 16,
-      "url": "https://www.gov.br/mj/en",
+      "id": "2026-12-31T13:40:21.099Z-.gob.ar/-rule",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
+      "country": "Argentina",
+      "program_id": 15,
+      "url": "https://eeeuu.cancilleria.gob.ar/",
       "kind": "rule",
       "scopes": [
         "Rule terms (fees · thresholds · requirements)"
       ],
-      "before": "Operação Cerco gera prejuízo de R$ 32,79 milhões ao crime organizado no Maranhão Senad e Capes lançam edital de R$ 27,2 milhões para criação de núcleos do Programa CRIA Solicitar REGISTRO de visto temporário, de autorização de residência deferida, de Refugiado, de Apátrida ou de Asilado",
-      "after": "FDD já destinou mais de R$ 1,3 bilhão a projetos de proteção de direitos difusos e coletivos Governo Federal investe R$ 11,3 milhões na entrega de 40 veículos-cela a cinco estados Padrão Segurança Máxima encerra 2026 com"
+      "before": "Se informa a los ciudadanos argentinos residentes en nuestra circunscripci&oacute;n consular (Washington DC, Delaware, Maryland, North Carolina, Pennsylvania, Virginia y West Virginia) que se encuentra habilitada la solicitud de turnos para tramitar DNI y Pasaporte para el a&ntilde;o 202  Será requisito excluyente...",
+      "after": "Se informa a los ciudadanos argentinos residentes en nuestra circunscripci&oacute;n consular (Washington DC, Delaware, Maryland, North Carolina, Pennsylvania, Virginia y West Virginia) que se encuentra habilitada la soli"
+    },
+    {
+      "id": "2026-12-31T13:40:21.099Z-re/pt-br-rule-scope",
+      "ts": "2026-12-31T13:40:21.099Z",
+      "date": "2026-12-31",
+      "country": "Brazil",
+      "program_id": 16,
+      "url": "https://www.gov.br/mre/pt-br",
+      "kind": "coverage",
+      "status": "rule scope added",
+      "before": null,
+      "after": "Alertas e Notícias Assistência Consular Documentos Emitidos no Exterior Emergências no Exterior Legalização e Apostilamento de Documentos Links Úteis Nacionalidade Brasileira Perguntas Frequentes Quem Contatar Repartiçõe"
     }
   ]
 }

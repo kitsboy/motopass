@@ -7,16 +7,16 @@
     "region": "North America",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-30T22:27:34.025Z",
+  "generated_at": "2026-12-31T13:49:56.314Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-30T22:18:26.535Z",
+    "verified_at": "2026-12-31T13:40:21.099Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-30T22:18:26.535Z",
+      "probed_at": "2026-12-31T13:40:21.099Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -161,8 +161,8 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-30T22:18:26.535Z",
+    "changed": false,
+    "last_probe_at": "2026-12-31T13:40:21.099Z",
     "urls": [
       {
         "url": "https://www.inm.gob.mx",
@@ -172,22 +172,22 @@
       {
         "url": "https://www.gob.mx",
         "status": "ok",
-        "last_probed": "2026-12-30T22:18:26.535Z"
+        "last_probed": "2026-12-31T13:40:21.099Z"
       },
       {
         "url": "https://www.inm.gob.mx/tramites/publico/solicitud_estancia.html",
         "status": "ok",
-        "last_probed": "2026-12-30T22:18:26.535Z"
+        "last_probed": "2026-12-31T13:40:21.099Z"
       },
       {
         "url": "https://dof.gob.mx",
-        "status": "changed",
-        "last_probed": "2026-12-30T22:18:26.535Z"
+        "status": "ok",
+        "last_probed": "2026-12-31T13:40:21.099Z"
       },
       {
         "url": "https://www.gob.mx/sre",
         "status": "ok",
-        "last_probed": "2026-12-30T22:18:26.535Z"
+        "last_probed": "2026-12-31T13:40:21.099Z"
       },
       {
         "url": "https://embamex.sre.gob.mx/eua/",
@@ -202,13 +202,6 @@
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-11-08",
-      "field": "watch.changed",
-      "from": "true",
-      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
-      "hash": null
-    },
     {
       "date": "2026-11-08",
       "field": "last_checked",
@@ -253,6 +246,13 @@
     },
     {
       "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
+    },
+    {
+      "date": "2026-12-31",
       "field": "watch.changed",
       "from": "true",
       "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
