@@ -7,16 +7,16 @@
     "region": "South America",
     "category": "rbi_cbi"
   },
-  "generated_at": "2026-12-31T13:49:56.312Z",
+  "generated_at": "2027-01-02T12:56:29.100Z",
   "freshness": {
     "status": "fresh",
     "days_stale": 0,
-    "verified_at": "2026-12-31T13:40:21.099Z",
+    "verified_at": "2027-01-02T12:47:45.682Z",
     "scale": "FRESH<=30d · WATCH 31-45d · STALE>45d",
     "pipeline_sweep": {
       "status": "fresh",
       "days_stale": 0,
-      "probed_at": "2026-12-31T13:40:21.099Z",
+      "probed_at": "2027-01-02T12:47:45.682Z",
       "last_checked": "2026-11-08"
     }
   },
@@ -143,44 +143,37 @@
     ]
   },
   "watch": {
-    "changed": true,
-    "last_probe_at": "2026-12-31T13:40:21.099Z",
+    "changed": false,
+    "last_probe_at": "2027-01-02T12:47:45.682Z",
     "urls": [
       {
         "url": "https://www.gub.uy/tramites/residencia-legal",
         "status": "ok",
-        "last_probed": "2026-12-31T13:40:21.099Z"
+        "last_probed": "2027-01-02T12:47:45.682Z"
       },
       {
         "url": "https://www.gub.uy/ministerio-interior",
-        "status": "changed",
-        "last_probed": "2026-12-31T13:40:21.099Z"
+        "status": "ok",
+        "last_probed": "2027-01-02T12:47:45.682Z"
       },
       {
         "url": "https://embassyofuruguay.us/",
         "status": "ok",
-        "last_probed": "2026-12-31T13:40:21.099Z"
+        "last_probed": "2027-01-02T12:47:45.682Z"
       },
       {
         "url": "https://www.uruguayxxi.gub.uy/en/invest/investors-guide/entry-requirements",
         "status": "ok",
-        "last_probed": "2026-12-31T13:40:21.099Z"
+        "last_probed": "2027-01-02T12:47:45.682Z"
       },
       {
         "url": "https://www.gub.uy/tramites/residencia-legal-temporaria",
         "status": "ok",
-        "last_probed": "2026-12-31T13:40:21.099Z"
+        "last_probed": "2027-01-02T12:47:45.682Z"
       }
     ]
   },
   "audit_trail": [
-    {
-      "date": "2026-11-08",
-      "field": "last_checked",
-      "from": "2026-09-29",
-      "to": "2026-11-08",
-      "hash": null
-    },
     {
       "date": "2026-11-08",
       "field": "proof",
@@ -225,6 +218,13 @@
     },
     {
       "date": "2026-12-30",
+      "field": "watch.changed",
+      "from": "true",
+      "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
+      "hash": null
+    },
+    {
+      "date": "2027-01-02",
       "field": "watch.changed",
       "from": "true",
       "to": "Latch cleared — no watched URL is in status changed. Earlier review-required rows stay as history.",
